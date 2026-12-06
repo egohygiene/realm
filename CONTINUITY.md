@@ -1,5 +1,40 @@
 # Realm continuity
 
+## Native local-CI repair candidate — 2026-12-06
+
+[The actual ARM64 probe](https://github.com/egohygiene/realm/actions/runs/47639497490)
+at f2496d4e409cbd02b97c6d53e7319e562aefa5b4 executed pinned act online and
+offline installs/version checks on a native ARM64 client/engine. The selected
+run failed honestly: the direct suite raced with a reaped process (/proc ESRCH),
+and the act fixture attempted Git whitespace validation in a copied workspace.
+Both required failures stayed visible; no owned labelled containers remained.
+The temporary helper was retired at 850821c640aecb255f50ed89aafc38e96c5a8e14.
+
+Qualified implementation `10847c799f476e37404d9115250a22ac23d44bd7`
+accepts only missing-process errors in the asynchronous cleanup assertion.
+Canonical task ci:contracts retains the Git whitespace gate; the direct
+manifest invokes that task and the act fixture keeps its complete unit suite
+without assuming copied Git metadata. Deadlines, cleanup ownership, pins,
+credential isolation and nonzero aggregate semantics remain unchanged.
+
+[Native qualification run47640231219](https://github.com/egohygiene/realm/actions/runs/47640231219)
+passed both actual Linux AMD64 and ARM64 jobs at that implementation revision.
+Both verified native Docker28.0.4 client/server and act0.2.97 online/offline
+install/version, eight cleanup repetitions, deliberate canonical whitespace
+refusal and exact source restoration. Direct and act selections each passed
+249 tests per architecture; both required selections returned complete/exit0.
+All four optional unsupported selections remained visible. No owned labelled
+containers remained. The helper was retired at
+3e7320d0da4fd38e8e333782a66d6f92b62e0cba, restoring the implementation tree.
+Canonical candidate CI also passed the offline and native AMD64/ARM64 image
+jobs. This later handoff-only commit preserves those source-bound observations;
+its own normal checks are recorded on PR72.
+
+Native Apple Silicon Dev Container-to-host mounts, service/Docker-action
+children, provider-context parity and published environment availability retain
+their separate boundaries under issue48 and the existing environment trackers.
+No release/image publication, settings change or artifact/cache upload occurred.
+
 ## Accepted native AMD64 canary — 2026-12-06
 
 [PR #70](https://github.com/egohygiene/realm/pull/70) merged as

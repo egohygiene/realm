@@ -108,8 +108,10 @@ That fixture lives outside `.github/workflows`, so GitHub will not schedule it.
 Its pinned checkout step uses act's local working-tree copy emulation. The
 remote checkout Action itself is not qualified by that emulation.
 It invokes the same dependency-free unittest command as `task test`. The full
-offline contract gate is separately exercised by the direct `task check`
-selection; fixture success does not prove remote setup Actions work.
+offline contract gate and Git-aware whitespace check are separately exercised by
+the direct `task ci:contracts` selection. Git checks run against the real checkout;
+act checkout emulation need not carry Git metadata. Fixture success does not
+prove remote setup Actions work.
 
 ## Selection and coverage
 
@@ -184,6 +186,24 @@ ARM64 act download/ELF identity was verified without native execution.
 This source checkpoint qualifies the selected local jobs only. It does not
 publish a Realm environment, qualify every workflow, or refresh the historical
 base-image runtime receipts after their catalog-source bindings changed.
+
+## Native ARM64 qualification repair
+
+A [native ARM64 probe](https://github.com/egohygiene/realm/actions/runs/47639497490)
+at source `f2496d4e409cbd02b97c6d53e7319e562aefa5b4` passed actual pinned act
+online/offline installation and version execution against an ARM64 Docker engine.
+Its required selection correctly remained incomplete: the direct suite observed
+a process disappear between checking and reading its `/proc` entry, and the
+copied act workspace failed the Git-dependent whitespace step. No owned labelled
+job container remained after the failed run.
+
+The assertion now treats both Linux missing-process error forms as termination,
+while preserving its deadline and live-process refusal. Whitespace validation
+belongs to the canonical direct `task ci:contracts`, which the manifest now selects;
+the act fixture retains the canonical complete unit suite. This preserves the
+whitespace gate against the real checkout and avoids assuming Git metadata is
+present in act's source copy. The repair PR carries its own exact-source checks.
+The original failed observation is not promoted to a passing result.
 
 ## References
 
