@@ -280,6 +280,54 @@ class OciTests(unittest.TestCase):
         self.assertNotIn("sensitive payload", serialized)
         self.assertNotIn("private-target", serialized)
 
+    def test_frozen_dirty_input_cannot_bind_to_later_clean_source_reads(self):
+        from dataclasses import replace
+        from realm_devcontainer import json_bytes, projection_files, read_regular
+        with tempfile.TemporaryDirectory() as temporary:
+            for change in ("bytes", "mode"):
+                with self.subTest(change=change):
+                    files = projection_files(repro.ROOT, "base", repro.PLATFORM)
+                    name = "images/base/Dockerfile"
+                    original = files[name]
+                    files[name] = replace(
+                        original, data=original.data + b"\n# frozen dirty input\n"
+                    ) if change == "bytes" else replace(original, mode=0o755)
+                    projection = json.loads(files["projection.v1.json"].data)
+                    projection["inputs"][name] = {
+                        "sha256": repro.sha(files[name].data)[7:],
+                        "mode": "0755" if files[name].mode == 0o755 else "0644",
+                    }
+                    files["projection.v1.json"] = replace(
+                        files["projection.v1.json"], data=json_bytes(projection)
+                    )
+
+                    def selected_git(argv, **_kwargs):
+                        if argv[3] == "show" and argv[4] == "-s":
+                            return b"1\n"
+                        if argv[3] == "show":
+                            return read_regular(repro.ROOT, argv[4].split(":", 1)[1]).data
+                        if argv[3] == "ls-tree":
+                            role = read_regular(repro.ROOT, argv[-1]).mode
+                            return b"100755 blob object\tfile\n" if role == 0o755 else b"100644 blob object\tfile\n"
+                        raise AssertionError("unexpected Git command")
+
+                    args = argparse.Namespace(
+                        source_root=repro.ROOT, source_revision="a" * 40,
+                        builder_image="moby/buildkit@sha256:" + "b" * 64,
+                        output=Path(temporary) / change, build_timeout=60,
+                    )
+                    with (
+                        mock.patch.object(repro.platform, "system", return_value="Linux"),
+                        mock.patch.object(repro.platform, "machine", return_value="x86_64"),
+                        mock.patch.object(repro, "projection_files", return_value=files),
+                        mock.patch.object(repro.subprocess, "check_output", side_effect=selected_git),
+                        mock.patch.object(repro, "execute", side_effect=repro.Inconclusive("Docker must not start")) as execute,
+                    ):
+                        result = repro.canary(args)
+                    self.assertEqual(result["status"], "inconclusive")
+                    self.assertEqual(result["runs"], [])
+                    execute.assert_not_called()
+
     def test_cli_unavailable_input_keeps_machine_status_axes_without_private_path(self):
         import subprocess
         with tempfile.TemporaryDirectory() as temporary:
@@ -332,7 +380,11 @@ class GitLfsConfigurationTests(unittest.TestCase):
             "\tsmudge = git-lfs smudge -- %f\n",
         ]
         prefix = "# preserved system prose\n[core]\n\tautocrlf = false\n[filter \"lfs\"]\n"
-        suffix = "# preserved LFS prose\n[include]\n\tpath = optional-system-config\n"
+        suffix = (
+            "# preserved LFS prose\n  [other]\n"
+            "\tclean = unrelated-clean\n\trequired = false\n"
+            "[include]\n\tpath = optional-system-config\n"
+        )
         with tempfile.TemporaryDirectory() as temporary:
             results = []
             for number, ordered in enumerate((lines, list(reversed(lines)), lines[2:] + lines[:2])):

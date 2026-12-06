@@ -615,7 +615,8 @@ def canary(args: argparse.Namespace) -> dict:
         (args.output / "buildx-config").mkdir()
         files = projection_files(source, "base", PLATFORM)
         # Bind the exact bounded graph and producer to the selected immutable source.
-        source_paths = set(decode(files["projection.v1.json"].data)["inputs"])
+        frozen_inputs = decode(files["projection.v1.json"].data)["inputs"]
+        source_paths = set(frozen_inputs)
         source_paths |= {
             "tools/realm_image_reproducibility.py", "tools/realm_image_build.py",
             "tools/realm_devcontainer.py", "tools/realm_profiles.py",
@@ -635,6 +636,17 @@ def canary(args: argparse.Namespace) -> dict:
                 b"100755" if item.mode == 0o755 else b"100644"
             ):
                 raise Inconclusive("source input or executable role differs from commit: " + name)
+            frozen = frozen_inputs.get(name)
+            if frozen is not None and (
+                frozen["sha256"] != sha(expected)[7:]
+                or frozen["mode"] != ("0755" if role == b"100755" else "0644")
+            ):
+                raise Inconclusive("frozen projection input differs from selected commit")
+            projected_file = files.get(name)
+            if projected_file is not None and (
+                projected_file.data != expected or projected_file.mode != item.mode
+            ):
+                raise Inconclusive("frozen build context differs from selected commit")
         epoch = int(subprocess.check_output(
             ["git", "-C", str(source), "show", "-s", "--format=%ct", args.source_revision],
             timeout=30,
