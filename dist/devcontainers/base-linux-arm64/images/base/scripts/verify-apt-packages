@@ -192,6 +192,7 @@ verify_sources() {
 # @description Verify service suppression, apt consistency, and cache cleanup.
 verify_runtime_state() {
     local policy_status
+    local path
 
     if /usr/sbin/policy-rc.d; then
         policy_status=0
@@ -199,6 +200,16 @@ verify_runtime_state() {
         policy_status=$?
     fi
     [[ "${policy_status}" -eq 101 ]] || die "policy-rc.d does not suppress services"
+    [[ -s /etc/ld.so.cache ]] || die "runtime dynamic-linker cache is missing"
+    for path in \
+        /var/log/apt/history.log \
+        /var/log/apt/term.log \
+        /var/log/apt/eipp.log.xz \
+        /var/log/dpkg.log \
+        /var/cache/ldconfig/aux-cache; do
+        [[ ! -e "${path}" && ! -L "${path}" ]] \
+            || die "generated package-build state remains: ${path}"
+    done
     apt-get check
     [[ -z "$(find /var/lib/apt/lists -mindepth 1 -print -quit)" ]] \
         || die "apt package indexes were not removed"

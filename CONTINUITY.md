@@ -15,6 +15,15 @@ differed, mostly mtimes with several package-generated content differences.
 Both owned builders were removed. The safe first-probe receipt indexes that
 exact older source and workflow; later heads require their own checks. Keep #62
 open for final review and any selected deterministic-image repair.
+
+The second actual probe d5783f68 controlled exporter timestamps and reduced
+mismatches to four generated-content files. Canonical cleanup now removes only
+APT/dpkg transaction logs and ldconfig aux-cache, retaining /etc/ld.so.cache.
+The third probe 7085ad3d passed every OCI/filesystem/runtime-config comparison
+and raw tar equality with two fresh builders. Its safe receipt preserves that
+bounded observation; the initial Git LFS config-order cause remains under
+review. Both generated bundles are refreshed from the exact canonical emitter.
+Final current-head offline/native/probe results must still be checked.
 Vulnerability/SBOM and runtime smoke remain separate unverified axes in this
 canary. Historical image/scanner/lock receipts and policy bytes are preserved.
 No image publication, release, registry tag, settings or deployment is selected.

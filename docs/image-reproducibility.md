@@ -209,3 +209,13 @@ host-dependent auxiliary cache after recording package evidence; it retains
 /etc/ld.so.cache. Installed-image verification checks that boundary. These are
 image construction fixes; the comparator continues checking their full metadata.
 /etc/gitconfig ordering is diagnosed separately and is never blanket-deleted.
+
+The [third actual probe](evidence/image-reproducibility-cleanup-probe.v1.json),
+source 7085ad3d7b3705f0afffc5c5a6d798b213260ed2, passed after disposable-state
+cleanup: two independent builders produced equal OCI identity, filesystem
+content/metadata, runtime config and raw tar bytes. Both builders were removed.
+The archive SHA-256 was 5c9d111c291c863bb4ca8a30993fc374066b4b9798d1df8e0c03cc64551003e3.
+This is a bounded observation for that exact source/toolchain pair. The initial
+/etc/gitconfig mismatch still requires scrutiny: this pair's unique key order
+and entry hashes matched, while upstream Git LFS 3.6.1 installs its filter keys
+by iterating a Go map. Broader repeated-build determinism is not inferred.
