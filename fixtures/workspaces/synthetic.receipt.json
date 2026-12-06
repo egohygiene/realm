@@ -1,6 +1,6 @@
 {
   "schema_version": "realm.workspace-catalog-validation/v1",
-  "catalog_contract": "egohygiene.repository-catalog/v1",
+  "catalog_contract": "https://egohygiene.io/schemas/hygiene/repository-catalog.v1.schema.json",
   "validator_owner": "egohygiene/hygiene",
   "validator_sha256": "43cab728ec99bcf4c38c4d454cd3b7951c26bb242ef8d051fe232fe9023432e5",
   "source_revision": "0000000000000000000000000000000000000000",

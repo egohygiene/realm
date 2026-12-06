@@ -12,7 +12,7 @@ Planning and inspection do not clone, fetch, checkout or execute repository code
 ## Inputs and authority
 
 - A catalog and exact-input validation receipt. The current adapter recognizes
-  `egohygiene.repository-catalog/v1`, owned by Hygiene, and records full source
+  `https://egohygiene.io/schemas/hygiene/repository-catalog.v1.schema.json`, owned by Hygiene, and records full source
   revision, actual-byte SHA-256 and the original observation boundary. It admits
   the fields needed by this projection. A receipt is a declaration, not
   authenticated validation or an instruction to execute the owner helper.

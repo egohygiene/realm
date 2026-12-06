@@ -9,14 +9,13 @@ visibility: public
 owners:
   - egohygiene/realm
 issue: https://github.com/egohygiene/realm/issues/26
-pull_request: null
+pull_request: https://github.com/egohygiene/realm/pull/73
 related: []
 supersedes: []
 superseded_by: []
 affected_repositories:
   - egohygiene/realm
 affected_contracts:
-  - egohygiene.repository-catalog/v1
   - egohygiene.organization-consumer/v1
   - egohygiene.foundation-distribution/v1
 implementation_status: in_progress
@@ -36,6 +35,9 @@ Realm owns local environment/workspace composition. Hygiene owns the catalog
 and portable consumer envelope; Holon owns materialization. A reviewable
 multi-root view must preserve existing Git state and native environments.
 Machine roots and protected metadata stay outside public intent.
+The catalog dialect uses the actual upstream schema identity
+https://egohygiene.io/schemas/hygiene/repository-catalog.v1.schema.json;
+no additional Hygiene semantic contract ID is invented.
 
 ## Decision
 

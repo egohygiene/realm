@@ -14,14 +14,14 @@ Deliver the finite Linux source checkpoint for issue26: a pinned-catalog multi-r
 
 ## State snapshot
 
-Verified base main f23dd2307fbb7401b1834f47e9cd069b3e340f09. Candidate branch feat/26-organization-workspace-20261206; containing commit and draft PR are not yet available at authorship. Live26 is open; no Realm PRs were returned before this candidate. Observed 2026-12-06T18:08:54Z. This is a review candidate, not an integrated or published result.
+Verified base/current main f23dd2307fbb7401b1834f47e9cd069b3e340f09. Branch feat/26-organization-workspace-20261206 has draft PR73 at https://github.com/egohygiene/realm/pull/73. Prior candidate576af4b144460e137988592e79ff28ea043fb4c9 is followed by this corrected catalog-identity checkpoint; the containing revision is intentionally omitted. Issue26 remains open. Observed 2026-12-06T18:17:43Z. This is a review candidate, not an integrated or published result.
 
 ## Completed and material changes
 
 - tools/realm_workspace.py owns local configuration, exact-input catalog receipt admission, finite clone discovery/inspection, plan/apply/refresh/doctor/open/unregister and guarded generated ownership.
 - Four schemas distinguish portable plans, private config, generated ownership and the actual finite VS Code projection shape. Optional profile/distribution triples remain unqualified owner references; no environment resolver or Holon compiler is added.
 - Only explicit apply --clone-missing permits new canonical public HTTPS clones. Existing clones/worktrees retain branches, remotes, index, config and authored content. Included Git filters/fsmonitor are disabled; process limits kill the owned group even after leader exit.
-- Root/config bindings and exact owner-catalog bytes are rechecked. Managed metadata rejects foreign consumer/profile/catalog attribution. Refresh preserves typed private overlays; generated edits refuse, and recovery preserves later edits.
+- Root/config bindings and exact owner-catalog bytes are rechecked. The dialect uses the actual upstream repository-catalog schema URI, not an invented Hygiene semantic contract ID. Managed metadata rejects foreign consumer/profile/catalog attribution. Refresh preserves typed private overlays; generated edits refuse, and recovery preserves later edits.
 - docs/organization-workspaces.md and proposed/null-approval ADR-0005 record ownership and limits. Legacy inline decisions retain their original content/dispositions; full historical ADR adoption remains42.
 
 ## Validation and review evidence

@@ -1,9 +1,9 @@
 {
   "schema_version": "realm.workspace-source-qualification/v1",
-  "observed_at": "2026-12-06T18:08:54Z",
+  "observed_at": "2026-12-06T18:17:43Z",
   "source_base": "f23dd2307fbb7401b1834f47e9cd069b3e340f09",
   "scope": "Public source-qualified Linux local filesystem/Git lifecycle; no IDE launch, environment installation, release or private fleet",
-  "module_sha256": "2d9260b238ce04764714434131a578e05420da40887aac64146b0fbf40439df7",
+  "module_sha256": "57104ee9ba06f7d80091be46efc15f432fda4da72411a9e82a2827c94a12df19",
   "catalog_sha256": "9bac787932d0b015a4d640510e488da3c0e24c9bbe8ccdf33f9f56b36ef1bd5c",
   "catalog_revision": "567ec67757feb259a932a8967af75efc7c6ac681",
   "owner_catalog_validation": "passed exact public Hygiene helper; receipt authentication remains external",
@@ -43,7 +43,7 @@
     "devcontainer_editor_mount_host": "unqualified"
   },
   "privacy": "No private inventory, local configuration, machine path, raw provider output or credentials included.",
-  "canary_observed_at": "2026-12-06T18:03:13Z",
+  "canary_observed_at": "2026-12-06T18:15:41Z",
   "offline_gate": {
     "command": "task ci:contracts",
     "status": "passed",
@@ -51,11 +51,21 @@
     "failures": 0,
     "errors": 0,
     "skips": 0,
-    "observed_at": "2026-12-06T18:08:54Z",
-    "source_state": "working candidate; module hash above binds executed code"
+    "observed_at": "2026-12-06T18:17:43Z",
+    "source_state": "working candidate; module hash above binds executed code",
+    "previous_observed_at": "2026-12-06T18:08:54Z",
+    "module_sha256": "57104ee9ba06f7d80091be46efc15f432fda4da72411a9e82a2827c94a12df19"
   },
   "focused_tests": {
     "methods": 21,
     "status": "passed"
-  }
+  },
+  "previous_canary_observed_at": "2026-12-06T18:03:13Z",
+  "catalog_contract": "https://egohygiene.io/schemas/hygiene/repository-catalog.v1.schema.json",
+  "catalog_schema_identity_evidence": {
+    "uri": "https://egohygiene.io/schemas/hygiene/repository-catalog.v1.schema.json",
+    "source": "https://raw.githubusercontent.com/egohygiene/hygiene/567ec67757feb259a932a8967af75efc7c6ac681/schemas/repository-catalog.v1.schema.json",
+    "sha256": "806683cf970ad66c066d4139f7fef881639c9024e6d15a46d19df8b4788fbc40"
+  },
+  "configure_cli": "passed, new0600externalconfig"
 }

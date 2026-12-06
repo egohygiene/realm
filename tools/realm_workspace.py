@@ -375,7 +375,7 @@ def catalog_input(catalog_path, receipt_path):
             and HEX40.fullmatch(receipt["source_revision"])
             and HEX64.fullmatch(receipt["validator_sha256"])
             and receipt["source_sha256"] == sha(raw), "workspace.catalog-binding")
-    require(receipt["catalog_contract"] == "egohygiene.repository-catalog/v1"
+    require(receipt["catalog_contract"] == "https://egohygiene.io/schemas/hygiene/repository-catalog.v1.schema.json"
             and repository(receipt["validator_owner"]) == "egohygiene/hygiene",
             "workspace.unsupported-catalog-dialect")
     require(receipt["validation_scope"] in {"owner-native-source", "synthetic-adapter-fixture"},

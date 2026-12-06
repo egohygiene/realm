@@ -44,7 +44,7 @@ class WorkspaceTests(unittest.TestCase):
     def write_catalog(self):
         self.catalog.write_bytes(ws.canonical(self.data))
         self.validation = {"schema_version": "realm.workspace-catalog-validation/v1",
-                           "catalog_contract": "egohygiene.repository-catalog/v1",
+                           "catalog_contract": "https://egohygiene.io/schemas/hygiene/repository-catalog.v1.schema.json",
                            "validator_owner": "egohygiene/hygiene", "validator_sha256": "1" * 64,
                            "source_revision": "2" * 40, "source_sha256": ws.sha(self.catalog.read_bytes()),
                            "result": "valid", "visibility": "public",
