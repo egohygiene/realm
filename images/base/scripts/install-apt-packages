@@ -532,10 +532,10 @@ write_inventory() {
 # @arg $1 string Existing Git configuration path.
 canonicalize_git_lfs_configuration() {
     local config_path="$1"
-    local actual
     local index
     local temporary
     local -a keys
+    local -a actual_values
     local -a properties=(clean process required smudge)
     local -a values=(
         "git-lfs clean -- %f"
@@ -552,10 +552,13 @@ canonicalize_git_lfs_configuration() {
     [[ "${#keys[@]}" -eq 4 ]] \
         || die "unexpected LFS filter keys; canonicalization refused"
     for index in "${!properties[@]}"; do
-        actual="$(git config --file "${config_path}" \
-            --get-all "filter.lfs.${properties[index]}")" \
-            || die "required LFS filter value is unavailable"
-        [[ "${actual}" == "${values[index]}" ]] \
+        actual_values=()
+        mapfile -d "" -t actual_values < <(
+            git config --file "${config_path}" --null \
+                --get-all "filter.lfs.${properties[index]}"
+        )
+        [[ "${#actual_values[@]}" -eq 1 \
+            && "${actual_values[0]}" == "${values[index]}" ]] \
             || die "unexpected LFS filter value; canonicalization refused"
     done
 
@@ -583,10 +586,13 @@ canonicalize_git_lfs_configuration() {
         die "unsupported LFS filter section; canonicalization refused"
     fi
     for index in "${!properties[@]}"; do
-        actual="$(git config --file "${temporary}" \
-            --get-all "filter.lfs.${properties[index]}")" \
-            || { rm --force "${temporary}"; die "canonical LFS verification failed"; }
-        [[ "${actual}" == "${values[index]}" ]] \
+        actual_values=()
+        mapfile -d "" -t actual_values < <(
+            git config --file "${temporary}" --null \
+                --get-all "filter.lfs.${properties[index]}"
+        )
+        [[ "${#actual_values[@]}" -eq 1 \
+            && "${actual_values[0]}" == "${values[index]}" ]] \
             || { rm --force "${temporary}"; die "canonical LFS semantics changed"; }
     done
     # Writing the existing inode preserves ownership and permissions.

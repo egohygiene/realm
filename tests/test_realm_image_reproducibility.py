@@ -371,6 +371,7 @@ class GitLfsConfigurationTests(unittest.TestCase):
         )
         variants = [
             base.replace("required = true", "required = false"),
+            base.replace("clean = git-lfs clean -- %f", 'clean = "git-lfs clean -- %f\\n"'),
             base + "\tcustom = preserve-me\n",
             base + "\tclean = duplicate\n",
             base.replace('[filter "lfs"]', '[filter "other"]'),
