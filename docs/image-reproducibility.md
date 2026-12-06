@@ -199,3 +199,13 @@ the exported image timestamps themselves; the comparator still compares every
 mtime and the negative timestamp control must still fail. It does not remove
 content differences. A bounded Git config diagnostic records only unique-key
 ordering and hashes, never config values, before selecting any recipe fix.
+
+The [second actual probe](evidence/image-reproducibility-exporter-probe.v1.json),
+source d5783f68bf35569ab7f0a5a905bf92c1208d861f, confirmed that the controlled
+exporter repair removes observed mtime differences. Four content differences
+remained: /var/cache/ldconfig/aux-cache and apt history/term plus dpkg logs.
+The canonical installer now removes those disposable transaction logs and
+host-dependent auxiliary cache after recording package evidence; it retains
+/etc/ld.so.cache. Installed-image verification checks that boundary. These are
+image construction fixes; the comparator continues checking their full metadata.
+/etc/gitconfig ordering is diagnosed separately and is never blanket-deleted.

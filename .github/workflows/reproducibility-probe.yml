@@ -80,3 +80,25 @@ jobs:
               lines = path.read_text(errors="replace").splitlines()
               print("\n".join(lines[-40:])[:16000])
           PY
+
+      - name: Report exact canonical generated-source refresh if needed
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, str(Path("tools").resolve()))
+          from realm_devcontainer import ROOT, projection_files
+          changed = {}
+          for architecture in ("amd64", "arm64"):
+              files = projection_files(ROOT, "base", "linux/" + architecture)
+              for relative, item in files.items():
+                  name = "dist/devcontainers/base-linux-" + architecture + "/" + relative
+                  path = Path(name)
+                  if path.read_bytes() != item.data:
+                      changed[name] = {"content": item.data.decode(), "mode": item.mode}
+          print("REALM_GENERATED_REFRESH_BEGIN")
+          print(json.dumps(changed, sort_keys=True))
+          print("REALM_GENERATED_REFRESH_END")
+          PY

@@ -735,13 +735,12 @@ def canary(args: argparse.Namespace) -> dict:
             raise Inconclusive("independent builders have different BuildKit versions")
         comparison = compare(args.output / "build-1.oci.tar", args.output / "build-2.oci.tar")
         result |= comparison
-        if any(item["path"] == "etc/gitconfig" for item in comparison["differences"]):
-            try:
-                result["git_config_diagnostic"] = git_config_diagnostic([
-                    args.output / "build-1.oci.tar", args.output / "build-2.oci.tar"
-                ])
-            except (ValueError, OSError, subprocess.SubprocessError, tarfile.TarError):
-                result["git_config_diagnostic"] = {"status": "inconclusive"}
+        try:
+            result["git_config_diagnostic"] = git_config_diagnostic([
+                args.output / "build-1.oci.tar", args.output / "build-2.oci.tar"
+            ])
+        except (ValueError, OSError, subprocess.SubprocessError, tarfile.TarError):
+            result["git_config_diagnostic"] = {"status": "inconclusive"}
         if sha(read_regular(ROOT, "tools/realm_image_reproducibility.py").data) != (
             result["inputs"]["producer_sha256"]
         ):

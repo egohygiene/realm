@@ -528,11 +528,20 @@ write_inventory() {
 }
 
 
-# @description Remove package indexes and archives without removing apt itself.
+# @description Remove download caches and nondeterministic package-build state.
 clean_package_manager_state() {
     apt-get clean
     find /var/lib/apt/lists -mindepth 1 -delete
     find /var/cache/apt/archives -mindepth 1 -delete
+    # Package transaction logs contain the build clock. The ldconfig auxiliary
+    # cache contains build-host inode/device data and is safe to regenerate.
+    # Keep /etc/ld.so.cache: it is the runtime dynamic-linker lookup cache.
+    rm --force \
+        /var/log/apt/history.log \
+        /var/log/apt/term.log \
+        /var/log/apt/eipp.log.xz \
+        /var/log/dpkg.log \
+        /var/cache/ldconfig/aux-cache
 }
 
 
