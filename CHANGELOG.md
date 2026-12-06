@@ -8,6 +8,11 @@ is invented from source commits or image tags.
 
 ### Added
 
+- Bounded native AMD64 image reproducibility canary with independent uncached
+  builds, exact OCI/filesystem metadata comparisons, safe difference reports and
+  negative/repaired timestamp controls. Canonical image preparation now controls
+  disposable package state and Git LFS filter ordering.
+
 - Optional pinned cheat reference tooling with an explicit user-owned bootstrap,
   preserved personal configuration/sheets and guarded upstream Bash completion.
 

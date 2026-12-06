@@ -1,5 +1,33 @@
 # Realm continuity
 
+## Accepted native AMD64 canary — 2026-12-06
+
+[PR #70](https://github.com/egohygiene/realm/pull/70) merged as
+`6e329117b41eceb6a2420edb0b53e789c3737302` after review of qualified head
+`1fa787827c91af44cf26b6baf443968f2a816855`. At that exact head,
+[canonical validation](https://github.com/egohygiene/realm/actions/runs/47636143288)
+passed 249 tests and separate native AMD64/ARM64 normal-image build, installed
+verification and nonroot smoke jobs. The
+[independent AMD64 canary](https://github.com/egohygiene/realm/actions/runs/47636143316)
+passed 24 focused controls, two fresh uncached digest-pinned BuildKit builds,
+OCI/filesystem/runtime-configuration comparisons and raw archive equality.
+Both archives were SHA-256
+`bc0b85be71a9965fe69cc46a32f05602f98e7f78c9a797abfd47375aaf72d344`;
+both owned builders were removed.
+
+The canary source is integrated; its selected-head observation is not a claim
+about every future commit or platform. Use `task image:reproducibility` with an
+explicit full source revision, immutable builder digest and new output directory
+for a new observation. The one-branch PR probe below was a qualification tool;
+normal validation remains unchanged. Its historical workflow and logs retain the
+exact commands actually executed.
+
+ARM64 reproducibility, fresh scanner/SBOM evidence and the canary image's own
+runtime-isolation/smoke axis remain unverified and distinct. The canonical
+normal-image smoke jobs do not promote those independent axes. No tag, signing,
+registry publication, release approval or host migration occurred. Historical
+receipts below describe their original subjects and remain unchanged.
+
 ## Image reproducibility source checkpoint — 2026-12-06
 
 Issue #62 adds an explicit native AMD64 base-image canary, shared image build
