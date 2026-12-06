@@ -254,7 +254,7 @@ def apply_layer(lower: dict[str, dict], data: bytes) -> dict[str, dict]:
                         str(PurePosixPath(parent) / basename[4:])
                     ), False))
                 continue
-            if item.sparse or not (
+            if item.sparse is not None or not (
                 item.isfile() or item.isdir() or item.issym() or item.islnk()
                 or item.ischr() or item.isblk() or item.isfifo()
             ):
@@ -688,6 +688,14 @@ def canary(args: argparse.Namespace) -> dict:
                 version = decode(data)
                 result["tools"]["docker_client_version"] = version.get("Client", {}).get("Version")
                 result["tools"]["docker_server_version"] = version.get("Server", {}).get("Version")
+                for component in ("Client", "Server"):
+                    details = version.get(component)
+                    if not isinstance(details, dict) or not all(
+                        isinstance(details.get(field), str) and details[field]
+                        for field in ("Version", "GitCommit", "Os", "Arch")
+                    ):
+                        raise Inconclusive("complete Docker toolchain identity is unavailable")
+                    result["tools"]["docker_" + component.lower() + "_git_commit"] = details["GitCommit"]
             else:
                 result["tools"]["buildx_version"] = data.decode().strip()[:256]
         for number in (1, 2):
@@ -791,6 +799,9 @@ def main() -> int:
     ) as error:
         result = {
             "contract": "realm.image-reproducibility/v1", "status": "inconclusive",
+            "platform": PLATFORM,
+            "axes": {"reproducibility": "inconclusive", "vulnerability_sbom": "unverified",
+                     "runtime_isolation_smoke": "unverified"},
             "diagnostic": type(error).__name__ + ": comparison unavailable or unsupported; inspect inputs locally",
         }
     print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))

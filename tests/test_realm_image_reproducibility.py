@@ -280,6 +280,24 @@ class OciTests(unittest.TestCase):
         self.assertNotIn("sensitive payload", serialized)
         self.assertNotIn("private-target", serialized)
 
+    def test_cli_unavailable_input_keeps_machine_status_axes_without_private_path(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as temporary:
+            private = Path(temporary) / "private-missing-archive"
+            process = subprocess.run(
+                [sys.executable, str(Path(repro.__file__)), "compare",
+                 "--left", str(private), "--right", str(private)],
+                capture_output=True, text=True, timeout=15,
+            )
+        self.assertEqual(process.returncode, 2, process.stderr)
+        result = json.loads(process.stdout)
+        self.assertEqual(result["status"], "inconclusive")
+        self.assertEqual(result["axes"], {
+            "reproducibility": "inconclusive", "vulnerability_sbom": "unverified",
+            "runtime_isolation_smoke": "unverified",
+        })
+        self.assertNotIn(str(private), process.stdout)
+
     def test_canary_refuses_unsupported_host_before_writing_output(self):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "evidence"
