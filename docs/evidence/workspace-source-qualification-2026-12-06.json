@@ -1,0 +1,61 @@
+{
+  "schema_version": "realm.workspace-source-qualification/v1",
+  "observed_at": "2026-12-06T18:08:54Z",
+  "source_base": "f23dd2307fbb7401b1834f47e9cd069b3e340f09",
+  "scope": "Public source-qualified Linux local filesystem/Git lifecycle; no IDE launch, environment installation, release or private fleet",
+  "module_sha256": "2d9260b238ce04764714434131a578e05420da40887aac64146b0fbf40439df7",
+  "catalog_sha256": "9bac787932d0b015a4d640510e488da3c0e24c9bbe8ccdf33f9f56b36ef1bd5c",
+  "catalog_revision": "567ec67757feb259a932a8967af75efc7c6ac681",
+  "owner_catalog_validation": "passed exact public Hygiene helper; receipt authentication remains external",
+  "catalog_observation": "2026-11-09; preserved, freshness not assessed",
+  "selected_public_repositories": [
+    "egohygiene/realm",
+    "egohygiene/holon",
+    "egohygiene/sanctuary"
+  ],
+  "existing_clone_heads": {
+    "egohygiene/realm": "0a3bbdc379b54db07dc5103887af0dfe05f97a0a",
+    "egohygiene/holon": "a7734dba83305276b12932fcd4ce348044d9a2e9"
+  },
+  "new_public_clone_head": "93bf4e96ea31c50b67812e4f1ed61df5f496f8b5",
+  "new_public_clone": "Explicit later clone approval after partial apply; depth1 canonical HTTPS; no credentials or filters",
+  "deterministic_plan": true,
+  "implicit_clone_attempted": false,
+  "explicit_clone_completed": true,
+  "repeat_apply_byte_identical": true,
+  "relative_workspace_folders": 3,
+  "local_settings_refresh_preserved": true,
+  "doctor_projection": "verified",
+  "open_without_launch": {
+    "status": "blocked",
+    "diagnostics": [
+      "workspace.editor-unavailable"
+    ]
+  },
+  "existing_index_config_head_unchanged": true,
+  "unregister_preserved_all_clones": true,
+  "native_environment_conformance": "not-assessed",
+  "native_context": "not-selected",
+  "host_limits": {
+    "observed": "Linux AMD64/Python3.12.14/Git2.52 source filesystem",
+    "macos": "blocked",
+    "windows": "blocked",
+    "devcontainer_editor_mount_host": "unqualified"
+  },
+  "privacy": "No private inventory, local configuration, machine path, raw provider output or credentials included.",
+  "canary_observed_at": "2026-12-06T18:03:13Z",
+  "offline_gate": {
+    "command": "task ci:contracts",
+    "status": "passed",
+    "tests": 270,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "observed_at": "2026-12-06T18:08:54Z",
+    "source_state": "working candidate; module hash above binds executed code"
+  },
+  "focused_tests": {
+    "methods": 21,
+    "status": "passed"
+  }
+}

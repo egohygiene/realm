@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "organization": "example-consumer",
+  "repository_count": 3,
+  "observed_at": "2026-12-01",
+  "repositories": [
+    {
+      "name": "alpha",
+      "full_name": "example-consumer/alpha",
+      "visibility": "public",
+      "archived": false
+    },
+    {
+      "name": "private",
+      "full_name": "example-consumer/private",
+      "visibility": "private",
+      "archived": false
+    },
+    {
+      "name": "archive",
+      "full_name": "example-consumer/archive",
+      "visibility": "public",
+      "archived": true
+    }
+  ]
+}

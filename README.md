@@ -61,6 +61,11 @@ Synthetic controls and source checks do not establish image reproducibility.
 
 ## Local CI
 
+For pinned catalog planning, safe clone reuse and explicit public cloning, see
+[organization workspaces](docs/organization-workspaces.md). The source-qualified
+local lifecycle preserves repository environments; private machine configuration
+stays outside Git. Other hosts and actual editor integration remain unqualified.
+
 For local validation without hosted Actions, see [local CI](docs/local-ci.md).
 
 For a local command reference, the optional `reference` profile provides pinned

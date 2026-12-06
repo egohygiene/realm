@@ -31,6 +31,7 @@ tasks:
       - '"{{.PYTHON}}" tools/realm_mantle.py check'
       - '"{{.PYTHON}}" tools/realm_release.py check'
       - '"{{.PYTHON}}" tools/realm_image_evidence.py check-inputs'
+      - '"{{.PYTHON}}" tools/realm_workspace.py validate-fixtures'
       - task: profiles:check
       - task: devcontainer:check
       - task: devcontainers:check
@@ -301,6 +302,11 @@ tasks:
     desc: Explicitly provision the pinned user-owned cheat reference capability and guarded Bash activation.
     cmds:
       - '"{{.PYTHON}}" tools/realm_cheat.py bootstrap'
+
+  workspace:check:
+    desc: Validate workspace fixtures offline without cloning or changing repositories.
+    cmds:
+      - '"{{.PYTHON}}" tools/realm_workspace.py validate-fixtures'
 
   local-ci:doctor:
     desc: Diagnose act and Docker without starting repository checks.

@@ -41,6 +41,7 @@ Do not rewrite historical context to fit current understanding. Amend a record f
 - ADR-0002: Publish a minimal baseline plus composable variants
 - ADR-0003: Install Mantle for interactive use without misusing Dockerfile SHELL
 - ADR-0004: Project canonical profiles to the Dev Container standard
+- [ADR-0005: Project pinned catalogs into consumer-local workspaces](docs/decisions/ADR-0005-catalog-workspaces.md) — proposed
 
 ## ADR-0001: Keep profiles canonical instead of Dockerfiles
 

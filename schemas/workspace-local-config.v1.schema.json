@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.egohygiene.io/realm/workspace-local-config.v1.schema.json",
+  "title": "Realm workspace-local-config v1 proposed source contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "consumer_id",
+    "root",
+    "state_directory",
+    "existing_clones",
+    "classifications",
+    "extensions",
+    "settings",
+    "profile",
+    "distribution",
+    "catalog_max_age_days"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "realm.workspace-local-config/v1"
+    },
+    "consumer_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+      "maxLength": 128
+    },
+    "root": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "state_directory": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "existing_clones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "repository",
+          "root"
+        ],
+        "properties": {
+          "repository": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+            "maxLength": 200
+          },
+          "root": {
+            "type": "string",
+            "maxLength": 4096
+          }
+        }
+      },
+      "maxItems": 256
+    },
+    "classifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "repository",
+          "class"
+        ],
+        "properties": {
+          "repository": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+            "maxLength": 200
+          },
+          "class": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+            "maxLength": 128
+          }
+        }
+      },
+      "maxItems": 256
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9-]+[.][A-Za-z0-9.-]+$"
+      },
+      "maxItems": 256
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "git.autofetch": {
+          "type": "boolean"
+        },
+        "task.allowAutomaticTasks": {
+          "const": "off"
+        },
+        "editor.tabSize": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "files.trimTrailingWhitespace": {
+          "type": "boolean"
+        }
+      }
+    },
+    "profile": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "version",
+            "sha256"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+              "maxLength": 128
+            },
+            "version": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "distribution": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "version",
+            "sha256"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+              "maxLength": 128
+            },
+            "version": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "catalog_max_age_days": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 36500
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

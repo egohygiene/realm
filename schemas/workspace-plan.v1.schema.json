@@ -1,0 +1,421 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.egohygiene.io/realm/workspace-plan.v1.schema.json",
+  "title": "Realm workspace-plan v1 proposed source contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "consumer_id",
+    "profile",
+    "distribution",
+    "catalog",
+    "config_sha256",
+    "filters",
+    "host",
+    "repositories",
+    "plan_id",
+    "as_of",
+    "native_context"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "realm.workspace-plan/v1"
+    },
+    "consumer_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+      "maxLength": 128
+    },
+    "profile": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "version",
+            "sha256"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+              "maxLength": 128
+            },
+            "version": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "distribution": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "version",
+            "sha256"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+              "maxLength": 128
+            },
+            "version": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision",
+        "sha256",
+        "contract",
+        "validator_owner",
+        "validator_sha256",
+        "observed_at",
+        "visibility",
+        "freshness",
+        "validation",
+        "validation_scope"
+      ],
+      "properties": {
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "contract": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "validator_owner": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+          "maxLength": 200
+        },
+        "validator_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "observed_at": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "visibility": {
+          "enum": [
+            "public",
+            "private",
+            "internal"
+          ]
+        },
+        "freshness": {
+          "enum": [
+            "not-assessed",
+            "fresh",
+            "stale",
+            "unknown"
+          ]
+        },
+        "validation": {
+          "const": "owner-declaration-not-authenticated"
+        },
+        "validation_scope": {
+          "enum": [
+            "owner-native-source",
+            "synthetic-adapter-fixture"
+          ]
+        }
+      }
+    },
+    "config_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "filters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "include",
+        "exclude",
+        "classes",
+        "include_archived",
+        "include_private",
+        "offline"
+      ],
+      "properties": {
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+            "maxLength": 200
+          },
+          "maxItems": 256
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+            "maxLength": 200
+          },
+          "maxItems": 256
+        },
+        "classes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+            "maxLength": 128
+          },
+          "maxItems": 256
+        },
+        "include_archived": {
+          "type": "boolean"
+        },
+        "include_private": {
+          "type": "boolean"
+        },
+        "offline": {
+          "type": "boolean"
+        }
+      }
+    },
+    "host": {
+      "enum": [
+        "linux",
+        "blocked-macos",
+        "blocked-windows",
+        "blocked-other"
+      ]
+    },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "repository",
+          "class",
+          "class_source",
+          "visibility",
+          "archived",
+          "slot",
+          "selected",
+          "reason",
+          "action",
+          "inspection",
+          "location"
+        ],
+        "properties": {
+          "repository": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+            "maxLength": 200
+          },
+          "class": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "class_source": {
+            "enum": [
+              "consumer-local-hint",
+              "catalog",
+              "unknown"
+            ]
+          },
+          "visibility": {
+            "enum": [
+              "public",
+              "private",
+              "internal",
+              "unknown"
+            ]
+          },
+          "archived": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "slot": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+--[A-Za-z0-9_.-]+$"
+          },
+          "selected": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+            "maxLength": 128
+          },
+          "action": {
+            "enum": [
+              "reuse",
+              "clone",
+              "blocked",
+              "exclude"
+            ]
+          },
+          "inspection": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "head",
+              "branch",
+              "dirty",
+              "ahead",
+              "behind",
+              "worktree",
+              "fingerprint",
+              "diagnostics"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "missing",
+                  "ready",
+                  "dirty",
+                  "divergent",
+                  "invalid",
+                  "moved",
+                  "inaccessible"
+                ]
+              },
+              "head": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{40,64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "branch": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "dirty": {
+                "type": "boolean"
+              },
+              "ahead": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "behind": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "worktree": {
+                "type": "boolean"
+              },
+              "fingerprint": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "diagnostics": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+                  "maxLength": 128
+                },
+                "maxItems": 256
+              }
+            }
+          },
+          "location": {
+            "enum": [
+              "explicit",
+              "slot",
+              "owner-name",
+              "short-name"
+            ]
+          }
+        }
+      },
+      "maxItems": 256
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "as_of": {
+      "type": "string",
+      "pattern": "Z$",
+      "maxLength": 80
+    },
+    "native_context": {
+      "enum": [
+        "not-selected",
+        "unqualified-bindings"
+      ]
+    }
+  }
+}
