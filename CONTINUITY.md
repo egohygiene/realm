@@ -1,5 +1,29 @@
 # Realm continuity
 
+## Native local-CI repair candidate — 2026-12-06
+
+[The actual ARM64 probe](https://github.com/egohygiene/realm/actions/runs/47639497490)
+at f2496d4e409cbd02b97c6d53e7319e562aefa5b4 executed pinned act online and
+offline installs/version checks on a native ARM64 client/engine. The selected
+run failed honestly: the direct suite raced with a reaped process (/proc ESRCH),
+and the act fixture attempted Git whitespace validation in a copied workspace.
+Both required failures stayed visible; no owned labelled containers remained.
+The temporary helper was retired at 850821c640aecb255f50ed89aafc38e96c5a8e14.
+
+Candidate branch fix/48-native-local-ci-20261206 accepts only missing-process
+errors in the asynchronous cleanup assertion. Canonical task ci:contracts now
+retains the Git whitespace gate; the direct manifest invokes that task and the
+act fixture keeps its complete unit suite without assuming copied Git metadata.
+Deadlines, cleanup ownership, source/tool/image pins, credential isolation,
+unsupported selections and nonzero aggregate semantics remain unchanged.
+
+No final candidate pass is asserted here. Qualify direct/act on native ARM64
+and AMD64, stress the existing cleanup case, and prove the canonical whitespace
+gate rejects a deliberate tracked whitespace mutation before accepting this fix.
+Native Apple Silicon Dev Container, service/Docker-action cleanup and published
+capability availability remain separate under issue48. No release or image
+publication, settings change, artifacts or cache upload is selected.
+
 ## Accepted native AMD64 canary — 2026-12-06
 
 [PR #70](https://github.com/egohygiene/realm/pull/70) merged as

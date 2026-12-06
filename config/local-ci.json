@@ -4,7 +4,7 @@
     {
       "id": "offline-contracts-direct",
       "kind": "direct",
-      "command": ["task", "check"],
+      "command": ["task", "ci:contracts"],
       "timeout_seconds": 600,
       "required": true
     },

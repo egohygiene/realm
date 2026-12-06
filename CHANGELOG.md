@@ -6,6 +6,11 @@ is invented from source commits or image tags.
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep Git whitespace validation in the canonical direct local-CI task, and
+  tolerate a process disappearing during the bounded cleanup assertion.
+
 ### Added
 
 - Bounded native AMD64 image reproducibility canary with independent uncached

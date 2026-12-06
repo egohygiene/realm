@@ -290,6 +290,7 @@ tasks:
     desc: Run the read-only, architecture-independent CI checks.
     cmds:
       - task: check
+      - git diff --check
 
   act:install:
     desc: Install the checksum-pinned local act development client.

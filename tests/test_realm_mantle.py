@@ -215,7 +215,7 @@ class RealmMantleTests(unittest.TestCase):
             while process_status.exists():
                 try:
                     state = process_status.read_text().split()[2]
-                except FileNotFoundError:
+                except (FileNotFoundError, ProcessLookupError):
                     break
                 if state == "Z":
                     break

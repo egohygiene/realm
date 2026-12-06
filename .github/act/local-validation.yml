@@ -18,5 +18,5 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # Same pin as validate.yml; act emulates this step.
       - name: Run the canonical dependency-free unit test command
         run: python3 -m unittest discover --start-directory tests --pattern 'test_*.py' --verbose
-      - name: Check tracked whitespace
-        run: git diff --check
+      # Git-aware whitespace validation runs in the direct task ci:contracts.
+      # act checkout emulation supplies copied source without guaranteed Git metadata.
