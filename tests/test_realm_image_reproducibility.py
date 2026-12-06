@@ -312,5 +312,79 @@ class OciTests(unittest.TestCase):
             self.assertFalse(output.exists())
 
 
+class GitLfsConfigurationTests(unittest.TestCase):
+    def run_repair(self, path):
+        import subprocess
+        installer = Path(__file__).resolve().parents[1] / "images/base/scripts/install-apt-packages"
+        return subprocess.run(
+            ["bash", "-c", 'source "$1"; canonicalize_git_lfs_configuration "$2"',
+             "realm-lfs-config-test", str(installer), str(path)],
+            capture_output=True, text=True, timeout=15,
+        )
+
+    def test_randomized_lfs_key_order_repairs_without_changing_git_semantics(self):
+        import os
+        import subprocess
+        lines = [
+            "\tclean = git-lfs clean -- %f\n",
+            "\tprocess = git-lfs filter-process\n",
+            "\trequired = true\n",
+            "\tsmudge = git-lfs smudge -- %f\n",
+        ]
+        prefix = "# preserved system prose\n[core]\n\tautocrlf = false\n[filter \"lfs\"]\n"
+        suffix = "# preserved LFS prose\n[include]\n\tpath = optional-system-config\n"
+        with tempfile.TemporaryDirectory() as temporary:
+            results = []
+            for number, ordered in enumerate((lines, list(reversed(lines)), lines[2:] + lines[:2])):
+                path = Path(temporary) / ("config-" + str(number))
+                path.write_text(prefix + "".join(ordered) + suffix)
+                os.chmod(path, 0o640)
+                identity = path.stat()
+                before = subprocess.check_output(
+                    ["git", "config", "--file", str(path), "--null", "--list"]
+                ).split(b"\0")
+                repaired = self.run_repair(path)
+                self.assertEqual(repaired.returncode, 0, repaired.stderr)
+                after = subprocess.check_output(
+                    ["git", "config", "--file", str(path), "--null", "--list"]
+                ).split(b"\0")
+                self.assertEqual(sorted(before), sorted(after))
+                self.assertEqual(path.stat().st_ino, identity.st_ino)
+                self.assertEqual(path.stat().st_mode, identity.st_mode)
+                self.assertEqual(path.stat().st_uid, identity.st_uid)
+                self.assertEqual(path.stat().st_gid, identity.st_gid)
+                self.assertEqual(path.read_text(), prefix + "".join(lines) + suffix)
+                results.append(path.read_bytes())
+                repeated = self.run_repair(path)
+                self.assertEqual(repeated.returncode, 0, repeated.stderr)
+                self.assertEqual(path.read_bytes(), results[-1])
+            self.assertEqual(results[0], results[1])
+            self.assertEqual(results[1], results[2])
+
+    def test_unexpected_lfs_values_or_keys_reject_without_replacing_config(self):
+        base = (
+            '[filter "lfs"]\n'
+            '\tclean = git-lfs clean -- %f\n'
+            '\tprocess = git-lfs filter-process\n'
+            '\trequired = true\n'
+            '\tsmudge = git-lfs smudge -- %f\n'
+        )
+        variants = [
+            base.replace("required = true", "required = false"),
+            base + "\tcustom = preserve-me\n",
+            base + "\tclean = duplicate\n",
+            base.replace('[filter "lfs"]', '[filter "other"]'),
+        ]
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "config"
+            for value in variants:
+                with self.subTest(value=value):
+                    path.write_text(value)
+                    repaired = self.run_repair(path)
+                    self.assertNotEqual(repaired.returncode, 0)
+                    self.assertEqual(path.read_text(), value)
+                    self.assertEqual(list(path.parent.glob("config.realm.*")), [])
+
+
 if __name__ == "__main__":
     unittest.main()

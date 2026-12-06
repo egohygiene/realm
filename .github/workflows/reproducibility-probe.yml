@@ -50,6 +50,12 @@ jobs:
               environment.write("REALM_PROBE_BUILDER=" + pinned + "\n")
           PY
 
+      - name: Check the repaired image source and focused controls
+        run: |
+          bash -n images/base/scripts/install-apt-packages images/base/scripts/verify-apt-packages
+          shellcheck images/base/scripts/install-apt-packages images/base/scripts/verify-apt-packages
+          python3 -m unittest discover -s tests -p test_realm_image_reproducibility.py -v
+
       - name: Run both independent uncached Realm builds and comparator controls
         shell: bash
         env:

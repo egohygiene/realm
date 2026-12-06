@@ -216,7 +216,22 @@ source 7085ad3d7b3705f0afffc5c5a6d798b213260ed2, passed after disposable-state
 cleanup: two independent builders produced equal OCI identity, filesystem
 content/metadata, runtime config and raw tar bytes. Both builders were removed.
 The archive SHA-256 was 5c9d111c291c863bb4ca8a30993fc374066b4b9798d1df8e0c03cc64551003e3.
-This is a bounded observation for that exact source/toolchain pair. The initial
-/etc/gitconfig mismatch still requires scrutiny: this pair's unique key order
-and entry hashes matched, while upstream Git LFS 3.6.1 installs its filter keys
-by iterating a Go map. Broader repeated-build determinism is not inferred.
+This is a bounded observation for that exact source/toolchain pair. That pair's /etc/gitconfig key order and entry hashes matched; later repeated
+qualification below exposed and diagnosed the remaining intermittent defect.
+A passing bounded pair does not establish universal repeated-build determinism.
+
+The [later failing LFS-order probe](evidence/image-reproducibility-lfs-order-probe.v1.json)
+at source 7e42b2d67b6ca3b7c5dbe57f989932c09cb39774 isolated the remaining
+/etc/gitconfig content difference. Both actual files contained unique keys and
+had the same sorted-entry hash; safe key-order observations differed as
+smudge/process/required/clean versus required/clean/smudge/process. Values were
+not output. This establishes a key-order-only defect consistent with Git LFS
+3.6.1's [map iteration during installation](https://github.com/git-lfs/git-lfs/blob/v3.6.1/lfs/attribute.go).
+
+The installer now validates the exact four expected LFS filter values and
+canonicalizes only their order within the existing LFS section. It preserves
+other configuration, comments, section position, inode ownership and modes;
+unexpected values/keys or unsupported section forms fail before replacement.
+Real Bash/Git controls verify byte stability across input orders, unchanged Git
+semantics and fail-closed preservation of unexpected configuration. This is a
+recipe repair; filesystem comparison still compares the complete config bytes.

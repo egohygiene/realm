@@ -21,8 +21,10 @@ mismatches to four generated-content files. Canonical cleanup now removes only
 APT/dpkg transaction logs and ldconfig aux-cache, retaining /etc/ld.so.cache.
 The third probe 7085ad3d passed every OCI/filesystem/runtime-config comparison
 and raw tar equality with two fresh builders. Its safe receipt preserves that
-bounded observation; the initial Git LFS config-order cause remains under
-review. Both generated bundles are refreshed from the exact canonical emitter.
+bounded observation. A later repeated probe at 7e42b2d6 captured the remaining
+Git LFS defect: identical unique-key values, differing order. The canonical
+installer now verifies and reorders only those four filter keys, preserving
+other configuration, section placement, ownership and modes. Both generated bundles are refreshed from the exact canonical emitter.
 Final current-head offline/native/probe results must still be checked.
 Vulnerability/SBOM and runtime smoke remain separate unverified axes in this
 canary. Historical image/scanner/lock receipts and policy bytes are preserved.
