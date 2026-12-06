@@ -1,5 +1,47 @@
 # Realm continuity
 
+## Image reproducibility source checkpoint — 2026-12-06
+
+Issue #62 adds an explicit native AMD64 base-image canary, shared image build
+adapter, dependency-free OCI semantic comparator, and timestamp-defect/repaired
+synthetic controls. Candidate branch: feat/62-image-reproducibility-20261206,
+based on verified main 7ec642ccd2aaf5a713c8a287458cca52b098d7a8.
+
+The selected cloud environment failed startup before commands could execute.
+Public CI at a37b0277 passed the complete offline gate (243 tests). The
+branch probe actually built the selected native AMD64 image twice using fresh
+uncached digest-pinned BuildKit builders and recorded a FAIL verdict: 58 paths
+differed, mostly mtimes with several package-generated content differences.
+Both owned builders were removed. The safe first-probe receipt indexes that
+exact older source and workflow; later heads require their own checks. Keep #62
+open for final review and any selected deterministic-image repair.
+
+The second actual probe d5783f68 controlled exporter timestamps and reduced
+mismatches to four generated-content files. Canonical cleanup now removes only
+APT/dpkg transaction logs and ldconfig aux-cache, retaining /etc/ld.so.cache.
+The third probe 7085ad3d passed every OCI/filesystem/runtime-config comparison
+and raw tar equality with two fresh builders. Its safe receipt preserves that
+bounded observation. A later repeated probe at 7e42b2d6 captured the remaining
+Git LFS defect: identical unique-key values, differing order. The canonical
+installer now verifies and reorders only those four filter keys, preserving
+other configuration, section placement, ownership and modes. Both generated bundles are refreshed from the exact canonical emitter.
+The exact NUL-delimited LFS repair at 85f87afd passed Bash/ShellCheck, all
+23 focused controls and a real independent two-build comparison. Both outputs
+had identical OCI/filesystem/runtime content and archive SHA-256
+623555bdec5a1ad1a1913f4cf8b337bdd7233c3d2d3d95e8284535a076983758.
+The repaired filter's sorted semantic hash matches the earlier failing pair.
+Both canonical generated bundles are refreshed again from exact emitter bytes.
+Independent review closed two edge cases: bind the already-frozen projection
+bytes/hashes/modes directly to Git, and preserve indented unrelated Git sections.
+Both regressions and 24 focused controls passed at reviewed source 9e22f814;
+its two actual independent images also matched every comparison. The exact
+canonical emitter refreshed the final six affected bundle files. Final
+current-head 249-test aggregate/native/probe results must still be checked.
+Vulnerability/SBOM and runtime smoke remain separate unverified axes in this
+canary. Historical image/scanner/lock receipts and policy bytes are preserved.
+No image publication, release, registry tag, settings or deployment is selected.
+See docs/image-reproducibility.md for invocation, evidence and limitations.
+
 ## Reference bootstrap checkpoint — 2026-11-13
 
 The maintainer selected [issue40](https://github.com/egohygiene/realm/issues/40)
