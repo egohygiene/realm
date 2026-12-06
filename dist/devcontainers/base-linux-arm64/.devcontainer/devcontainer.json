@@ -1,7 +1,7 @@
 {
   "build": {
     "args": {
-      "IMAGE_REVISION": "source-input-sha256:0f183a147951247edf89a83ab8cb5f28d79fda8cd0b34f9ba77e1c86f3640306",
+      "IMAGE_REVISION": "source-input-sha256:bdec574bbdaa7df649bd86916376eb792ecd45f983dd1607fe08992146f3782b",
       "IMAGE_VERSION": "0.0.0-dev"
     },
     "context": "..",

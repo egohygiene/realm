@@ -25,7 +25,13 @@ bounded observation. A later repeated probe at 7e42b2d6 captured the remaining
 Git LFS defect: identical unique-key values, differing order. The canonical
 installer now verifies and reorders only those four filter keys, preserving
 other configuration, section placement, ownership and modes. Both generated bundles are refreshed from the exact canonical emitter.
-Final current-head offline/native/probe results must still be checked.
+The exact NUL-delimited LFS repair at 85f87afd passed Bash/ShellCheck, all
+23 focused controls and a real independent two-build comparison. Both outputs
+had identical OCI/filesystem/runtime content and archive SHA-256
+623555bdec5a1ad1a1913f4cf8b337bdd7233c3d2d3d95e8284535a076983758.
+The repaired filter's sorted semantic hash matches the earlier failing pair.
+Both canonical generated bundles are refreshed again from exact emitter bytes.
+Final current-head aggregate/native/probe results must still be checked.
 Vulnerability/SBOM and runtime smoke remain separate unverified axes in this
 canary. Historical image/scanner/lock receipts and policy bytes are preserved.
 No image publication, release, registry tag, settings or deployment is selected.

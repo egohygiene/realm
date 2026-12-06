@@ -528,6 +528,79 @@ write_inventory() {
 }
 
 
+# @description Preserve LFS filter values while making package-generated key order stable.
+# @arg $1 string Existing Git configuration path.
+canonicalize_git_lfs_configuration() {
+    local config_path="$1"
+    local index
+    local temporary
+    local -a keys
+    local -a actual_values
+    local -a properties=(clean process required smudge)
+    local -a values=(
+        "git-lfs clean -- %f"
+        "git-lfs filter-process"
+        "true"
+        "git-lfs smudge -- %f"
+    )
+
+    [[ -f "${config_path}" && ! -L "${config_path}" ]] \
+        || die "system Git configuration must be an ordinary file"
+    mapfile -t keys < <(
+        git config --file "${config_path}" --name-only --get-regexp '^filter\.lfs\.'
+    )
+    [[ "${#keys[@]}" -eq 4 ]] \
+        || die "unexpected LFS filter keys; canonicalization refused"
+    for index in "${!properties[@]}"; do
+        actual_values=()
+        mapfile -d "" -t actual_values < <(
+            git config --file "${config_path}" --null \
+                --get-all "filter.lfs.${properties[index]}"
+        )
+        [[ "${#actual_values[@]}" -eq 1 \
+            && "${actual_values[0]}" == "${values[index]}" ]] \
+            || die "unexpected LFS filter value; canonicalization refused"
+    done
+
+    temporary="$(mktemp "${config_path}.realm.XXXXXX")"
+    # Keep the LFS section in place, including comments and all unrelated Git
+    # configuration. Reorder only the four verified single-line generated keys.
+    if ! awk '
+        /^\[/ {
+            in_lfs = ($0 == "[filter \"lfs\"]")
+            if (in_lfs) {
+                sections += 1
+                print
+                print "\tclean = git-lfs clean -- %f"
+                print "\tprocess = git-lfs filter-process"
+                print "\trequired = true"
+                print "\tsmudge = git-lfs smudge -- %f"
+                next
+            }
+        }
+        in_lfs && /^[[:space:]]*(clean|process|required|smudge)[[:space:]]*=/ { next }
+        { print }
+        END { if (sections != 1) exit 1 }
+    ' "${config_path}" > "${temporary}"; then
+        rm --force "${temporary}"
+        die "unsupported LFS filter section; canonicalization refused"
+    fi
+    for index in "${!properties[@]}"; do
+        actual_values=()
+        mapfile -d "" -t actual_values < <(
+            git config --file "${temporary}" --null \
+                --get-all "filter.lfs.${properties[index]}"
+        )
+        [[ "${#actual_values[@]}" -eq 1 \
+            && "${actual_values[0]}" == "${values[index]}" ]] \
+            || { rm --force "${temporary}"; die "canonical LFS semantics changed"; }
+    done
+    # Writing the existing inode preserves ownership and permissions.
+    cat "${temporary}" > "${config_path}"
+    rm --force "${temporary}"
+}
+
+
 # @description Remove download caches and nondeterministic package-build state.
 clean_package_manager_state() {
     apt-get clean
@@ -594,7 +667,7 @@ main() {
     done
 
     [[ -f "${lock_path}" ]] || die "lock file does not exist: ${lock_path}"
-    for command_name in apt-cache apt-get awk dpkg dpkg-query find install jq sha256sum; do
+    for command_name in apt-cache apt-get awk cat dpkg dpkg-query find git install jq mktemp sha256sum; do
         require_command "${command_name}"
     done
     install -d --mode="0755" "${REALM_PACKAGE_DIRECTORY}"
@@ -613,6 +686,7 @@ main() {
     disable_upstream_sources
     write_snapshot_sources "${lock_path}"
     install_locked_packages "${lock_path}"
+    canonicalize_git_lfs_configuration /etc/gitconfig
     write_inventory "${lock_path}" "${build_revision}"
     clean_package_manager_state
     printf "Realm apt installation complete: %s\n" \

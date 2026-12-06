@@ -11,7 +11,8 @@ the profile resolver, signed snapshot configuration and committed package lock.
 The canary obtains its bounded context from the existing Dev Container
 projection's validated source graph. It copies only canonical recipe, scripts,
 catalog, base profile, config, license and selected architecture lock.
-Normal image:build, installed-lock verification and smoke Tasks retain behavior.
+Normal image:build retains its default command contract; existing installed-lock
+verification and smoke gates remain.
 
 ## Explicit verification
 
@@ -235,3 +236,13 @@ unexpected values/keys or unsupported section forms fail before replacement.
 Real Bash/Git controls verify byte stability across input orders, unchanged Git
 semantics and fail-closed preservation of unexpected configuration. This is a
 recipe repair; filesystem comparison still compares the complete config bytes.
+
+The [actual repaired LFS probe](evidence/image-reproducibility-lfs-repair-probe.v1.json)
+at source 85f87afd752e024542902d458bc51875f26e4fb7 passed all comparisons.
+Both independent builders produced archive SHA-256
+623555bdec5a1ad1a1913f4cf8b337bdd7233c3d2d3d95e8284535a076983758,
+including equal manifest/config/layers and full filesystem metadata. Safe
+config diagnostics confirm clean/process/required/smudge order in both outputs,
+with unchanged sorted-entry hashes from the failing case. Bash/ShellCheck and
+23 focused controls passed before the builds. Both builders were removed.
+Final current-head aggregate/native qualification is recorded in the PR.
