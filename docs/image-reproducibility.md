@@ -160,10 +160,11 @@ execution behavior. None independently demonstrates repeated-build content
 equality. Registry identity, signatures, release readiness, image publication
 and security policy remain outside this local comparison.
 
-Current qualification: source and synthetic controls require exact-head CI
-results recorded in the pull request. The selected cloud workspace failed
-startup before any commands could run there. No local Docker builds or native
-image reproducibility result are claimed by this source document.
+The selected cloud workspace failed startup before any commands could run
+there. The actual image observations below ran separately in read-only public
+GitHub Actions. Their receipts bind their own exact source/toolchain identities;
+current-head offline, native smoke and canary results are linked in the pull
+request. Source generation and synthetic controls alone establish no image proof.
 
 The candidate PR also contains a branch-scoped read-only public Linux probe.
 It resolves official moby/buildkit:v0.35.1 once to a digest before invoking the
