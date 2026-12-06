@@ -1,0 +1,81 @@
+name: Reproducibility source probe
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "realm-reproducibility-probe-${{ github.event.pull_request.number }}"
+  cancel-in-progress: false
+
+jobs:
+  selected-image:
+    if: github.head_ref == 'feat/62-image-reproducibility-20261206'
+    name: Independent native AMD64 image builds
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out the exact candidate without persisted credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Install checksum-verified Task
+        uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2.2.0
+        with:
+          version: "3.53.1"
+          checksum: "a54a408f6861ff921f6e87774180db31bacd8c1e7c944ca696db9fea49a82fc7"
+
+      - name: Resolve one official BuildKit version to an immutable digest
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          test "$(dpkg --print-architecture)" = amd64
+          python3 - <<'PY'
+          import os, re, subprocess
+          selected = "moby/buildkit:v0.35.1"
+          output = subprocess.check_output(
+              ["docker", "buildx", "imagetools", "inspect", selected],
+              text=True, timeout=120,
+          )
+          digests = re.findall(r"^Digest:\s+(sha256:[0-9a-f]{64})\s*$", output, re.MULTILINE)
+          if len(digests) != 1:
+              raise SystemExit("official builder digest resolution was inconclusive")
+          pinned = selected + "@" + digests[0]
+          print("Selected official builder: " + pinned)
+          with open(os.environ["GITHUB_ENV"], "a") as environment:
+              environment.write("REALM_PROBE_BUILDER=" + pinned + "\n")
+          PY
+
+      - name: Run both independent uncached Realm builds and comparator controls
+        shell: bash
+        env:
+          SOURCE_REVISION: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache/realm/reproducibility
+          task image:reproducibility \
+            SOURCE_REVISION="$SOURCE_REVISION" \
+            BUILDKIT_IMAGE="$REALM_PROBE_BUILDER" \
+            OUTPUT="$PWD/.cache/realm/reproducibility/probe"
+
+      - name: Retain bounded comparison in the workflow log
+        if: always()
+        shell: bash
+        run: |
+          if test -f .cache/realm/reproducibility/probe/reproducibility.json; then
+            cat .cache/realm/reproducibility/probe/reproducibility.json
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path(".cache/realm/reproducibility/probe")
+          # Inputs are public canonical source; no credentials or custom build secrets.
+          # Keep only bounded trailing diagnostic lines, with no artifact/cache upload.
+          for path in sorted(root.glob("*.log")):
+              print("Local probe diagnostic: " + path.name)
+              lines = path.read_text(errors="replace").splitlines()
+              print("\n".join(lines[-40:])[:16000])
+          PY

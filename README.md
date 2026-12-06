@@ -55,6 +55,10 @@ truth.
 - [`docs/image-evidence.md`](docs/image-evidence.md) documents explicit installed-image
   SBOM/vulnerability capture, immutable identity boundaries and local-only proof.
 
+See the [same-platform reproducibility canary](docs/image-reproducibility.md) for
+explicit independent clean rebuilds and separate OCI/filesystem comparisons.
+Synthetic controls and source checks do not establish image reproducibility.
+
 ## Local CI
 
 For local validation without hosted Actions, see [local CI](docs/local-ci.md).

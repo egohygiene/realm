@@ -1,5 +1,21 @@
 # Realm continuity
 
+## Image reproducibility source checkpoint — 2026-12-06
+
+Issue #62 adds an explicit native AMD64 base-image canary, shared image build
+adapter, dependency-free OCI semantic comparator, and timestamp-defect/repaired
+synthetic controls. Candidate branch: feat/62-image-reproducibility-20261206,
+based on verified main 7ec642ccd2aaf5a713c8a287458cca52b098d7a8.
+
+The selected cloud environment failed startup before commands could execute.
+Actual exact-head source/fixture checks must be read from the candidate PR CI;
+no local Docker or two-build Realm image proof is recorded here. Keep #62 open
+until both independent selected-image builds and their verdict are observed.
+Vulnerability/SBOM and runtime smoke remain separate unverified axes in this
+canary. Historical image/scanner/lock receipts and policy bytes are preserved.
+No image publication, release, registry tag, settings or deployment is selected.
+See docs/image-reproducibility.md for invocation, evidence and limitations.
+
 ## Reference bootstrap checkpoint — 2026-11-13
 
 The maintainer selected [issue40](https://github.com/egohygiene/realm/issues/40)

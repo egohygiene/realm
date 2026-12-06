@@ -113,6 +113,26 @@ tasks:
     cmds:
       - '"{{.PYTHON}}" tools/realm_image_evidence.py verify --directory "$REALM_EVIDENCE_DIRECTORY"'
 
+  image:reproducibility:
+    desc: Explicitly rebuild native AMD64 base twice with isolated uncached builders; publish nothing.
+    requires:
+      vars: [SOURCE_REVISION, BUILDKIT_IMAGE, OUTPUT]
+    env:
+      REALM_REPRO_REVISION: '{{.SOURCE_REVISION}}'
+      REALM_REPRO_BUILDER: '{{.BUILDKIT_IMAGE}}'
+      REALM_REPRO_OUTPUT: '{{.OUTPUT}}'
+    cmds:
+      - '"{{.PYTHON}}" tools/realm_image_reproducibility.py canary --source-revision "$REALM_REPRO_REVISION" --builder-image "$REALM_REPRO_BUILDER" --output "$REALM_REPRO_OUTPUT"'
+
+  image:reproducibility:controls:
+    desc: Run synthetic timestamp-defect and repaired controls; no Realm image is built.
+    requires:
+      vars: [OUTPUT]
+    env:
+      REALM_REPRO_OUTPUT: '{{.OUTPUT}}'
+    cmds:
+      - '"{{.PYTHON}}" tools/realm_image_reproducibility.py controls --output "$REALM_REPRO_OUTPUT"'
+
   profiles:check:
     desc: Validate profile admission and checked-in publication declarations.
     cmds:
@@ -191,17 +211,13 @@ tasks:
     preconditions:
       - sh: 'test "{{.ARCH}}" = "amd64" || test "{{.ARCH}}" = "arm64"'
         msg: 'ARCH must be "amd64" or "arm64".'
+    env:
+      REALM_BUILD_ARCH: '{{.ARCH}}'
+      REALM_BUILD_REVISION: '{{.IMAGE_REVISION}}'
+      REALM_BUILD_VERSION: '{{.IMAGE_VERSION}}'
+      REALM_BUILD_IMAGE: '{{.IMAGE}}'
     cmds:
-      - >-
-        docker build
-        --file "images/base/Dockerfile"
-        --platform "linux/{{.ARCH}}"
-        --progress "plain"
-        --pull
-        --tag "{{.IMAGE}}"
-        --build-arg "IMAGE_REVISION={{.IMAGE_REVISION}}"
-        --build-arg "IMAGE_VERSION={{.IMAGE_VERSION}}"
-        "."
+      - '"{{.PYTHON}}" tools/realm_image_build.py --architecture "$REALM_BUILD_ARCH" --revision "$REALM_BUILD_REVISION" --version "$REALM_BUILD_VERSION" --image "$REALM_BUILD_IMAGE"'
 
   image:verify-base:
     desc: Verify configured platform manifests belong to the pinned OCI index.

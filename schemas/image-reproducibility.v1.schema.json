@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/egohygiene/realm/schemas/image-reproducibility.v1.schema.json",
+  "title": "Realm local image reproducibility comparison",
+  "type": "object",
+  "required": [
+    "contract",
+    "status"
+  ],
+  "properties": {
+    "contract": {
+      "const": "realm.image-reproducibility/v1"
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "fail",
+        "inconclusive"
+      ]
+    },
+    "platform": {
+      "const": "linux/amd64"
+    },
+    "axes": {
+      "type": "object",
+      "required": [
+        "reproducibility",
+        "vulnerability_sbom",
+        "runtime_isolation_smoke"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "reproducibility": {
+          "enum": [
+            "pass",
+            "fail",
+            "inconclusive"
+          ]
+        },
+        "vulnerability_sbom": {
+          "const": "unverified"
+        },
+        "runtime_isolation_smoke": {
+          "const": "unverified"
+        }
+      }
+    },
+    "comparisons": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "oci_index",
+        "oci_manifest",
+        "oci_config",
+        "compressed_layers",
+        "uncompressed_layers",
+        "normalized_filesystem",
+        "runtime_configuration",
+        "raw_archive_bytes"
+      ],
+      "properties": {
+        "oci_index": {
+          "type": "boolean"
+        },
+        "oci_manifest": {
+          "type": "boolean"
+        },
+        "oci_config": {
+          "type": "boolean"
+        },
+        "compressed_layers": {
+          "type": "boolean"
+        },
+        "uncompressed_layers": {
+          "type": "boolean"
+        },
+        "normalized_filesystem": {
+          "type": "boolean"
+        },
+        "runtime_configuration": {
+          "type": "boolean"
+        },
+        "raw_archive_bytes": {
+          "type": "boolean"
+        }
+      }
+    },
+    "images": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object"
+      }
+    },
+    "runs": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "number",
+          "builder",
+          "status"
+        ]
+      }
+    },
+    "differences": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "fields",
+          "possible_causes",
+          "left_sha256",
+          "right_sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "possible_causes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "left_sha256": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "right_sha256": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "difference_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "difference_limit": {
+      "const": 1000
+    },
+    "diagnostic": {
+      "type": "string",
+      "maxLength": 512
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "pass",
+              "fail"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "platform",
+          "comparisons",
+          "images",
+          "differences",
+          "difference_count",
+          "axes"
+        ]
+      }
+    }
+  ]
+}
