@@ -1,9 +1,5 @@
 # Realm continuity
 
-## Native ARM64 local-CI qualification attempt — 2026-12-06
-
-A temporary unmerged read-only workflow selects exact source f2496d4e409cbd02b97c6d53e7319e562aefa5b4 on a standard native ARM64 runner. It attempts the existing pinned act installer, offline replay and unchanged direct/act validation manifest. No result is asserted before execution. No provider/release workflow, artifact/cache upload or persistent source change is selected. The helper is retired after the attempt; actual results belong in issue48.
-
 ## Accepted native AMD64 canary — 2026-12-06
 
 [PR #70](https://github.com/egohygiene/realm/pull/70) merged as
