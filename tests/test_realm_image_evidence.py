@@ -838,8 +838,12 @@ class PortableEvidenceTests(unittest.TestCase):
             name for name, checksum in receipt["source"]["inputs"].items()
             if tool.digest((ROOT / name).read_bytes()) != checksum
         }
-        self.assertEqual(drift, {"catalog/capabilities.json",
-                                "images/base/packages/locks/debian-trixie-amd64.lock.json"})
+        self.assertEqual(drift, {
+            "catalog/capabilities.json",
+            "images/base/packages/locks/debian-trixie-amd64.lock.json",
+            "images/base/scripts/install-apt-packages",
+            "images/base/scripts/verify-apt-packages",
+        })
         self.assertEqual(receipt["state"], "limited")
         self.assertFalse(receipt["release_ready"])
 
