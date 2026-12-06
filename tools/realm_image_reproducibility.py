@@ -81,6 +81,19 @@ def safe_path(name: str, *, root: bool = False) -> str:
     return name
 
 
+def timestamp_value(value: object) -> str:
+    """Canonicalize decimal spelling without dropping fractional precision."""
+    text = str(value)
+    if len(text) > 128:
+        raise Inconclusive("filesystem timestamp exceeds budget")
+    number = decimal.Decimal(text)
+    if not number.is_finite() or abs(number.as_tuple().exponent) > 128:
+        raise Inconclusive("unsupported filesystem timestamp")
+    with decimal.localcontext() as context:
+        context.prec = max(28, len(number.as_tuple().digits))
+        return format(number.normalize(), "f")
+
+
 def record_hash(value: object) -> str:
     return sha(json_bytes(value))
 
@@ -296,11 +309,16 @@ def apply_layer(lower: dict[str, dict], data: bytes) -> dict[str, dict]:
                 raise Inconclusive("hardlink target is unavailable or unsupported")
             expected_metadata = (
                 item.mode, item.uid, item.gid,
-                str(decimal.Decimal(str(item.pax_headers.get("mtime", item.mtime))).normalize()),
+                timestamp_value(item.pax_headers.get("mtime", item.mtime)),
             )
+            link_xattrs = dict(sorted(
+                (key[13:], sha(value.encode("utf-8", "surrogateescape")))
+                for key, value in item.pax_headers.items()
+                if key.startswith("SCHILY.xattr.")
+            ))
             if expected_metadata != (
                 inode["mode"], inode["uid"], inode["gid"], inode["mtime"]
-            ):
+            ) or link_xattrs != inode["xattrs"]:
                 raise Inconclusive("hardlink metadata conflicts with its target")
             filesystem[name] = inode
             continue
@@ -309,12 +327,10 @@ def apply_layer(lower: dict[str, dict], data: bytes) -> dict[str, dict]:
             else "symlink" if item.issym() else "character" if item.ischr()
             else "block" if item.isblk() else "fifo"
         )
-        mtime = decimal.Decimal(str(item.pax_headers.get("mtime", item.mtime)))
-        if not mtime.is_finite():
-            raise Inconclusive("non-finite filesystem timestamp")
+        mtime = timestamp_value(item.pax_headers.get("mtime", item.mtime))
         metadata = {
             "type": kind, "mode": item.mode, "uid": item.uid, "gid": item.gid,
-            "mtime": str(mtime.normalize()),
+            "mtime": mtime,
             "xattrs": dict(sorted(
                 (key[13:], sha(value.encode("utf-8", "surrogateescape")))
                 for key, value in item.pax_headers.items()
@@ -413,6 +429,65 @@ def compare(left: Path, right: Path, selected_platform: str = PLATFORM) -> dict:
     }
 
 
+def git_config_diagnostic(paths: list[Path]) -> dict:
+    """Diagnose unique-key ordering without exposing config or credential values."""
+    observations = []
+    for path in paths:
+        selected = None
+        with tarfile.open(path, "r:") as archive:
+            index = decode(archive.extractfile("index.json").read())
+            manifest = decode(archive.extractfile(
+                "blobs/sha256/" + index["manifests"][0]["digest"][7:]
+            ).read())
+            for descriptor in manifest["layers"]:
+                payload = archive.extractfile(
+                    "blobs/sha256/" + descriptor["digest"][7:]
+                ).read()
+                if descriptor["mediaType"].endswith("+gzip"):
+                    payload = gzip.decompress(payload)
+                with tarfile.open(fileobj=io.BytesIO(payload), mode="r:") as layer:
+                    for item in layer:
+                        name = safe_path(item.name, root=True)
+                        if name == "etc/.wh.gitconfig":
+                            selected = None
+                        if name == "etc/gitconfig":
+                            if not item.isfile() or item.size > 65536:
+                                raise Inconclusive("gitconfig diagnostic requires a small regular file")
+                            selected = layer.extractfile(item).read()
+        if selected is None:
+            raise Inconclusive("gitconfig diagnostic input missing")
+        parsed = subprocess.check_output(
+            ["git", "config", "--file", "-", "--null", "--list"],
+            input=selected, timeout=30,
+        )
+        pairs = [
+            tuple(entry.split(b"\n", 1)) for entry in parsed.split(b"\0") if entry
+        ]
+        if any(len(pair) != 2 for pair in pairs):
+            raise Inconclusive("gitconfig diagnostic parsing unavailable")
+        keys = [key for key, _ in pairs]
+        observations.append({
+            "unique_keys": len(set(keys)) == len(keys),
+            "ordered_entries_sha256": sha(parsed),
+            "sorted_entries_sha256": sha(b"\0".join(
+                key + b"\n" + value for key, value in sorted(pairs)
+            )),
+            "safe_lfs_key_order": [
+                key.decode() for key in keys if key in (
+                    b"filter.lfs.clean", b"filter.lfs.smudge",
+                    b"filter.lfs.process", b"filter.lfs.required",
+                )
+            ],
+            "value_policy": "values-never-output-only-entire-entry-hashes",
+        })
+    return {
+        "path": "etc/gitconfig", "observations": observations,
+        "unique_key_order_only": all(item["unique_keys"] for item in observations)
+        and observations[0]["sorted_entries_sha256"] == observations[1]["sorted_entries_sha256"]
+        and observations[0]["ordered_entries_sha256"] != observations[1]["ordered_entries_sha256"],
+    }
+
+
 def fixture_image(path: Path, timestamp: int) -> None:
     """Synthetic OCI image with the deliberate defect in filesystem mtime."""
     stream = io.BytesIO()
@@ -496,11 +571,17 @@ def execute(command: list[str], directory: Path, name: str, timeout: int = 120) 
         try:
             code = process.wait(timeout=timeout)
         except BaseException:
-            os.killpg(process.pid, signal.SIGTERM)
+            try:
+                os.killpg(process.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
             try:
                 process.wait(timeout=5)
             except subprocess.TimeoutExpired:
-                os.killpg(process.pid, signal.SIGKILL)
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
                 process.wait()
             raise
     if code:
@@ -586,6 +667,7 @@ def canary(args: argparse.Namespace) -> dict:
             ),
             "cache": "two-new-docker-container-builders-no-cache-no-import-or-export",
             "attestations": "disabled-for-output-content-comparison",
+            "export_timestamp_policy": "BuildKit-rewrite-timestamp=true-clamps-to-SOURCE_DATE_EPOCH",
         }
         result["controls"] = controls(args.output / "controls")["status"]
         result["tools"] = {}
@@ -653,6 +735,13 @@ def canary(args: argparse.Namespace) -> dict:
             raise Inconclusive("independent builders have different BuildKit versions")
         comparison = compare(args.output / "build-1.oci.tar", args.output / "build-2.oci.tar")
         result |= comparison
+        if any(item["path"] == "etc/gitconfig" for item in comparison["differences"]):
+            try:
+                result["git_config_diagnostic"] = git_config_diagnostic([
+                    args.output / "build-1.oci.tar", args.output / "build-2.oci.tar"
+                ])
+            except (ValueError, OSError, subprocess.SubprocessError, tarfile.TarError):
+                result["git_config_diagnostic"] = {"status": "inconclusive"}
         if sha(read_regular(ROOT, "tools/realm_image_reproducibility.py").data) != (
             result["inputs"]["producer_sha256"]
         ):
@@ -686,6 +775,10 @@ def main() -> int:
     build.add_argument("--output", required=True, type=Path)
     build.add_argument("--build-timeout", type=int, default=1800, choices=range(60, 3601))
     args = parser.parse_args()
+    if args.command == "canary":
+        def cancelled(_signal: int, _frame: object) -> None:
+            raise Inconclusive("canary cancelled")
+        signal.signal(signal.SIGTERM, cancelled)
     try:
         if args.command == "compare":
             result = compare(args.left, args.right, args.platform)

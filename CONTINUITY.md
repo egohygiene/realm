@@ -8,9 +8,13 @@ synthetic controls. Candidate branch: feat/62-image-reproducibility-20261206,
 based on verified main 7ec642ccd2aaf5a713c8a287458cca52b098d7a8.
 
 The selected cloud environment failed startup before commands could execute.
-Actual exact-head source/fixture checks must be read from the candidate PR CI;
-no local Docker or two-build Realm image proof is recorded here. Keep #62 open
-until both independent selected-image builds and their verdict are observed.
+Public CI at a37b0277 passed the complete offline gate (243 tests). The
+branch probe actually built the selected native AMD64 image twice using fresh
+uncached digest-pinned BuildKit builders and recorded a FAIL verdict: 58 paths
+differed, mostly mtimes with several package-generated content differences.
+Both owned builders were removed. The safe first-probe receipt indexes that
+exact older source and workflow; later heads require their own checks. Keep #62
+open for final review and any selected deterministic-image repair.
 Vulnerability/SBOM and runtime smoke remain separate unverified axes in this
 canary. Historical image/scanner/lock receipts and policy bytes are preserved.
 No image publication, release, registry tag, settings or deployment is selected.

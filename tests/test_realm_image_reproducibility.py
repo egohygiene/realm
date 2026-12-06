@@ -63,6 +63,7 @@ class ImageBuildTests(unittest.TestCase):
         self.assertEqual(command[:3], ["docker", "buildx", "build"])
         for value in (
             "--no-cache", "--pull", "--provenance=false", "--sbom=false",
+            "type=oci,dest=/evidence/image.tar,rewrite-timestamp=true",
             "/source/images/base/Dockerfile", "SOURCE_DATE_EPOCH=1",
             "IMAGE_CREATED=1970-01-01T00:00:01Z",
         ):
@@ -100,6 +101,25 @@ class LayerTests(unittest.TestCase):
         self.assertEqual(value["file"]["xattrs"], {
             "security.capability": repro.sha(b"capability")
         })
+
+    def test_decimal_timestamp_precision_is_not_rounded_by_decimal_context(self):
+        left = "1.000000000000000000000000000000000000001"
+        right = "1.000000000000000000000000000000000000002"
+        self.assertNotEqual(repro.timestamp_value(left), repro.timestamp_value(right))
+        self.assertEqual(repro.timestamp_value("1000.000"), "1000")
+        for value in ("NaN", "Infinity", "1e99999"):
+            with self.subTest(value=value), self.assertRaises(repro.Inconclusive):
+                repro.timestamp_value(value)
+
+    def test_hardlink_metadata_conflict_is_inconclusive(self):
+        for change in ({"uid": 1000}, {"pax_headers": {
+            "SCHILY.xattr.security.capability": "different"
+        }}):
+            with self.subTest(change=change), self.assertRaises(repro.Inconclusive):
+                repro.apply_layer({}, layer([
+                    ("a", {"data": b"same"}),
+                    ("b", {"type": tarfile.LNKTYPE, "linkname": "a", **change}),
+                ]))
 
     def test_whiteouts_apply_to_lower_layer_independent_of_tar_order(self):
         lower = repro.apply_layer({}, layer([

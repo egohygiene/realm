@@ -29,7 +29,7 @@ def build_command(
         command += [
             "buildx", "build", "--builder", builder, "--no-cache",
             "--provenance=false", "--sbom=false",
-            "--output", "type=oci,dest=" + str(output),
+            "--output", "type=oci,dest=" + str(output) + ",rewrite-timestamp=true",
             "--build-arg", "SOURCE_DATE_EPOCH=" + str(epoch),
             "--build-arg", "IMAGE_CREATED=" + dt.datetime.fromtimestamp(
                 epoch, dt.timezone.utc

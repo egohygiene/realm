@@ -170,3 +170,32 @@ It resolves official moby/buildkit:v0.35.1 once to a digest before invoking the
 same Task, retains bounded comparison/log evidence in the workflow log, and
 uploads no artifacts or caches. Its actual exit and report decide qualification;
 queued, skipped or failed setup steps establish no two-build result.
+
+## First actual selected-image observation
+
+The [safe first-probe receipt](evidence/image-reproducibility-first-probe.v1.json)
+records two actual native AMD64 builds of source a37b0277e343ecbf011781aeb2ccf1af1094dd2b
+in [public run 47632740895](https://github.com/egohygiene/realm/actions/runs/47632740895).
+Both fresh uncached builders used official BuildKit v0.35.1 at
+sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c;
+Docker was 28.0.4 and Buildx 0.39.1. Both built and both owned builders were removed.
+The real image verdict was **fail**, with 58 filesystem paths differing.
+Most changed fields were mtimes; content also differed in /etc/gitconfig,
+ldconfig's aux-cache and apt/dpkg logs. Runtime config was equal, while OCI
+manifests/config/layers differed. The timestamp-defect and repaired fixture
+controls passed separately. No scanner or image smoke result is inferred.
+
+This is an observed nondeterministic image, not a reproducibility success.
+The receipt retains exact source/context/tool identities and safe differences;
+it indexes workflow observations and is not an authenticated producer receipt
+or the complete local OCI bundle. The structured evidence preserves all mtime
+differences. Repairing package-generated clock/host metadata requires a reviewed
+recipe change and a new pair of independent builds, rather than excluding files
+or normalizing the comparator to conceal differences.
+
+The next controlled exporter policy uses BuildKit's standard
+rewrite-timestamp=true OCI output option with SOURCE_DATE_EPOCH. This changes
+the exported image timestamps themselves; the comparator still compares every
+mtime and the negative timestamp control must still fail. It does not remove
+content differences. A bounded Git config diagnostic records only unique-key
+ordering and hashes, never config values, before selecting any recipe fix.

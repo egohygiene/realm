@@ -74,7 +74,8 @@ jobs:
           root = Path(".cache/realm/reproducibility/probe")
           # Inputs are public canonical source; no credentials or custom build secrets.
           # Keep only bounded trailing diagnostic lines, with no artifact/cache upload.
-          for path in sorted(root.glob("*.log")):
+          paths = list(root.glob("build-*.log")) + list(root.glob("cleanup-*.log"))
+          for path in sorted(paths):
               print("Local probe diagnostic: " + path.name)
               lines = path.read_text(errors="replace").splitlines()
               print("\n".join(lines[-40:])[:16000])
