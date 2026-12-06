@@ -31,7 +31,12 @@ had identical OCI/filesystem/runtime content and archive SHA-256
 623555bdec5a1ad1a1913f4cf8b337bdd7233c3d2d3d95e8284535a076983758.
 The repaired filter's sorted semantic hash matches the earlier failing pair.
 Both canonical generated bundles are refreshed again from exact emitter bytes.
-Final current-head aggregate/native/probe results must still be checked.
+Independent review closed two edge cases: bind the already-frozen projection
+bytes/hashes/modes directly to Git, and preserve indented unrelated Git sections.
+Both regressions and 24 focused controls passed at reviewed source 9e22f814;
+its two actual independent images also matched every comparison. The exact
+canonical emitter refreshed the final six affected bundle files. Final
+current-head 249-test aggregate/native/probe results must still be checked.
 Vulnerability/SBOM and runtime smoke remain separate unverified axes in this
 canary. Historical image/scanner/lock receipts and policy bytes are preserved.
 No image publication, release, registry tag, settings or deployment is selected.

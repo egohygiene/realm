@@ -246,3 +246,13 @@ config diagnostics confirm clean/process/required/smudge order in both outputs,
 with unchanged sorted-entry hashes from the failing case. Bash/ShellCheck and
 23 focused controls passed before the builds. Both builders were removed.
 Final current-head aggregate/native qualification is recorded in the PR.
+
+Independent review then strengthened frozen-input binding: every frozen source
+record and copied context byte/mode must match the selected Git commit before
+Docker starts. A regression models dirty frozen bytes/modes followed by clean
+live reads. The LFS section reader also preserves whitespace-indented unrelated
+Git sections, including their clean/required keys. Both regressions passed in
+the [reviewed source probe](evidence/image-reproducibility-reviewed-probe.v1.json)
+at 9e22f814294e954499b60c73e94a07b464069e31: 24 focused controls and two real
+independent builds passed with archive SHA-256
+0178f7d6e62b5324d233b9fb9769f926f0a0bd29a3690490a0c9228a3dd83d18.

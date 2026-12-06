@@ -566,7 +566,7 @@ canonicalize_git_lfs_configuration() {
     # Keep the LFS section in place, including comments and all unrelated Git
     # configuration. Reorder only the four verified single-line generated keys.
     if ! awk '
-        /^\[/ {
+        /^[[:space:]]*\[/ {
             in_lfs = ($0 == "[filter \"lfs\"]")
             if (in_lfs) {
                 sections += 1
