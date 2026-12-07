@@ -1,0 +1,24 @@
+{
+  "schema_version": "realm.portable-foundation-owner/v1",
+  "repository": "egohygiene/hygiene",
+  "revision": "567ec67757feb259a932a8967af75efc7c6ac681",
+  "lifecycle": "proposed; declarations-only; no adoption authority",
+  "files": [
+    {
+      "path": "tools/portable_foundation.py",
+      "sha256": "ffad41ddd52e1cce65e61aa45505e83d238bf08e7aa85127877a79732657215a"
+    },
+    {
+      "path": "schemas/organization-consumer.v1alpha1.schema.json",
+      "sha256": "f5235e4ae85b57cc8ce2e3c60c223ef0dbacc5e550ab50dc46c1c2581f79eeea"
+    },
+    {
+      "path": "schemas/foundation-distribution.v1alpha1.schema.json",
+      "sha256": "945c96af121e1621ed94342f458c8ac856da02e0b7a94367544aea49cd7c0247"
+    },
+    {
+      "path": "schemas/organization-resolved-state.v1alpha1.schema.json",
+      "sha256": "6d0b3afc969652e640d00c2038a61f578681617ce0401bda952f03659352f129"
+    }
+  ]
+}
