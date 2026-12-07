@@ -14,7 +14,7 @@ Deliver issue #36's bounded consumer source checkpoint by reusing the merged #26
 
 ## State snapshot
 
-Verified main/base 920b185e2ffe98f42319baa131b7130891869991 integrates PR #73's reviewed #26 source. Branch feat/36-consumer-workspaces-20261207 contains this new review candidate; carrier-only commit 4079c0b5c6a4d696bc900a03f47021421df48ce3 is published for shared immutable schema references. The containing revision is intentionally omitted. Main and the absence of other open Realm PRs were checked 2026-12-07; this checkpoint precedes opening its draft. Issue #36 remains open. No new-batch merge or release is claimed.
+Verified main/base 920b185e2ffe98f42319baa131b7130891869991 integrates PR #73's reviewed #26 source. Branch feat/36-consumer-workspaces-20261207 has open draft PR #74 at https://github.com/egohygiene/realm/pull/74. Its source head 44eb03f7b313c32afa785e63758d1f63318f19a3 includes the library host-refusal regression and refreshed actual source receipt. This handoff-only follow-up records the known draft; its containing revision is intentionally omitted. Carrier-only commit 4079c0b5c6a4d696bc900a03f47021421df48ce3 remains the published immutable schema source. Main and the absence of other open Realm PRs were checked 2026-12-07 before opening this draft. Issue #36 remains open. No new-batch merge or release is claimed.
 
 ## Completed and material changes
 
