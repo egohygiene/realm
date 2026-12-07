@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.egohygiene.io/realm/composed-workspace.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "config_sha256",
+    "workspace_sha256",
+    "authority",
+    "members"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "realm.composed-workspace/v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+      "maxLength": 100
+    },
+    "config_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "workspace_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "authority": {
+      "const": "local-projection-only"
+    },
+    "members": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "$ref": "generated-workspace.v1.schema.json"
+      }
+    }
+  }
+}

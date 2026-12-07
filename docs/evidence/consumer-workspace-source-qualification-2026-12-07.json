@@ -1,0 +1,100 @@
+{
+  "actual_private_consumer": "not-assessed",
+  "assessment_as_of": "2026-12-07T00:00:00Z",
+  "authority": "local-source-and-synthetic-fixture-only",
+  "composition": {
+    "member_files_preserved": true,
+    "members": 3,
+    "repeat_byte_equality": true,
+    "same_short_name_isolation": true,
+    "unregister_preserved_clones_and_authored_content": true
+  },
+  "editor_and_other_hosts": "not-assessed",
+  "host": {
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "system": "Linux"
+  },
+  "native_environment_conformance": "not-assessed",
+  "observations": [
+    {
+      "apply_repeat_refresh": true,
+      "catalog_contract": "https://schemas.egohygiene.io/realm/consumer-workspace-catalog.v1.schema.json",
+      "fixture": "external",
+      "initial_status": "partial",
+      "native_context": "consumer-declarations-only",
+      "owner_declarations_executed": true,
+      "status": "partial"
+    },
+    {
+      "apply_repeat_refresh": true,
+      "catalog_contract": "https://schemas.egohygiene.io/realm/consumer-workspace-catalog.v1.schema.json",
+      "fixture": "personal",
+      "initial_status": "partial",
+      "native_context": "consumer-declarations-only",
+      "owner_declarations_executed": true,
+      "status": "partial"
+    },
+    {
+      "apply_repeat_refresh": true,
+      "catalog_contract": "https://egohygiene.io/schemas/hygiene/repository-catalog.v1.schema.json",
+      "fixture": "ego",
+      "initial_status": "complete",
+      "native_context": "not-selected",
+      "owner_declarations_executed": false,
+      "status": "complete"
+    }
+  ],
+  "observed_at": "2026-12-07T19:41:44.425041Z",
+  "owner": {
+    "files": [
+      {
+        "path": "tools/portable_foundation.py",
+        "sha256": "ffad41ddd52e1cce65e61aa45505e83d238bf08e7aa85127877a79732657215a"
+      },
+      {
+        "path": "schemas/organization-consumer.v1alpha1.schema.json",
+        "sha256": "f5235e4ae85b57cc8ce2e3c60c223ef0dbacc5e550ab50dc46c1c2581f79eeea"
+      },
+      {
+        "path": "schemas/foundation-distribution.v1alpha1.schema.json",
+        "sha256": "945c96af121e1621ed94342f458c8ac856da02e0b7a94367544aea49cd7c0247"
+      },
+      {
+        "path": "schemas/organization-resolved-state.v1alpha1.schema.json",
+        "sha256": "6d0b3afc969652e640d00c2038a61f578681617ce0401bda952f03659352f129"
+      }
+    ],
+    "lifecycle": "proposed; declarations-only; no adoption authority",
+    "repository": "egohygiene/hygiene",
+    "revision": "567ec67757feb259a932a8967af75efc7c6ac681",
+    "schema_version": "realm.portable-foundation-owner/v1"
+  },
+  "provider_network_calls": false,
+  "schema_version": "realm.consumer-workspace-source-qualification/v1",
+  "source_base": "920b185e2ffe98f42319baa131b7130891869991",
+  "source_sha256": {
+    "catalog/portable-foundation-owner.v1.json": "34a10ced0effdf1c5a7ee4a7848d17b3a46e869f9b00af6cb2825cce394d9bd2",
+    "fixtures/consumer-workspaces/catalog.external.json": "a1b7e0d977f45951af5a17efaaddc8af1abdef7fb60c87f0a5a3127a925028c0",
+    "fixtures/consumer-workspaces/catalog.personal.json": "62aa0c78958d496fffb20d803a63f3a5d2f22a69cf4d72d6fe3a12d723878fa8",
+    "fixtures/consumer-workspaces/consumer.external.json": "f33968dd76fcf6e8c99a176b6924c2a234574370181df8411bf432228c9cce6b",
+    "fixtures/consumer-workspaces/consumer.personal.json": "04e6d198c62b946e9a86899770279465e91ce26db6c7926dc091f9fffbe4df19",
+    "fixtures/consumer-workspaces/distribution.source.json": "f23059c9e4b08cb68a76fd1764d8902d94910641d969c9ffc72493db0351ce49",
+    "fixtures/consumer-workspaces/state.external.json": "0632dde70f1fd9bbaeb15c3936955b66cfb3280cefcadeb5436de812979b4dfa",
+    "fixtures/consumer-workspaces/state.personal.json": "6882d1bebf91c29203125bc396cc4b838d12f54a71ba555989fe0e457c9a6045",
+    "schemas/consumer-workspace-catalog.v1.schema.json": "e9e6c70261e331cfe4eeffecf0762039be208e12bc2f5ec56467d71a1db92372",
+    "tools/check_consumer_workspace_source.py": "c707ad27b13ddb1aa0db0a793e73e67f3e3189e2fb194a3ed8871b251c5a45f1",
+    "tools/realm_consumer_workspace.py": "8312b34d803f5f3abd9c842cf6b3200947f8b33fdee250dcc094dee6671315f2",
+    "tools/realm_workspace.py": "69aaf70a4b342a273aa8b7c1122dc8dc4b3207303d2b3aec313faa7591532394"
+  },
+  "offline_validation": {
+    "command": "task ci:contracts",
+    "tests": 282,
+    "focused_consumer_methods": 12,
+    "previous_workspace_methods": 21,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "owner_stub_boundary": "Offline new tests exercise an explicit synthetic owner seam; the observations above executed the real four-file pinned owner."
+  }
+}

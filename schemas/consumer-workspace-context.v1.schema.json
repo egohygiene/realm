@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.egohygiene.io/realm/consumer-workspace-context.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "provider",
+    "profile",
+    "distribution",
+    "state_sha256",
+    "catalog_artifact",
+    "owner",
+    "declarations",
+    "realm_selection",
+    "native_conformance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "realm.consumer-workspace-context/v1"
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "login",
+        "kind"
+      ],
+      "properties": {
+        "provider": {
+          "const": "github"
+        },
+        "login": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}$"
+        },
+        "kind": {
+          "enum": [
+            "Organization",
+            "User"
+          ]
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+          "maxLength": 128
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+          "maxLength": 128
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "state_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "catalog_artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "uri",
+        "revision",
+        "sha256",
+        "visibility"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "uri": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "revision": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "visibility": {
+          "enum": [
+            "public",
+            "private",
+            "internal"
+          ]
+        }
+      }
+    },
+    "owner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "revision",
+        "pin_sha256"
+      ],
+      "properties": {
+        "repository": {
+          "const": "egohygiene/hygiene"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "pin_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "declarations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority",
+        "readiness",
+        "diagnostics"
+      ],
+      "properties": {
+        "authority": {
+          "const": "declarations-only"
+        },
+        "readiness": {
+          "enum": [
+            "gated",
+            "declared-compatible"
+          ]
+        },
+        "diagnostics": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "string",
+            "maxLength": 2048
+          }
+        }
+      }
+    },
+    "realm_selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capability_id",
+        "native_id",
+        "profile",
+        "artifact",
+        "availability",
+        "lifecycle"
+      ],
+      "properties": {
+        "capability_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+          "maxLength": 128
+        },
+        "native_id": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "uri",
+            "revision",
+            "sha256",
+            "visibility"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "maxLength": 2048
+            },
+            "uri": {
+              "type": "string",
+              "maxLength": 2048
+            },
+            "revision": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "visibility": {
+              "enum": [
+                "public",
+                "private",
+                "internal"
+              ]
+            }
+          }
+        },
+        "availability": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "lifecycle": {
+          "type": "string",
+          "maxLength": 2048
+        }
+      }
+    },
+    "native_conformance": {
+      "const": "not-verified"
+    }
+  }
+}

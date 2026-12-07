@@ -25,6 +25,11 @@ import tempfile
 import time
 from urllib.parse import urlsplit
 
+# The consumer adapter imports this engine. Keep one error/type identity when
+# this file is invoked as a script, so coded refusals never escape as tracebacks.
+if __name__ == "__main__":
+    sys.modules.setdefault("realm_workspace", sys.modules[__name__])
+
 ROOT = Path(__file__).resolve().parents[1]
 LIMIT = 2 * 1024 * 1024
 REPOSITORY = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
@@ -96,8 +101,12 @@ def grammar(value, schema, definitions=None):
             "workspace.unsupported-schema-keyword")
     definitions = definitions or schema.get("$defs", {})
     if "$ref" in schema:
-        require(schema["$ref"].startswith("#/$defs/"))
-        return grammar(value, definitions[schema["$ref"].split("/")[-1]], definitions)
+        reference = schema["$ref"]
+        if reference.startswith("#/$defs/"):
+            return grammar(value, definitions[reference.split("/")[-1]], definitions)
+        require(reference in {"consumer-workspace-context.v1.schema.json", "generated-workspace.v1.schema.json"},
+                "workspace.unsupported-schema-reference")
+        return grammar(value, load(ROOT / "schemas" / reference))
     if "anyOf" in schema:
         for option in schema["anyOf"]:
             try:
@@ -204,6 +213,11 @@ def validate_config(config):
     require(len(config["extensions"]) == len(set(config["extensions"])))
     require(no_links(config["root"]) != no_links(config["state_directory"]),
             "workspace.root-state-collision")
+    if "consumer_inputs" in config:
+        require(config["profile"] is not None, "workspace.incomplete-bindings")
+        for path in config["consumer_inputs"].values():
+            require(Path(path).is_absolute(), "workspace.absolute-local-root-required")
+            no_links(path)
     return config
 
 
@@ -364,9 +378,18 @@ def locate(config, name):
     return candidates[0][0], "slot", empty_inspection("missing", "workspace.missing")
 
 
-def catalog_input(catalog_path, receipt_path):
+def catalog_input(catalog_path, receipt_path, config=None, as_of=None):
     raw = read_bytes(catalog_path)
-    catalog, receipt = decode(raw), load(receipt_path)
+    catalog = decode(raw)
+    if isinstance(catalog, dict) and catalog.get("schema_version") == "realm.consumer-workspace-catalog/v1":
+        require(config is not None and "consumer_inputs" in config, "workspace.consumer-inputs-required")
+        require(no_links(catalog_path) == no_links(config["consumer_inputs"]["catalog"]),
+                "workspace.consumer-catalog-binding")
+        import realm_consumer_workspace
+        return realm_consumer_workspace.catalog_input(raw, config, as_of)
+    require(config is None or "consumer_inputs" not in config, "workspace.unsupported-catalog-dialect")
+    require(receipt_path is not None, "workspace.catalog-receipt")
+    receipt = load(receipt_path)
     require(set(receipt) == {"schema_version", "catalog_contract", "validator_owner",
                             "validator_sha256", "source_revision", "source_sha256",
                             "result", "visibility", "validation_scope"}, "workspace.catalog-receipt")
@@ -404,7 +427,7 @@ def catalog_input(catalog_path, receipt_path):
 def make_plan(config, catalog_path, receipt_path, filters, as_of):
     validate_config(config)
     clock = utc(as_of)
-    catalog, receipt = catalog_input(catalog_path, receipt_path)
+    catalog, receipt = catalog_input(catalog_path, receipt_path, config, as_of)
     require(set(filters) == {"include", "exclude", "classes", "include_archived", "include_private", "offline"})
     include, exclude = set(map(repository, filters["include"])), set(map(repository, filters["exclude"]))
     names = {repository(x["full_name"]) for x in catalog["repositories"]}
@@ -453,7 +476,11 @@ def make_plan(config, catalog_path, receipt_path, filters, as_of):
             if inspection["status"] in {"ready", "dirty", "divergent"}:
                 action = "reuse"
             elif inspection["status"] == "missing" and visibility == "public" and archived is False and not filters["offline"]:
-                action = "clone"
+                if receipt["validation_scope"] == "consumer-local-source":
+                    action = "blocked"
+                    inspection = empty_inspection("inaccessible", "workspace.consumer-clone-unqualified")
+                else:
+                    action = "clone"
             else:
                 action = "blocked"
                 if visibility != "public" and inspection["status"] == "missing":
@@ -471,12 +498,17 @@ def make_plan(config, catalog_path, receipt_path, filters, as_of):
             "catalog": source, "config_sha256": sha(canonical(config)), "filters": filters,
             "as_of": as_of, "host": host, "repositories": entries,
             "native_context": "unqualified-bindings" if config["profile"] else "not-selected"}
+    if "consumer_context" in receipt:
+        plan["consumer_context"] = receipt["consumer_context"]
+        plan["native_context"] = "consumer-declarations-only"
     plan["plan_id"] = sha(canonical(plan))
     return check(plan, "workspace-plan")
 
 
 def verify_plan(plan):
     check(plan, "workspace-plan")
+    require(("consumer_context" in plan) == (plan["native_context"] == "consumer-declarations-only"),
+            "workspace.consumer-context")
     require(plan["plan_id"] == sha(canonical({k: v for k, v in plan.items() if k != "plan_id"})),
             "workspace.plan-integrity")
 
@@ -552,6 +584,7 @@ def owned_projection(config):
             and manifest["profile"] == previous["profile"]
             and manifest["distribution"] == previous["distribution"]
             and manifest["native_context"] == previous["native_context"]
+            and manifest.get("consumer_context") == previous.get("consumer_context")
             and [(x["repository"], x["slot"]) for x in manifest["repositories"]]
                 == [(x["repository"], x["slot"]) for x in previous["repositories"] if x["selected"]]
             and manifest["workspace_sha256"] == sha(read_bytes(workspace)), "workspace.generated-drift")
@@ -594,6 +627,8 @@ def render(config, plan):
                 "workspace_file": workspace.name, "workspace_sha256": sha(raw),
                 "status": "partial" if diagnostics else "complete",
                 "repositories": records, "diagnostics": sorted(diagnostics)}
+    if "consumer_context" in plan:
+        manifest["consumer_context"] = plan["consumer_context"]
     return raw, check(manifest, "generated-workspace")
 
 
@@ -637,10 +672,11 @@ def apply(config, plan, catalog_path, receipt_path, *, clone_missing=False, refr
     validate_config(config)
     verify_plan(plan)
     require(plan["host"] == "linux" and sys.platform == "linux", "workspace.host-unqualified")
-    _, receipt = catalog_input(catalog_path, receipt_path)
+    _, receipt = catalog_input(catalog_path, receipt_path, config, plan["as_of"])
     require(plan["config_sha256"] == sha(canonical(config))
             and plan["catalog"]["revision"] == receipt["source_revision"]
-            and plan["catalog"]["sha256"] == receipt["source_sha256"], "workspace.stale-plan")
+            and plan["catalog"]["sha256"] == receipt["source_sha256"]
+            and plan.get("consumer_context") == receipt.get("consumer_context"), "workspace.stale-plan")
     previous = owned_projection(config)
     retry = previous is not None and previous["plan_id"] == plan["plan_id"] and clone_missing
     if previous is None or previous["plan_id"] != plan["plan_id"]:
@@ -723,7 +759,7 @@ def validate_fixtures():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["configure", "plan", "apply", "refresh", "doctor", "open", "unregister", "validate-fixtures"])
+    parser.add_argument("command", choices=["configure", "configure-consumer", "compose", "compose-refresh", "compose-unregister", "plan", "apply", "refresh", "doctor", "open", "unregister", "validate-fixtures"])
     parser.add_argument("--config", type=Path)
     parser.add_argument("--consumer-id")
     parser.add_argument("--root", type=Path)
@@ -731,6 +767,10 @@ def main(argv=None):
     parser.add_argument("--existing", action="append", default=[])
     parser.add_argument("--catalog", type=Path)
     parser.add_argument("--catalog-receipt", type=Path)
+    parser.add_argument("--profile", type=Path)
+    parser.add_argument("--distribution", type=Path)
+    parser.add_argument("--state", type=Path)
+    parser.add_argument("--hygiene-source", type=Path)
     parser.add_argument("--plan", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--as-of")
@@ -749,7 +789,18 @@ def main(argv=None):
         require(args.command == "validate-fixtures" or args.config is not None)
         if args.command == "validate-fixtures":
             result = validate_fixtures()
-        elif args.command == "configure":
+        elif args.command in {"compose", "compose-refresh", "compose-unregister"}:
+            require(external_path(args.config).stat().st_mode & 0o077 == 0,
+                    "workspace.config-permissions")
+            import realm_consumer_workspace
+            composition = load(args.config)
+            if args.command == "compose-unregister":
+                result = realm_consumer_workspace.unregister_composition(composition)
+            else:
+                realm_consumer_workspace.apply_composition(composition,
+                    refresh=args.command == "compose-refresh")
+                result = {"status": "composed", "authority": "local-projection-only"}
+        elif args.command in {"configure", "configure-consumer"}:
             require(args.consumer_id and IDENTITY.fullmatch(args.consumer_id)
                     and args.root and args.state_directory)
             existing = []
@@ -761,6 +812,13 @@ def main(argv=None):
                       "existing_clones": existing, "classifications": [],
                       "extensions": ["ms-vscode-remote.remote-containers"],
                       "settings": {}, "profile": None, "distribution": None, "catalog_max_age_days": None}
+            if args.command == "configure-consumer":
+                require(all((args.profile, args.distribution, args.state, args.catalog,
+                             args.hygiene_source, args.as_of)), "workspace.consumer-inputs-required")
+                import realm_consumer_workspace
+                config = realm_consumer_workspace.configure(config, profile=args.profile,
+                    distribution=args.distribution, state=args.state, catalog=args.catalog,
+                    hygiene_source=args.hygiene_source, as_of=args.as_of)
             validate_config(config)
             new_file(args.config, canonical(config) + b"\n")
             load_config(args.config)
@@ -768,7 +826,8 @@ def main(argv=None):
         else:
             config = load_config(args.config)
             if args.command in {"plan", "doctor"}:
-                require(args.catalog and args.catalog_receipt and args.as_of and args.output)
+                require(args.catalog and (args.catalog_receipt or "consumer_inputs" in config)
+                        and args.as_of and args.output)
                 filters = {"include": args.include, "exclude": args.exclude, "classes": args.classes,
                            "include_archived": args.include_archived, "include_private": args.include_private,
                            "offline": args.offline}
@@ -786,7 +845,7 @@ def main(argv=None):
                 new_file(args.output, canonical(report) + b"\n")
                 result = {"status": "planned" if args.command == "plan" else "inspected"}
             elif args.command in {"apply", "refresh"}:
-                require(args.plan and args.catalog and args.catalog_receipt)
+                require(args.plan and args.catalog and (args.catalog_receipt or "consumer_inputs" in config))
                 manifest = apply(config, load(args.plan), args.catalog, args.catalog_receipt,
                                  clone_missing=args.clone_missing, refresh=args.command == "refresh")
                 result = {"status": manifest["status"], "native_environment_conformance": "not-assessed"}
