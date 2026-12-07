@@ -282,6 +282,17 @@ class ConsumerWorkspaceTests(unittest.TestCase):
                 cw.apply_composition(composition)
         self.assertFalse(cw.composition_paths(composition)[1].exists())
 
+    def test_composition_library_writers_refuse_unqualified_hosts_before_state_writes(self):
+        config = {'schema_version': 'realm.workspace-composition/v1', 'id': 'unqualified',
+                  'state_directory': str(self.root / 'never-created'),
+                  'members': [{'config': str(self.root / 'not-read-config'),
+                               'catalog': str(self.root / 'not-read-catalog'), 'catalog_receipt': None}] * 2}
+        with patch.object(cw.sys, 'platform', 'darwin'):
+            for writer in (cw.apply_composition, cw.unregister_composition):
+                with self.assertRaisesRegex(ws.WorkspaceError, 'workspace.host-unqualified'):
+                    writer(config)
+        self.assertFalse(Path(config['state_directory']).exists())
+
     def test_composition_rejects_duplicate_stale_wrong_owner_and_drift_before_output(self):
         members = []
         configs = []

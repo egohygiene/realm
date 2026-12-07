@@ -249,6 +249,7 @@ def apply_composition(config, *, refresh=False):
 
 def unregister_composition(config):
     validate_composition(config)
+    ws.require(sys.platform == 'linux', 'workspace.host-unqualified')
     lock_config = {'state_directory': config['state_directory'], 'consumer_id': 'composition-' + config['id']}
     with ws.workspace_lock(lock_config):
         ws.require(owned_composition(config) is not None, 'workspace.not-registered')

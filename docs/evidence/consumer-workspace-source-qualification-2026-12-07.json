@@ -45,7 +45,7 @@
       "status": "complete"
     }
   ],
-  "observed_at": "2026-12-07T19:41:44.425041Z",
+  "observed_at": "2026-12-07T19:47:47.253555Z",
   "owner": {
     "files": [
       {
@@ -84,13 +84,13 @@
     "fixtures/consumer-workspaces/state.personal.json": "6882d1bebf91c29203125bc396cc4b838d12f54a71ba555989fe0e457c9a6045",
     "schemas/consumer-workspace-catalog.v1.schema.json": "e9e6c70261e331cfe4eeffecf0762039be208e12bc2f5ec56467d71a1db92372",
     "tools/check_consumer_workspace_source.py": "c707ad27b13ddb1aa0db0a793e73e67f3e3189e2fb194a3ed8871b251c5a45f1",
-    "tools/realm_consumer_workspace.py": "8312b34d803f5f3abd9c842cf6b3200947f8b33fdee250dcc094dee6671315f2",
+    "tools/realm_consumer_workspace.py": "bf6f8237a9037baabeb1435fb77ab408bbaec5dae0f0e60ea5dc865a4ec3c876",
     "tools/realm_workspace.py": "69aaf70a4b342a273aa8b7c1122dc8dc4b3207303d2b3aec313faa7591532394"
   },
   "offline_validation": {
     "command": "task ci:contracts",
-    "tests": 282,
-    "focused_consumer_methods": 12,
+    "tests": 283,
+    "focused_consumer_methods": 13,
     "previous_workspace_methods": 21,
     "failures": 0,
     "errors": 0,
