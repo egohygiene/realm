@@ -26,6 +26,16 @@ supersedes: []
 
 # Realm Roadmap
 
+## Selected workspace source checkpoint — 2026-12-06
+
+Issue [#26](https://github.com/egohygiene/realm/issues/26) now has a proposed
+[workspace lifecycle](docs/organization-workspaces.md) and bounded
+[public source qualification](docs/evidence/workspace-source-qualification-2026-12-06.json).
+Plan/apply/refresh/doctor/open/unregister source behavior stays separate from
+editor/other-host proof and native environment availability. #25/#60 retain
+consolidated requirements; #36 reuses this engine for later external/private
+and explicit multi-organization proof.
+
 ## Selected local-CI checkpoint — 2026-11-13
 
 The maintainer selected [local validation #48](https://github.com/egohygiene/realm/issues/48).

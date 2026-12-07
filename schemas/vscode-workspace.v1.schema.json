@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.egohygiene.io/realm/vscode-workspace.v1.schema.json",
+  "title": "Realm safe VS Code workspace projection v1 (not official IDE certification)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "folders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z0-9_.-]+/[a-z0-9_.-]+$"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^(?![/\\\\]|[A-Za-z]:)[^\\\\]+$",
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "name",
+          "path"
+        ]
+      },
+      "maxItems": 256
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "git.autofetch": {
+          "type": "boolean"
+        },
+        "task.allowAutomaticTasks": {
+          "const": "off"
+        },
+        "editor.tabSize": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "files.trimTrailingWhitespace": {
+          "type": "boolean"
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "recommendations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-]+[.][A-Za-z0-9.-]+$"
+          },
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "recommendations"
+      ]
+    },
+    "tasks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "2.0.0"
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "type": {
+                "const": "process"
+              },
+              "command": {
+                "const": "task"
+              },
+              "args": {
+                "const": [
+                  "--list"
+                ]
+              },
+              "options": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "cwd": {
+                    "type": "string",
+                    "pattern": "^[$][{]workspaceFolder:[a-z0-9_.-]+/[a-z0-9_.-]+[}]$"
+                  }
+                },
+                "required": [
+                  "cwd"
+                ]
+              },
+              "runOptions": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "runOn": {
+                    "const": "default"
+                  }
+                },
+                "required": [
+                  "runOn"
+                ]
+              }
+            },
+            "required": [
+              "label",
+              "type",
+              "command",
+              "args",
+              "options",
+              "runOptions"
+            ]
+          },
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "version",
+        "tasks"
+      ]
+    }
+  },
+  "required": [
+    "folders",
+    "settings",
+    "extensions",
+    "tasks"
+  ]
+}

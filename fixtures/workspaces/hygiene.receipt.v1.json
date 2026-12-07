@@ -1,0 +1,11 @@
+{
+  "schema_version": "realm.workspace-catalog-validation/v1",
+  "catalog_contract": "https://egohygiene.io/schemas/hygiene/repository-catalog.v1.schema.json",
+  "validator_owner": "egohygiene/hygiene",
+  "validator_sha256": "43cab728ec99bcf4c38c4d454cd3b7951c26bb242ef8d051fe232fe9023432e5",
+  "source_revision": "567ec67757feb259a932a8967af75efc7c6ac681",
+  "source_sha256": "9bac787932d0b015a4d640510e488da3c0e24c9bbe8ccdf33f9f56b36ef1bd5c",
+  "result": "valid",
+  "visibility": "public",
+  "validation_scope": "owner-native-source"
+}

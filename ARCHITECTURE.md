@@ -94,6 +94,12 @@ without maintaining an independent implementation.
 
 ## Ecosystem interfaces
 
+The proposed [workspace projection](docs/organization-workspaces.md) consumes
+pinned Hygiene catalog data and private local configuration. Realm owns clone
+discovery, guarded new clones and editor state while native environment
+resolution and Holon materialization retain their owners. Profile/distribution
+bindings remain opaque, unqualified references.
+
 - Mantle shell
 - Empathy Dev Container baseline
 - Holon manifests
