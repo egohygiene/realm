@@ -26,6 +26,15 @@ supersedes: []
 
 # Realm Roadmap
 
+## Consumer workspace source checkpoint — 2026-12-07
+
+Issue [#36](https://github.com/egohygiene/realm/issues/36) proposes an explicit
+[consumer-owned catalog and local composition adapter](docs/consumer-workspaces.md)
+over the existing #26 engine. Actual pinned Hygiene declarations, stable
+Organization/User context and exact catalog artifact hashes permit useful local
+source views; native release, real private consumer, provider cloning and host/IDE
+acceptance remain separate. Shared inventory data stays consumer-owned.
+
 ## Selected workspace source checkpoint — 2026-12-06
 
 Issue [#26](https://github.com/egohygiene/realm/issues/26) now has a proposed

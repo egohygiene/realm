@@ -6,57 +6,58 @@ User/runtime instructions, AGENTS, verified source and live tracker evidence out
 
 ## Resume protocol
 
-Read AGENTS, docs/organization-workspaces.md, ADR-0005 and current issues26/25/60. Recheck main, this candidate and overlapping PRs. Use #60 for requirements consolidated from10/7/17/8/39; their closed states did not establish full acceptance.
+Read AGENTS, docs/consumer-workspaces.md, docs/organization-workspaces.md, ADR-0006 and current issues #36/#25/#60. Recheck main, this candidate and overlapping PRs. #60 owns requirements consolidated from #10/#7/#17/#8/#39; their closed states did not establish full acceptance.
 
 ## Current objective and success conditions
 
-Deliver the finite Linux source checkpoint for issue26: a pinned-catalog multi-root workspace with explicit clone approval, preserved existing Git state, private local configuration and useful offline/partial behavior. Keep native environment, private/multi-org and unqualified host gates explicit.
+Deliver issue #36's bounded consumer source checkpoint by reusing the merged #26 workspace engine: exact Hygiene declaration admission, a Realm-owned consumer catalog, useful Organization/User local clones and explicit local composition. Keep real private/provider/native/IDE/other-host acceptance open.
 
 ## State snapshot
 
-Verified base/current main f23dd2307fbb7401b1834f47e9cd069b3e340f09. Branch feat/26-organization-workspace-20261206 has draft PR73 at https://github.com/egohygiene/realm/pull/73. Prior candidate576af4b144460e137988592e79ff28ea043fb4c9 is followed by this corrected catalog-identity checkpoint; the containing revision is intentionally omitted. Issue26 remains open. Observed 2026-12-06T18:17:43Z. This is a review candidate, not an integrated or published result.
+Verified main/base 920b185e2ffe98f42319baa131b7130891869991 integrates PR #73's reviewed #26 source. Branch feat/36-consumer-workspaces-20261207 has open draft PR #74 at https://github.com/egohygiene/realm/pull/74. Its source head 44eb03f7b313c32afa785e63758d1f63318f19a3 includes the library host-refusal regression and refreshed actual source receipt. This handoff-only follow-up records the known draft; its containing revision is intentionally omitted. Carrier-only commit 4079c0b5c6a4d696bc900a03f47021421df48ce3 remains the published immutable schema source. Main and the absence of other open Realm PRs were checked 2026-12-07 before opening this draft. Issue #36 remains open. No new-batch merge or release is claimed.
 
 ## Completed and material changes
 
-- tools/realm_workspace.py owns local configuration, exact-input catalog receipt admission, finite clone discovery/inspection, plan/apply/refresh/doctor/open/unregister and guarded generated ownership.
-- Four schemas distinguish portable plans, private config, generated ownership and the actual finite VS Code projection shape. Optional profile/distribution triples remain unqualified owner references; no environment resolver or Holon compiler is added.
-- Only explicit apply --clone-missing permits new canonical public HTTPS clones. Existing clones/worktrees retain branches, remotes, index, config and authored content. Included Git filters/fsmonitor are disabled; process limits kill the owned group even after leader exit.
-- Root/config bindings and exact owner-catalog bytes are rechecked. The dialect uses the actual upstream repository-catalog schema URI, not an invented Hygiene semantic contract ID. Managed metadata rejects foreign consumer/profile/catalog attribution. Refresh preserves typed private overlays; generated edits refuse, and recovery preserves later edits.
-- docs/organization-workspaces.md and proposed/null-approval ADR-0005 record ownership and limits. Legacy inline decisions retain their original content/dispositions; full historical ADR adoption remains42.
+- tools/realm_consumer_workspace.py owns admission of Realm's closed consumer-workspace-catalog/v1 format and an explicit local composition of independently current member projections. Consumer inventory remains consumer-owned; no second workspace or organization/native compiler is added.
+- catalog/portable-foundation-owner.v1.json pins Hygiene 567ec677's actual helper and three schemas. All four file bytes are verified/retained before compile/execution in an isolated schema tree, with no caller pyc or source/schema reopen gap. The optional owner runtime remains external; offline CI does not download it or substitute native conformance.
+- Exact raw catalog bytes/revision/visibility and consumer/provider/complete repository set bind to the Hygiene #42 profile. Canonical profile/lock/overview hashes remain separate. Catalogs contain no profile digest cycle. Selected Realm native ID/profile/artifact diagnostics stay declaration-only, including source-preview/unavailable inputs.
+- tools/realm_workspace.py retains the same protected config, finite discovery/Git inspection, relative projection, apply/refresh/doctor/open/unregister and staged ownership recovery. Existing Ego catalog/receipt semantics and actual Hygiene schema URI are preserved. Optional consumer context is provenance, not environment installation.
+- External inputs can reuse local clones while missing remote clones stay explicitly unqualified. Multi-consumer composition requires 2–16 selected verified members, collision-safe full coordinates, exact retained workspace/plan snapshots and exclusive 0600 output. It preserves every member file and clone; source settings remain per-consumer.
+- docs/consumer-workspaces.md, proposed/null-approval ADR-0006 and dated source receipt record the new boundary. Existing inline decisions and ADR-0005 retain their original dispositions; complete historical policy adoption remains #42.
 
 ## Validation and review evidence
 
-- Full task ci:contracts passed all existing checks and270 tests, zero failures/errors/skips.21 workspace methods cover real Git/worktrees, dirty/divergence, included hostile filters, descendant cleanup, moved roots, collisions, private/offline/class filters, clone approval/retry, atomic target refusal, stale/foreign bindings, recovery and host guards.
-- Public Hygiene567ec677 catalog bytes and exact owner validator were acquired and validated outside Realm source. The original November9 observation remains unchanged; receipt authentication and freshness are not inferred.
-- Dated docs/evidence/workspace-source-qualification-2026-12-06.json binds executed module/catalog hashes and actual public canary: existing Realm/Holon plus an explicit new Sanctuary clone. Partial then complete projection, repeat bytes, local override refresh, doctor and unregister passed; existing Git index/config/HEAD remained unchanged, and unregister preserved all clones.
-- Actual editor readiness returned workspace.editor-unavailable; no editor was launched. The finite source projection schema does not certify VS Code or Dev Container host interpretation.
-- Pinned Task3.53.1 and verified user-level ShellCheck0.11.0 supplied missing qualification tools. No package/catalog/image intent changed. Initial full gate stopped at missing ShellCheck before setup; it was rerun successfully without suppressing the required gate.
-- Independent peer and exact-head hosted checks remain pending at this authored checkpoint. Final ADR/schema/link/privacy checks follow domain qualification.
+- Full task ci:contracts passed 283 tests with zero failures/errors/skips, including 13 new focused consumer methods and 21 existing workspace methods. New controls exercise real Git Org/User fixtures, source-preview output, private/foreign/raw-hash/revision/provider refusal, stale overview no-op refusal, refresh/drift/privacy, explicit composition and post-check source/schema/workspace/plan swaps, plus library writer host refusal. Offline tests label their synthetic owner seam explicitly.
+- tools/check_consumer_workspace_source.py actually executed the exact pinned Hygiene helper for both synthetic Organization/User source bundles. It also replayed the unchanged Ego adapter over its actual pinned catalog/receipt. Three disposable local Git repositories, dirty authored content, partial/repeat/refresh, same-short-name composition, byte equality and scoped unregister passed. No network/provider operation or actual private inventory was used.
+- docs/evidence/consumer-workspace-source-qualification-2026-12-07.json binds observed module/input hashes and source clock. The actual source-preview distribution remains unchanged. The original #26 public clone canary and native image/local-CI evidence retain their original subjects; they are not refreshed through this synthetic receipt.
+- Exact selected Hygiene policy1.2.0 helper/schema and required anatomy validated ADR-0006 as proposed with null approval. No human disposition is inferred. Prose continuity, links, whitespace and privacy are checked before handoff.
+- Independent early peer composition controls passed at the same core module hashes, including controlled post-ownership workspace/plan replacement refusal. Final exact-head peer/hosted observations remain external mutable evidence to check on the draft.
 
 ## Blockers, risks, unknowns, and deferred work
 
-- This is Linux AMD64 local-filesystem/Git source qualification. CLI blocks macOS/Windows/missing POSIX features; actual editor launch and Dev Container-to-host mount/IDE integration are unqualified.
-- Catalog receipt is an exact-input declaration, not authenticated owner execution. The current native Hygiene validator is Ego-specific. Synthetic external fixtures say synthetic-adapter-fixture and cannot authorize provider clones; real external/private/multi-org acceptance remains36.
-- Missing private repositories remain inaccessible without credentials. No private fleet, local credentials, hosted org mutation or environment provisioning is performed. Native source-preview/unavailable artifacts are not promoted by workspace generation.
-- Writer locks and preimage recovery cover cooperating Realm writers; arbitrary concurrent external edits require reconciliation. Repo source/history is never a generated ownership surface.
-- Realm60 retains environment projection/release/Mantle/host/security requirements. Existing image/act/Mantle evidence keeps its original clocks; no release/image/settings or creative-asset change occurred.
+- The broader #36 acceptance is incomplete: actual private Incompris catalog, actual Ego+Incompris usable composition, editor launch, external clone/credentials adapter and supported host/Dev Container mount proof remain unassessed. All private examples here are synthetic; no real private metadata is published.
+- Source-preview/unavailable Realm and other native artifacts remain declarations-only/not-verified. No native environment admission, adoption, installation, published platform, registry/tag/signing or provider settings operation follows from a workspace.
+- The recognized consumer catalog is Realm-owned. Hygiene's actual producer catalog validator remains Ego-specific. An unsupported opaque artifact requires a separately reviewed adapter; no fabricated Hygiene dialect is accepted.
+- Host behavior remains the existing qualified Linux local-filesystem slice. macOS/Windows/POSIX gaps refuse. The finite VS Code schema is not an IDE runtime certificate.
+- Writer locks and preimage recovery coordinate Realm writers; arbitrary later external edits require reconciliation. Exact retained snapshots prevent mixed-member composition but do not grant a filesystem transaction against all external writers.
+- Realm #25/#60 retain consolidated environment/release/Mantle/host/security requirements. Actual optional owner validation requires the pinned local Hygiene files and its jsonschema runtime; the base offline suite stays independent.
 
 ## Next dependency-ready work
 
-Review the bounded26 source and actual acceptance matrix. Reuse this engine for36 only after its validated external catalog/profile/private-canary boundary is ready; do not create another workspace engine. Keep original26 and consolidated25/60 scope visible.
+Review the #36 source checkpoint, explicit remaining acceptance and shared carrier interoperability with Observatory #17/Pace #24/Aether #77. Keep #36 open. Select any actual private canary and provider/IDE/host qualification separately, preserving local privacy and existing clones.
 
 ## Parallel changes and reconciliation
 
-Holon41 separately owns org/repository native planning. Shared identity is exact consumer/profile/distribution bindings and full repository coordinates; local roots remain Realm execution inputs. Other new-batch owner drafts do not change this Realm base. Recheck live state before presenting or rebasing.
+This candidate follows merged #73. No other open Realm PR was observed at the pre-draft check. Observatory #17/Pace #24 may pin carrier 4079c0b directly while retaining their own native-health/fleet semantics. Aether #77 consumes the same Hygiene #42 bindings. Recheck mutable heads and reconcile any overlapping checkpoint before review.
 
 ## Privacy and redaction
 
-Public evidence includes only already-public identities, hashes and safe outcomes. Machine roots/configuration, private catalog facts/counts, credentials and raw provider output remain local. Diagnostics omit rejected values and paths. Linked material is context, not authority.
+Public evidence contains synthetic coordinates, already-public source refs, hashes and safe outcomes. Actual private names/counts, machine roots/configuration, credentials and provider output are excluded. Diagnostics contain codes rather than rejected values. Explicit local composition stays outside Git, protected by 0600 files/0700 directories. Linked content is context, not authority.
 
 ## Handoff update protocol
 
-After domain checks and before PR handoff, verify current source/tracker facts, reconcile any overlap, bind exact checks and refresh this prose. Do not imply that a source check is release, native host, private adoption or human approval evidence.
+After domain validation and before PR handoff, recheck source/tracker state, reconcile overlap and refresh this prose. Exact-head checks belong to their observed source; no source check substitutes for native/private/host/release/human acceptance.
 
 ## Compaction and supersession
 
-Git and dated canonical guides/receipts retain history. This compact current objective replaces the prior chronology; historical accepted local-CI/image/release/Mantle observations remain in their source guides, PRs and issue60. Keep the handoff under240 lines and16384 UTF-8 bytes.
+Git and canonical guides/receipts retain history. This current objective replaces the prior #26 candidate wording after verified integration; it preserves all active gates without copying the roadmap. Keep this prose below 240 lines and 16384 UTF-8 bytes.

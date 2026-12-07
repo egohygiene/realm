@@ -50,7 +50,8 @@
       "properties": {
         "revision": {
           "type": "string",
-          "pattern": "^[a-f0-9]{40}$"
+          "pattern": "^(?:[a-f0-9]{40}|[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?)$",
+          "maxLength": 80
         },
         "sha256": {
           "type": "string",
@@ -94,7 +95,8 @@
         "validation_scope": {
           "enum": [
             "owner-native-source",
-            "synthetic-adapter-fixture"
+            "synthetic-adapter-fixture",
+            "consumer-local-source"
           ]
         }
       }
@@ -248,8 +250,12 @@
     "native_context": {
       "enum": [
         "not-selected",
-        "unqualified-bindings"
+        "unqualified-bindings",
+        "consumer-declarations-only"
       ]
+    },
+    "consumer_context": {
+      "$ref": "consumer-workspace-context.v1.schema.json"
     }
   }
 }

@@ -308,6 +308,16 @@ tasks:
     cmds:
       - '"{{.PYTHON}}" tools/realm_workspace.py validate-fixtures'
 
+  workspace:consumer:qualify:
+    desc: Replay synthetic local consumer workspaces with the actual pinned external Hygiene helper.
+    requires:
+      vars: [HYGIENE_SOURCE, OUTPUT]
+    env:
+      REALM_WORKSPACE_HYGIENE_SOURCE: '{{.HYGIENE_SOURCE}}'
+      REALM_WORKSPACE_OUTPUT: '{{.OUTPUT}}'
+    cmds:
+      - '"{{.PYTHON}}" tools/check_consumer_workspace_source.py --hygiene-source "$REALM_WORKSPACE_HYGIENE_SOURCE" --output "$REALM_WORKSPACE_OUTPUT"'
+
   local-ci:doctor:
     desc: Diagnose act and Docker without starting repository checks.
     vars:
