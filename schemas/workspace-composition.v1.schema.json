@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.egohygiene.io/realm/workspace-composition.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "state_directory",
+    "members"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "realm.workspace-composition/v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+      "maxLength": 100
+    },
+    "state_directory": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "members": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "config",
+          "catalog",
+          "catalog_receipt"
+        ],
+        "properties": {
+          "config": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "catalog": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "catalog_receipt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

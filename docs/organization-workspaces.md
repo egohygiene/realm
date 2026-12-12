@@ -33,8 +33,9 @@ policy reports `fresh`, `stale` or `unknown`.
 Hygiene's current catalog validator requires the Ego organization. External
 synthetics therefore say `synthetic-adapter-fixture`, never fabricated owner
 conformance. That scope cannot authorize provider cloning.
-[#36](https://github.com/egohygiene/realm/issues/36) owns real external/private
-and explicit multi-organization integration using the same engine.
+The proposed [consumer adapter and explicit local composition](consumer-workspaces.md)
+reuse this engine under [#36](https://github.com/egohygiene/realm/issues/36). Actual
+private consumer and real cross-organization acceptance remain open.
 
 ## Configure, preview and apply
 

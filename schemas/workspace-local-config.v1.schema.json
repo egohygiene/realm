@@ -183,6 +183,39 @@
           "type": "null"
         }
       ]
+    },
+    "consumer_inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "distribution",
+        "state",
+        "catalog",
+        "hygiene_source"
+      ],
+      "properties": {
+        "profile": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "distribution": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "catalog": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "hygiene_source": {
+          "type": "string",
+          "maxLength": 4096
+        }
+      }
     }
   }
 }
