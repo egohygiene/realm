@@ -123,6 +123,42 @@ explicitly choose to remove them. No automatic uninstall deletes user data.
 
 ## Local evidence and limitations
 
+The native acceptance rehearsal is repeatable through an explicit task. Bring
+both already downloaded archives selected by `config/cheat.v1.json`; the canary
+checks their hashes and ELF architecture before executing only the native one:
+
+```sh
+task cheat:canary \
+  ARCHIVE_AMD64=/absolute/path/cheat-linux-amd64.gz \
+  ARCHIVE_ARM64=/absolute/path/cheat-linux-arm64.gz \
+  OUTPUT=/absolute/path/new-cheat-receipt.json
+```
+
+Without Task, use `python3 tools/realm_cheat_canary.py` with
+`--archive-amd64`, `--archive-arm64`, and `--output`. This is an on-demand
+Linux/POSIX acceptance command, separate from the synthetic offline test suite.
+It performs no downloads and uses a disposable HOME/XDG tree and a private PTY.
+It installs the actual pinned binary, checks example and personal sheets,
+preserves edited synthetic configuration on repeat, sends a real Tab to Bash
+Readline, repeats activation, and proves changed-archive refusal. It leaves
+the invoking user's startup files and personal sheets untouched.
+
+The output must be a new file and is created with mode 0600. The receipt binds
+the exact committed owner inputs and the canary's own content hash; it contains
+assertions and a PTY transcript digest, excluding private paths and raw output.
+Run from a checkout whose owner inputs match its recorded commit. The canary
+can be authored independently of that owner revision; its hash identifies the
+actual rehearsal code instead of attributing it to an older commit.
+
+The [December 12 source-bound receipt](evidence/cheat-native-qualification-2026-12-12.json)
+records native Linux AMD64 execution against owner source
+`920b185e2ffe98f42319baa131b7130891869991`, with both official archive identities
+verified. ARM64 archive admission remains distinct from native ARM64 execution.
+Fresh Realm images, Dev Container hosts and optional projection delivery remain
+open acceptance under [#40](https://github.com/egohygiene/realm/issues/40),
+[#60](https://github.com/egohygiene/realm/issues/60) and the
+[shared reconciliation queue](https://github.com/egohygiene/.github/issues/96).
+
 ```sh
 python3 -m unittest discover --start-directory tests --pattern test_realm_cheat.py --verbose
 task check

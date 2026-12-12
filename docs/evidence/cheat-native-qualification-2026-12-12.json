@@ -1,0 +1,211 @@
+{
+  "artifacts": {
+    "linux/amd64": {
+      "archive_bytes": 5010464,
+      "archive_sha256": "8c8405574d51d63ee89594bfed241f478d507d96af78e5c370dcbe65633d7b34",
+      "executable_bytes": 13369506,
+      "executable_sha256": "a3963fc0644db938fd77aa30178678f75add739b5634df823d1a5aec6c3f9390",
+      "execution": "native-passed",
+      "interactive_transcript_sha256": "22bb737d0504f355eb85cc0392a8ce90da4a6e2cf2f9a74c8f063e4b9937c23d",
+      "version_output": "5.1.0"
+    },
+    "linux/arm64": {
+      "archive_bytes": 4536258,
+      "archive_sha256": "78fd70fedd7c2cd297af827c29c495c8f6d2b9a880739450ac13e18eefa2f17b",
+      "executable_bytes": 12583074,
+      "executable_sha256": "f11c1b740087590bddb6927b213aa449ac4f00941ec48063338a5eed190a5ee9",
+      "execution": "not-run"
+    }
+  },
+  "canary_sha256": "5cbf044f6bdc469d73405b099a52477e0ba81f43089f8ec150bb441131a5c9df",
+  "checks": [
+    {
+      "name": "linux/amd64: independent archive checksum",
+      "outcome": "passed"
+    },
+    {
+      "name": "linux/arm64: independent archive checksum",
+      "outcome": "passed"
+    },
+    {
+      "name": "controlled subprocess status",
+      "outcome": "passed"
+    },
+    {
+      "name": "linux/amd64: owner CLI admission",
+      "outcome": "passed"
+    },
+    {
+      "name": "controlled subprocess status",
+      "outcome": "passed"
+    },
+    {
+      "name": "linux/arm64: owner CLI admission",
+      "outcome": "passed"
+    },
+    {
+      "name": "controlled subprocess status",
+      "outcome": "passed"
+    },
+    {
+      "name": "fresh native bootstrap",
+      "outcome": "passed"
+    },
+    {
+      "name": "controlled subprocess status",
+      "outcome": "passed"
+    },
+    {
+      "name": "native version",
+      "outcome": "passed"
+    },
+    {
+      "name": "controlled subprocess status",
+      "outcome": "passed"
+    },
+    {
+      "name": "native sheet listing",
+      "outcome": "passed"
+    },
+    {
+      "name": "controlled subprocess status",
+      "outcome": "passed"
+    },
+    {
+      "name": "native bundled example",
+      "outcome": "passed"
+    },
+    {
+      "name": "controlled subprocess status",
+      "outcome": "passed"
+    },
+    {
+      "name": "native upstream completion identity",
+      "outcome": "passed"
+    },
+    {
+      "name": "private configuration mode",
+      "outcome": "passed"
+    },
+    {
+      "name": "private personal directory mode",
+      "outcome": "passed"
+    },
+    {
+      "name": "controlled subprocess status",
+      "outcome": "passed"
+    },
+    {
+      "name": "repeat installation unchanged",
+      "outcome": "passed"
+    },
+    {
+      "name": "configuration personal sheet and startup preserved",
+      "outcome": "passed"
+    },
+    {
+      "name": "one managed startup block",
+      "outcome": "passed"
+    },
+    {
+      "name": "controlled subprocess status",
+      "outcome": "passed"
+    },
+    {
+      "name": "personal sheet listed",
+      "outcome": "passed"
+    },
+    {
+      "name": "controlled subprocess status",
+      "outcome": "passed"
+    },
+    {
+      "name": "personal sheet readable",
+      "outcome": "passed"
+    },
+    {
+      "name": "controlled subprocess status",
+      "outcome": "passed"
+    },
+    {
+      "name": "noninteractive activation quiet",
+      "outcome": "passed"
+    },
+    {
+      "name": "actual Tab completes version",
+      "outcome": "passed"
+    },
+    {
+      "name": "completion survives repeated sourcing",
+      "outcome": "passed"
+    },
+    {
+      "name": "no interactive helper errors",
+      "outcome": "passed"
+    },
+    {
+      "name": "controlled subprocess status",
+      "outcome": "passed"
+    },
+    {
+      "name": "changed archive refused before install",
+      "outcome": "passed"
+    },
+    {
+      "name": "refusal preserves user state",
+      "outcome": "passed"
+    },
+    {
+      "name": "owner input matches recorded revision: tools/realm_cheat.py",
+      "outcome": "passed"
+    },
+    {
+      "name": "owner input matches recorded revision: config/cheat.v1.json",
+      "outcome": "passed"
+    },
+    {
+      "name": "owner input matches recorded revision: config/cheat/LICENSE.bash-completion",
+      "outcome": "passed"
+    },
+    {
+      "name": "owner input matches recorded revision: config/cheat/LICENSE.cheat",
+      "outcome": "passed"
+    },
+    {
+      "name": "owner input matches recorded revision: config/cheat/LICENSE.cobra",
+      "outcome": "passed"
+    },
+    {
+      "name": "owner input matches recorded revision: config/cheat/bash_completion",
+      "outcome": "passed"
+    },
+    {
+      "name": "owner input matches recorded revision: config/cheat/bash_completion_compat.bash",
+      "outcome": "passed"
+    },
+    {
+      "name": "owner input matches recorded revision: config/cheat/completion.bash",
+      "outcome": "passed"
+    }
+  ],
+  "limitations": [
+    "Only the actual native Linux architecture executes; other archive admission is not native execution.",
+    "No new Realm image build, Dev Container, Nix/workstation renderer or host-editor acceptance.",
+    "No publication, signature or independent publisher authentication.",
+    "Disposable user state, private paths and raw PTY transcript excluded."
+  ],
+  "observed_at": "2026-12-12T20:28:42.495416+00:00",
+  "owner_files_sha256": {
+    "config/cheat.v1.json": "e17eea755360af9f51926f61d816162e92648041e1db95470c5e1dd736cdf7ed",
+    "config/cheat/LICENSE.bash-completion": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+    "config/cheat/LICENSE.cheat": "5eaa85b8023f915629de53c3604015ab5b23bed404afa9e551ab44e0bc46dde3",
+    "config/cheat/LICENSE.cobra": "5e3400b93bbb099e83e52bab885e7441750673c21f97988ca3f1240639b63283",
+    "config/cheat/bash_completion": "36a471efffeccb63d851d211cfc2c86eb471ece4b8d90b6497ef807d7ed0257f",
+    "config/cheat/bash_completion_compat.bash": "ffe73ddfefc93936eae2a8aac8a3f749da8ed160485717393a272e84f9c754e2",
+    "config/cheat/completion.bash": "1b53fe00df0afaa37ff36a12c6cc32439359ca45a135b9c85f31dcf26f5320f7",
+    "tools/realm_cheat.py": "645df6874e8a97791592576ff400f1e36709a2b5bc4bdf328e919f1d350c6b8e"
+  },
+  "owner_source_revision": "920b185e2ffe98f42319baa131b7130891869991",
+  "platform": "linux/amd64",
+  "schema_version": "realm.cheat-source-qualification/v1"
+}
