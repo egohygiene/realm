@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.egohygiene.io/realm/consumer-workspace-catalog.v1.schema.json",
+  "title": "Realm consumer-owned workspace catalog v1 proposed source contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "consumer_id",
+    "provider",
+    "revision",
+    "visibility",
+    "observed_at",
+    "repositories"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "realm.consumer-workspace-catalog/v1"
+    },
+    "consumer_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+      "maxLength": 128
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "login",
+        "kind"
+      ],
+      "properties": {
+        "provider": {
+          "const": "github"
+        },
+        "login": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}$"
+        },
+        "kind": {
+          "enum": [
+            "Organization",
+            "User"
+          ]
+        }
+      }
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?)$",
+      "maxLength": 80
+    },
+    "visibility": {
+      "enum": [
+        "public",
+        "private",
+        "internal"
+      ]
+    },
+    "observed_at": {
+      "type": "string",
+      "pattern": "Z$",
+      "maxLength": 64
+    },
+    "repositories": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "full_name",
+          "visibility",
+          "archived"
+        ],
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+            "maxLength": 200
+          },
+          "visibility": {
+            "enum": [
+              "public",
+              "private",
+              "internal"
+            ]
+          },
+          "archived": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

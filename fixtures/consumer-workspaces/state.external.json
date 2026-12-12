@@ -1,0 +1,195 @@
+{
+  "schema_version": "egohygiene.organization-resolved-state/v1",
+  "profile": {
+    "id": "example.consumer",
+    "version": "1.0.0-alpha.1",
+    "sha256": "c1a78092f65efc70144ecedd766ad5306632c1122a00f7cf6fb98ef5c36acb07"
+  },
+  "distribution": {
+    "id": "egohygiene.foundation-source",
+    "version": "1.0.0-alpha.1",
+    "sha256": "ad1dc880eadf1ca14c691d95134174c47805a405514c98d8968c8e370dcc2ae4"
+  },
+  "generated": true,
+  "repositories": [
+    {
+      "repository": {
+        "provider": "github",
+        "name": "example-consumer/shared"
+      },
+      "capabilities": [
+        {
+          "id": "architecture-context",
+          "artifact_sha256": "9d183d8b0c70573adcd17bbd77fa15a42e2c3142c9a5869c73e3e436d1d07063",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "repository-bootstrap",
+          "artifact_sha256": "863c26946a633e1c8e2e782006e16185d5ca417c5df4cfb58a9fd549f9790cf1",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "community-health",
+          "artifact_sha256": "b9d7388be197f52757b5f6b82e0b1261c55ce9a194604d41a884f41266bc8f81",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "aether-agents",
+          "artifact_sha256": "8155daef3e1fd818fb12375bb9b23a85f634cd0a756384800fea0a6892a71cae",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "realm-devcontainer",
+          "artifact_sha256": "77a6ad9b5f13aaeece62c89bdfe9750637d1b15dd8682bd4d25a000dd34d77bf",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "relay-ci",
+          "artifact_sha256": "b7a55a65b88c44b05313a59a6edf4a3197771da3cbd178dc458216ef1fb566df",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "egolint-quality",
+          "artifact_sha256": "c4a9bb056526d0176428b47167fd5b4b29ad1803ef1f53b223c43adf4b186528",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "identity-cli",
+          "artifact_sha256": "f8a961790b959fc683b215729c20c743399c7b1d4d8aadf8b1a30e8c3663532a",
+          "status": "planned",
+          "evidence": []
+        }
+      ],
+      "native_state": [],
+      "ownership": [],
+      "exceptions": []
+    },
+    {
+      "repository": {
+        "provider": "github",
+        "name": "example-consumer/private"
+      },
+      "capabilities": [
+        {
+          "id": "architecture-context",
+          "artifact_sha256": "9d183d8b0c70573adcd17bbd77fa15a42e2c3142c9a5869c73e3e436d1d07063",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "repository-bootstrap",
+          "artifact_sha256": "863c26946a633e1c8e2e782006e16185d5ca417c5df4cfb58a9fd549f9790cf1",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "community-health",
+          "artifact_sha256": "b9d7388be197f52757b5f6b82e0b1261c55ce9a194604d41a884f41266bc8f81",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "aether-agents",
+          "artifact_sha256": "8155daef3e1fd818fb12375bb9b23a85f634cd0a756384800fea0a6892a71cae",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "realm-devcontainer",
+          "artifact_sha256": "77a6ad9b5f13aaeece62c89bdfe9750637d1b15dd8682bd4d25a000dd34d77bf",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "relay-ci",
+          "artifact_sha256": "b7a55a65b88c44b05313a59a6edf4a3197771da3cbd178dc458216ef1fb566df",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "egolint-quality",
+          "artifact_sha256": "c4a9bb056526d0176428b47167fd5b4b29ad1803ef1f53b223c43adf4b186528",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "identity-cli",
+          "artifact_sha256": "f8a961790b959fc683b215729c20c743399c7b1d4d8aadf8b1a30e8c3663532a",
+          "status": "planned",
+          "evidence": []
+        }
+      ],
+      "native_state": [],
+      "ownership": [],
+      "exceptions": []
+    },
+    {
+      "repository": {
+        "provider": "github",
+        "name": "example-consumer/unavailable"
+      },
+      "capabilities": [
+        {
+          "id": "architecture-context",
+          "artifact_sha256": "9d183d8b0c70573adcd17bbd77fa15a42e2c3142c9a5869c73e3e436d1d07063",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "repository-bootstrap",
+          "artifact_sha256": "863c26946a633e1c8e2e782006e16185d5ca417c5df4cfb58a9fd549f9790cf1",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "community-health",
+          "artifact_sha256": "b9d7388be197f52757b5f6b82e0b1261c55ce9a194604d41a884f41266bc8f81",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "aether-agents",
+          "artifact_sha256": "8155daef3e1fd818fb12375bb9b23a85f634cd0a756384800fea0a6892a71cae",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "realm-devcontainer",
+          "artifact_sha256": "77a6ad9b5f13aaeece62c89bdfe9750637d1b15dd8682bd4d25a000dd34d77bf",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "relay-ci",
+          "artifact_sha256": "b7a55a65b88c44b05313a59a6edf4a3197771da3cbd178dc458216ef1fb566df",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "egolint-quality",
+          "artifact_sha256": "c4a9bb056526d0176428b47167fd5b4b29ad1803ef1f53b223c43adf4b186528",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "identity-cli",
+          "artifact_sha256": "f8a961790b959fc683b215729c20c743399c7b1d4d8aadf8b1a30e8c3663532a",
+          "status": "planned",
+          "evidence": []
+        }
+      ],
+      "native_state": [],
+      "ownership": [],
+      "exceptions": []
+    }
+  ],
+  "rollback": null,
+  "evidence": []
+}

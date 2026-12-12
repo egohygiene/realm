@@ -1,0 +1,136 @@
+{
+  "schema_version": "egohygiene.organization-consumer/v1",
+  "id": "example.personal",
+  "version": "1.0.0-alpha.1",
+  "display_name": "Synthetic User workspace consumer",
+  "kind": "User",
+  "provider": {
+    "provider": "github",
+    "login": "example-person",
+    "kind": "User"
+  },
+  "control_repository": {
+    "provider": "github",
+    "name": "example-person/.github"
+  },
+  "repository_catalog": {
+    "type": "catalog",
+    "uri": "urn:sha256:62aa0c78958d496fffb20d803a63f3a5d2f22a69cf4d72d6fe3a12d723878fa8",
+    "revision": "1.0.0-alpha.1",
+    "sha256": "62aa0c78958d496fffb20d803a63f3a5d2f22a69cf4d72d6fe3a12d723878fa8",
+    "visibility": "private"
+  },
+  "distribution": {
+    "id": "egohygiene.foundation-source",
+    "version": "1.0.0-alpha.1",
+    "sha256": "ad1dc880eadf1ca14c691d95134174c47805a405514c98d8968c8e370dcc2ae4"
+  },
+  "policy_selections": [
+    {
+      "capability_id": "architecture-context",
+      "contract": {
+        "id": "egohygiene.repository-context/v2",
+        "version": "2.0.0"
+      },
+      "artifact": {
+        "type": "source-contract",
+        "uri": "https://raw.githubusercontent.com/egohygiene/hygiene/e296539a8891ba75ebe3f9816fb7aec5c7c1fc21/catalog/repository-context.json",
+        "revision": "e296539a8891ba75ebe3f9816fb7aec5c7c1fc21",
+        "sha256": "9d183d8b0c70573adcd17bbd77fa15a42e2c3142c9a5869c73e3e436d1d07063",
+        "visibility": "public"
+      }
+    }
+  ],
+  "capability_defaults": [
+    "architecture-context",
+    "repository-bootstrap",
+    "community-health",
+    "aether-agents",
+    "realm-devcontainer",
+    "relay-ci",
+    "egolint-quality",
+    "identity-cli"
+  ],
+  "repository_selections": [
+    {
+      "repository": {
+        "provider": "github",
+        "name": "example-person/shared"
+      },
+      "include": [],
+      "exclude": []
+    },
+    {
+      "repository": {
+        "provider": "github",
+        "name": "example-person/private"
+      },
+      "include": [],
+      "exclude": []
+    },
+    {
+      "repository": {
+        "provider": "github",
+        "name": "example-person/unavailable"
+      },
+      "include": [],
+      "exclude": []
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "architecture-context",
+      "selection": "required",
+      "profile": null,
+      "overrides": []
+    },
+    {
+      "id": "repository-bootstrap",
+      "selection": "optional",
+      "profile": null,
+      "overrides": []
+    },
+    {
+      "id": "community-health",
+      "selection": "required",
+      "profile": "universal",
+      "overrides": []
+    },
+    {
+      "id": "aether-agents",
+      "selection": "optional",
+      "profile": null,
+      "overrides": []
+    },
+    {
+      "id": "realm-devcontainer",
+      "selection": "optional",
+      "profile": "base",
+      "overrides": []
+    },
+    {
+      "id": "relay-ci",
+      "selection": "optional",
+      "profile": null,
+      "overrides": []
+    },
+    {
+      "id": "egolint-quality",
+      "selection": "optional",
+      "profile": null,
+      "overrides": []
+    },
+    {
+      "id": "identity-cli",
+      "selection": "optional",
+      "profile": null,
+      "overrides": []
+    }
+  ],
+  "privacy": {
+    "visibility": "private",
+    "publication": "deny",
+    "private_knowledge": "consumer-owned"
+  },
+  "exceptions": []
+}
