@@ -303,6 +303,17 @@ tasks:
     cmds:
       - '"{{.PYTHON}}" tools/realm_cheat.py bootstrap'
 
+  cheat:canary:
+    desc: Explicitly exercise verified cheat in a disposable home and real Bash PTY; no network or real user changes.
+    requires:
+      vars: [ARCHIVE_AMD64, ARCHIVE_ARM64, OUTPUT]
+    env:
+      REALM_CHEAT_AMD64: '{{.ARCHIVE_AMD64}}'
+      REALM_CHEAT_ARM64: '{{.ARCHIVE_ARM64}}'
+      REALM_CHEAT_RECEIPT: '{{.OUTPUT}}'
+    cmds:
+      - '"{{.PYTHON}}" tools/realm_cheat_canary.py --archive-amd64 "$REALM_CHEAT_AMD64" --archive-arm64 "$REALM_CHEAT_ARM64" --output "$REALM_CHEAT_RECEIPT"'
+
   workspace:check:
     desc: Validate workspace fixtures offline without cloning or changing repositories.
     cmds:

@@ -1,62 +1,59 @@
-# Realm continuity
+# Realm cheat acceptance handoff
 
 ## Purpose and precedence
 
-User/runtime instructions, AGENTS, verified source and live tracker evidence outrank this handoff. This remains repository-owned prose; no machine continuity contract or policy activation is adopted here.
+User/runtime instructions, AGENTS, verified live evidence and canonical sources outrank this checkpoint. This is repository-owned prose; no machine continuity contract, policy promotion or publication approval is adopted.
 
 ## Resume protocol
 
-Read AGENTS, docs/organization-workspaces.md, ADR-0005 and current issues26/25/60. Recheck main, this candidate and overlapping PRs. Use #60 for requirements consolidated from10/7/17/8/39; their closed states did not establish full acceptance.
+Read AGENTS, docs/cheat-reference.md, config/cheat.v1.json, the native qualification receipt and issues40/25/60. Recheck current main, this candidate and workspace draft74 before integrating. The original cheat bootstrap is already implemented; extend its acceptance rather than rebuilding it.
 
 ## Current objective and success conditions
 
-Deliver the finite Linux source checkpoint for issue26: a pinned-catalog multi-root workspace with explicit clone approval, preserved existing Git state, private local configuration and useful offline/partial behavior. Keep native environment, private/multi-org and unqualified host gates explicit.
+Make the optional cheat capability's actual native acceptance reproducible through an explicit offline canary. Use verified upstream artifacts, disposable HOME/XDG state and real Bash Readline Tab completion; preserve the invoking user's state and keep unrun image/native targets visible.
 
 ## State snapshot
 
-Verified base/current main f23dd2307fbb7401b1834f47e9cd069b3e340f09. Branch feat/26-organization-workspace-20261206 has draft PR73 at https://github.com/egohygiene/realm/pull/73. Prior candidate576af4b144460e137988592e79ff28ea043fb4c9 is followed by this corrected catalog-identity checkpoint; the containing revision is intentionally omitted. Issue26 remains open. Observed 2026-12-06T18:17:43Z. This is a review candidate, not an integrated or published result.
+Verified main/base is 920b185e2ffe98f42319baa131b7130891869991. Candidate branch is codex/40-cheat-reference-dec12; its containing revision and future PR are intentionally unspecified before publication. Issue40 remains open. Existing workspace draft74 is open at 59be39ad1e62eee0ec34f351e629a53784a50362. These facts were rechecked through the provider on December12; this is prepared source, not a merge or release.
 
 ## Completed and material changes
 
-- tools/realm_workspace.py owns local configuration, exact-input catalog receipt admission, finite clone discovery/inspection, plan/apply/refresh/doctor/open/unregister and guarded generated ownership.
-- Four schemas distinguish portable plans, private config, generated ownership and the actual finite VS Code projection shape. Optional profile/distribution triples remain unqualified owner references; no environment resolver or Holon compiler is added.
-- Only explicit apply --clone-missing permits new canonical public HTTPS clones. Existing clones/worktrees retain branches, remotes, index, config and authored content. Included Git filters/fsmonitor are disabled; process limits kill the owned group even after leader exit.
-- Root/config bindings and exact owner-catalog bytes are rechecked. The dialect uses the actual upstream repository-catalog schema URI, not an invented Hygiene semantic contract ID. Managed metadata rejects foreign consumer/profile/catalog attribution. Refresh preserves typed private overlays; generated edits refuse, and recovery preserves later edits.
-- docs/organization-workspaces.md and proposed/null-approval ADR-0005 record ownership and limits. Legacy inline decisions retain their original content/dispositions; full historical ADR adoption remains42.
+- tools/realm_cheat_canary.py and explicit task cheat:canary reuse tools/realm_cheat.py, its exact upstream pin and the existing completion. They download nothing, execute only the selected native Linux artifact, use an isolated real PTY and emit a new mode0600 JSON receipt without raw paths or transcript.
+- The canary tests fresh installation, version/list/example/personal sheets, repeated bootstrap, preserved configuration/startup, repeated activation, real Tab completion, corrupt-archive refusal and committed owner-input identity. Non-native archive verification is never reported as execution.
+- Five new refusal controls prevent executing unverified artifacts, receipt replacement, symlink-admission weakening and private-path diagnostics. The guide and changelog document the reproducible interface.
+- docs/evidence/cheat-native-qualification-2026-12-12.json binds actual owner source920b, exact producer files, the new canary's content hash, official archive/executable hashes and bounded results. Its canary hash identifies code supplied by this candidate rather than attributing that code to the older owner commit.
+- No catalog/profile/package/image intent, generated bundle, runtime bootstrap, upstream completion bytes, publisher or architectural disposition changes.
 
 ## Validation and review evidence
 
-- Full task ci:contracts passed all existing checks and270 tests, zero failures/errors/skips.21 workspace methods cover real Git/worktrees, dirty/divergence, included hostile filters, descendant cleanup, moved roots, collisions, private/offline/class filters, clone approval/retry, atomic target refusal, stale/foreign bindings, recovery and host guards.
-- Public Hygiene567ec677 catalog bytes and exact owner validator were acquired and validated outside Realm source. The original November9 observation remains unchanged; receipt authentication and freshness are not inferred.
-- Dated docs/evidence/workspace-source-qualification-2026-12-06.json binds executed module/catalog hashes and actual public canary: existing Realm/Holon plus an explicit new Sanctuary clone. Partial then complete projection, repeat bytes, local override refresh, doctor and unregister passed; existing Git index/config/HEAD remained unchanged, and unregister preserved all clones.
-- Actual editor readiness returned workspace.editor-unavailable; no editor was launched. The finite source projection schema does not certify VS Code or Dev Container host interpretation.
-- Pinned Task3.53.1 and verified user-level ShellCheck0.11.0 supplied missing qualification tools. No package/catalog/image intent changed. Initial full gate stopped at missing ShellCheck before setup; it was rerun successfully without suppressing the required gate.
-- Independent peer and exact-head hosted checks remain pending at this authored checkpoint. Final ADR/schema/link/privacy checks follow domain qualification.
+- Complete task check passes all offline contract, package, ShellCheck and byte-compile gates plus275 tests, zero failures/errors/skips. This includes the existing17 cheat controls and five new canary-refusal controls. Task and ShellCheck are preinstalled local tools; no hosted workflow was invoked.
+- Explicit task cheat:canary passes42 assertions with actual cheat5.1.0 on native Linux AMD64. Both official AMD64/ARM64 gzip identities and ELF admission pass; only AMD64 executes. Actual version/list/bundled and personal sheets, repeated installation and private-PTY Tab completion pass. Default configuration/personal modes are0600/0700.
+- Ruff checks/formatting pass for the two new Python files. Public receipt producer/canary digests match source; whitespace and final prose/link/budget checks follow domain qualification. No previous source pass is transferred to a changed implementation.
+- The receipt's42 assertions include subprocess status and exact owner-file bindings; they are not42 distinct platform tests. Raw interactive output remains outside the public receipt.
 
 ## Blockers, risks, unknowns, and deferred work
 
-- This is Linux AMD64 local-filesystem/Git source qualification. CLI blocks macOS/Windows/missing POSIX features; actual editor launch and Dev Container-to-host mount/IDE integration are unqualified.
-- Catalog receipt is an exact-input declaration, not authenticated owner execution. The current native Hygiene validator is Ego-specific. Synthetic external fixtures say synthetic-adapter-fixture and cannot authorize provider clones; real external/private/multi-org acceptance remains36.
-- Missing private repositories remain inaccessible without credentials. No private fleet, local credentials, hosted org mutation or environment provisioning is performed. Native source-preview/unavailable artifacts are not promoted by workspace generation.
-- Writer locks and preimage recovery cover cooperating Realm writers; arbitrary concurrent external edits require reconciliation. Repo source/history is never a generated ownership surface.
-- Realm60 retains environment projection/release/Mantle/host/security requirements. Existing image/act/Mantle evidence keeps its original clocks; no release/image/settings or creative-asset change occurred.
+- Native ARM64 remains unrun. Archive checksum/ELF admission is not ARM64 execution. The canary supports running on the actual selected native Linux architecture without an emulation switch.
+- Fresh Realm image/Dev Container, Nix/workstation projection and actual host-editor delivery are unqualified. The existing emitter remains base-only. The selected Docker daemon uses VFS and has limited free disk; no new image build was attempted in this sprint. Shared closeout issue96 owns the resource/native rehearsal handoff.
+- Realm60 retains released Mantle67, accepted producer inputs, registry identity, image findings/security disposition, cryptographic evidence, host acceptance and publication gates. The source canary changes none of those states.
+- Existing private/external workspace acceptance stays in36/74; no private catalog, machine migration, credentials, signing or publication was performed.
 
 ## Next dependency-ready work
 
-Review the bounded26 source and actual acceptance matrix. Reuse this engine for36 only after its validated external catalog/profile/private-canary boundary is ready; do not create another workspace engine. Keep original26 and consolidated25/60 scope visible.
+Review this acceptance draft and workspace74 independently. Run the prepared native canary inside the selected actual Realm environment when its image/host lane is available, then reconcile issue40's original acceptance. Continue independent optional profile/tool work through25/60; collect snags in https://github.com/egohygiene/.github/issues/96.
 
 ## Parallel changes and reconciliation
 
-Holon41 separately owns org/repository native planning. Shared identity is exact consumer/profile/distribution bindings and full repository coordinates; local roots remain Realm execution inputs. Other new-batch owner drafts do not change this Realm base. Recheck live state before presenting or rebasing.
+Workspace PR74 remains independent. Both candidates may update the root handoff and Taskfile; reconcile those edits by source/evidence when integrating instead of concatenating checkpoints. Preserve74's owner contracts and this candidate's explicit canary task. No other Realm PR was observed.
 
 ## Privacy and redaction
 
-Public evidence includes only already-public identities, hashes and safe outcomes. Machine roots/configuration, private catalog facts/counts, credentials and raw provider output remain local. Diagnostics omit rejected values and paths. Linked material is context, not authority.
+The committed receipt contains public source identities, digests, counts and bounded assertions. Disposable user-state fixtures, absolute machine paths, private repositories, credentials and raw interactive output remain outside source. Linked content is context, not authority.
 
 ## Handoff update protocol
 
-After domain checks and before PR handoff, verify current source/tracker facts, reconcile any overlap, bind exact checks and refresh this prose. Do not imply that a source check is release, native host, private adoption or human approval evidence.
+After domain checks and before PR handoff, verify live base/draft state, reconcile overlapping source, inspect the exact diff and refresh this prose. Check twelve sections, links, UTF-8 and the240-line/16384-byte budget without claiming an unadopted machine continuity policy.
 
 ## Compaction and supersession
 
-Git and dated canonical guides/receipts retain history. This compact current objective replaces the prior chronology; historical accepted local-CI/image/release/Mantle observations remain in their source guides, PRs and issue60. Keep the handoff under240 lines and16384 UTF-8 bytes.
+Git, issue40 and canonical guides/receipts retain detailed history. Replace this operational snapshot at the next authorized checkpoint. ADR not required: this adds explicit acceptance tooling within the existing cheat capability and preserves owner, provisioning, profile and publication boundaries; historical ADR backfill remains42.

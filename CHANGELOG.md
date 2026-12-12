@@ -13,6 +13,9 @@ is invented from source commits or image tags.
 
 ### Added
 
+- An explicit offline native cheat acceptance canary using verified release
+  archives, disposable user state and actual Bash Tab completion, with a
+  source-bound receipt and no-overwrite output.
 - Bounded native AMD64 image reproducibility canary with independent uncached
   builds, exact OCI/filesystem metadata comparisons, safe difference reports and
   negative/repaired timestamp controls. Canonical image preparation now controls
