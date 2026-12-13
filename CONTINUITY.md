@@ -14,7 +14,7 @@ Review the explicit shared YARD profile and portable Docker/Podman canary source
 
 ## State snapshot
 
-Provider main verified at 2026-12-13T02:32:17Z is 4da9c139beb74dfadad8c19a2a36f16415711690. Functional source is 61f904997643f7094675ddba552a3416e2ac7bdf. This branch codex/sprint10-realm-dec13 is a review candidate; its containing revision is intentionally omitted. Issues76/68 remain open.
+Provider main verified at 2026-12-13T02:32:17Z is 4da9c139beb74dfadad8c19a2a36f16415711690. Functional source is 61f904997643f7094675ddba552a3416e2ac7bdf. Draft [PR78](https://github.com/egohygiene/realm/pull/78) is open on codex/sprint10-realm-dec13; its containing revision is intentionally omitted. Issues76/68 remain open.
 
 ## Completed and material changes
 
