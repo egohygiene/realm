@@ -91,7 +91,7 @@ class OciCanaryTests(unittest.TestCase):
         self.assertEqual(*results)
 
     def test_dirty_source_wrong_label_and_root_default_never_create_a_container(self):
-        for field, value in [("dirty", True), ("source", "d" * 40), ("user", "root")]:
+        for field, value in [("dirty", True), ("source", "d" * 40), ("user", "root"), ("user", "root:1000"), ("user", "0:1000"), ("user", "000:1000")]:
             with self.subTest(field=field):
                 provider = Engine("docker")
                 setattr(provider, field, value)

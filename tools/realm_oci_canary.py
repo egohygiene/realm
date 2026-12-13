@@ -153,7 +153,10 @@ def run(selection, *, execute=False, runner=command, source_root=ROOT):
                 "IMAGE_PLATFORM_MISMATCH")
         config = image.get("Config", {})
         require(not config.get("Volumes"), "IMAGE_VOLUMES_REFUSED")
-        require(config.get("User") not in (None, "", "0", "root", "0:0", "root:root"), "ORDINARY_IMAGE_USER_REQUIRED")
+        user = config.get("User")
+        user_name = user.partition(":")[0] if isinstance(user, str) else ""
+        require(user_name and user_name != "root" and
+                (not user_name.isdecimal() or int(user_name) > 0), "ORDINARY_IMAGE_USER_REQUIRED")
         require(config.get("Labels", {}).get("org.opencontainers.image.revision") == revision,
                 "IMAGE_SOURCE_LABEL_MISMATCH")
         report["local_config_id"] = expected_image
