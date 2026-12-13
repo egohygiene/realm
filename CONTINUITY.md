@@ -14,7 +14,7 @@ Review the explicit shared YARD profile and portable Docker/Podman canary source
 
 ## State snapshot
 
-Provider main verified at 2026-12-13T02:32:17Z is 4da9c139beb74dfadad8c19a2a36f16415711690. Functional source is 61f904997643f7094675ddba552a3416e2ac7bdf. Draft [PR78](https://github.com/egohygiene/realm/pull/78) is open on codex/sprint10-realm-dec13; its containing revision is intentionally omitted. Issues76/68 remain open.
+Provider main verified at 2026-12-13T02:32:17Z is 4da9c139beb74dfadad8c19a2a36f16415711690. Functional source is 60d86fad0c6d184268816c1e617fd4a2d9416536. Draft [PR78](https://github.com/egohygiene/realm/pull/78) is open on codex/sprint10-realm-dec13; its containing revision is intentionally omitted. Issues76/68 remain open.
 
 ## Completed and material changes
 
@@ -22,7 +22,7 @@ The experimental ruby-tools profile adds pinned dependency-free YARD0.9.37 and R
 
 ## Validation and review evidence
 
-task check passes all offline contracts, package locks, scripts and301 Python tests. Five Ruby admission tests and eight closed OCI engine controls pass. Actual official gem and pinned-snapshot AMD64 Ruby artifact bytes were hash checked. Real gem bundles for AMD64/ARM64 pass exact check; a repeated AMD64 bundle matches, existing output refuses and modified wrapper drift is detected. See docs/evidence/shared-tooling-source-2026-12-13.json. No Ruby/image/container execution is claimed.
+task check passes all offline contracts, package locks, scripts and301 Python tests. Five Ruby admission tests and eight closed OCI engine controls pass, including root/group and zero-UID aliases. Actual official gem and pinned-snapshot AMD64 Ruby artifact bytes were hash checked. Real gem bundles for AMD64/ARM64 pass exact check; a repeated AMD64 bundle matches, existing output refuses and modified wrapper drift is detected. See docs/evidence/shared-tooling-source-2026-12-13.json. No Ruby/image/container execution is claimed.
 
 ## Blockers, risks, unknowns, and deferred work
 

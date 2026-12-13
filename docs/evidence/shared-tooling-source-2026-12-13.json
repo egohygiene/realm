@@ -2,7 +2,7 @@
   "schema": "realm.source-checkpoint/v1",
   "observed_at": "2026-12-13T02:34:06.671655+00:00",
   "base_revision": "4da9c139beb74dfadad8c19a2a36f16415711690",
-  "functional_revision": "61f904997643f7094675ddba552a3416e2ac7bdf",
+  "functional_revision": "60d86fad0c6d184268816c1e617fd4a2d9416536",
   "roadmap": "https://github.com/egohygiene/.github/issues/96",
   "checkpoints": [
     "B01-09",
@@ -12,7 +12,8 @@
     "command": "task check",
     "tests_run": 301,
     "failed": 0,
-    "status": "passed"
+    "status": "passed",
+    "notes": "Full task check repeated after root:group and zero-UID alias preflight controls; all301 tests pass."
   },
   "focused_controls": {
     "shared_ruby": 5,
@@ -46,5 +47,6 @@
     "Generated Ruby APT roots are version-pinned within the signed fixed snapshot; installed transitive closure is not captured.",
     "OCI execution controls use closed engine fixtures, not an actual daemon.",
     "ADRs0007/0008 are proposed with null human approval; legacy dispositions preserved."
-  ]
+  ],
+  "initial_functional_revision": "61f904997643f7094675ddba552a3416e2ac7bdf"
 }
