@@ -3,10 +3,10 @@
   "publication_version": "1.0.0",
   "profile": "python",
   "description": "Base environment plus a pinned Python toolchain",
-  "catalog_checksum": "sha256:2cd6c12815e3d900c22e3c3b7f6fd1668052704cb915b85d34e6142c18324277",
-  "registry_checksum": "sha256:fd4ad125ba37dfc13ce03366cae188349ceb88f0b1f664aab2a0ef914ce955b4",
+  "catalog_checksum": "sha256:b1604dc9a5294612c0b5fad9266536f38edcec58587a88b71044c3debaa21e14",
+  "registry_checksum": "sha256:2ca1a9c8b2b0d78918b640e1ad69e19b1d33c21906dc5177876a08ddf95f6054",
   "profile_checksum": "sha256:5ab7a5e705caaa1c5a00077d9a0413c28f20c1d9aadcb4a85e41e861d213287e",
-  "cache_key": "sha256:85a7b2b5b8fc6f00cd4f564dcfd557cb113ff6ac310e9824385fac47411d3e28",
+  "cache_key": "sha256:c8fbbb0e5ed077d21ae611db98e71de6d1122c9408bedfa7be692e78c8900b7f",
   "contents": {
     "capabilities": [
       "realm-base",
@@ -164,6 +164,6 @@
   "sbom": {
     "format": "SPDX-2.3 declared-intent",
     "path": "sbom.spdx.json",
-    "sha256": "sha256:a26b17a9aa96359b75ffced67a3ad50a10152078037b3f04979a4047b73fb817"
+    "sha256": "sha256:03600ae220d4df6d4a0736ba0ec997f0249aa861fafa8db4c015ef9628fc9525"
   }
 }

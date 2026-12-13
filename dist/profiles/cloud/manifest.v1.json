@@ -3,10 +3,10 @@
   "publication_version": "1.0.0",
   "profile": "cloud",
   "description": "Base environment plus pinned infrastructure-as-code clients",
-  "catalog_checksum": "sha256:2cd6c12815e3d900c22e3c3b7f6fd1668052704cb915b85d34e6142c18324277",
-  "registry_checksum": "sha256:fd4ad125ba37dfc13ce03366cae188349ceb88f0b1f664aab2a0ef914ce955b4",
+  "catalog_checksum": "sha256:b1604dc9a5294612c0b5fad9266536f38edcec58587a88b71044c3debaa21e14",
+  "registry_checksum": "sha256:2ca1a9c8b2b0d78918b640e1ad69e19b1d33c21906dc5177876a08ddf95f6054",
   "profile_checksum": "sha256:05c81353112c1fe16772b93f04931ffcacd2f7d793a39b9cdb2b396d6f9d7926",
-  "cache_key": "sha256:e9a34bcc5ba44b4c3c0e0e8385adb3b17e93362f9615d3cfffcfe5334e686ea5",
+  "cache_key": "sha256:c0f083e786126544d54338eee9a2b6ba89a0cae29fdd98862f58c6528235ac63",
   "contents": {
     "capabilities": [
       "realm-base",
@@ -140,6 +140,6 @@
   "sbom": {
     "format": "SPDX-2.3 declared-intent",
     "path": "sbom.spdx.json",
-    "sha256": "sha256:12ff187031c37e5adde09a9f2e6318d2bb9f7ca2d647c9c1d3219ac4ad8a850a"
+    "sha256": "sha256:773ee534bc1b72f324dcb54fdf2d61fbf0e50e7a41f246d7358e2a67ec016bd4"
   }
 }

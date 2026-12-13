@@ -137,3 +137,7 @@ python3 tools/realm_tool_registry.py report
 A tool must pass the curated inclusion gates before stable profile admission.
 Published images must be rendered from a resolved profile, built and tested for
 every supported platform, and then referenced by immutable digest.
+
+The experimental [shared YARD CLI](docs/shared-ruby-cli.md) and explicit
+[Docker/Podman canary](docs/oci-canary.md) provide local source preparation;
+their guides retain the native runtime qualification gates.

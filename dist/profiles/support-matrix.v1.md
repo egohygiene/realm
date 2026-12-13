@@ -24,6 +24,8 @@ This matrix declares supported profile inputs. OCI build, size, SBOM, and proven
 | python | linux/arm64 | yes | yes | yes | yes |
 | reference | linux/amd64 | yes | yes | yes | yes |
 | reference | linux/arm64 | yes | yes | yes | yes |
+| ruby-tools | linux/amd64 | yes | yes | — | — |
+| ruby-tools | linux/arm64 | yes | yes | — | — |
 | rust | linux/amd64 | yes | yes | yes | yes |
 | rust | linux/arm64 | yes | yes | yes | yes |
 | services | linux/amd64 | — | yes | yes | yes |
