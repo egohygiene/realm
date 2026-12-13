@@ -1,0 +1,50 @@
+{
+  "schema": "realm.source-checkpoint/v1",
+  "observed_at": "2026-12-13T02:34:06.671655+00:00",
+  "base_revision": "4da9c139beb74dfadad8c19a2a36f16415711690",
+  "functional_revision": "61f904997643f7094675ddba552a3416e2ac7bdf",
+  "roadmap": "https://github.com/egohygiene/.github/issues/96",
+  "checkpoints": [
+    "B01-09",
+    "B01-10"
+  ],
+  "offline_check": {
+    "command": "task check",
+    "tests_run": 301,
+    "failed": 0,
+    "status": "passed"
+  },
+  "focused_controls": {
+    "shared_ruby": 5,
+    "oci_engine_fixtures": 8
+  },
+  "actual_artifacts": {
+    "yard_gem_sha256": "a6e910399e78e613f80ba9add9ba7c394b1a935f083cccbef82903a3d2a26992",
+    "yard_gem_bytes": 750592,
+    "ruby_amd64_package_sha256": "10798ffe8edc86d7f9491655a115049a7a77dfbef5dc909dc13803cbb6c47f9b"
+  },
+  "actual_generation": {
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "same_architecture_repeat_matches": true,
+    "existing_output_refused": true,
+    "modified_wrapper_detected": true,
+    "consumer_Gemfile_created": false
+  },
+  "execution": {
+    "ruby": "not-run",
+    "image_build": "not-run",
+    "docker_container": "not-run",
+    "podman_container": "not-run",
+    "native_platform_qualification": "not-run",
+    "publication": false
+  },
+  "limits": [
+    "Artifact metadata and generated source are distinct from installed/native runtime proof.",
+    "Generated Ruby APT roots are version-pinned within the signed fixed snapshot; installed transitive closure is not captured.",
+    "OCI execution controls use closed engine fixtures, not an actual daemon.",
+    "ADRs0007/0008 are proposed with null human approval; legacy dispositions preserved."
+  ]
+}
