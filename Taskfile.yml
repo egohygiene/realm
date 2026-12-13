@@ -402,3 +402,36 @@ tasks:
           IMAGE: '{{.IMAGE}}'
           IMAGE_REVISION: '{{.IMAGE_REVISION}}'
           IMAGE_VERSION: '{{.IMAGE_VERSION}}'
+
+  ruby:plan:
+    desc: Plan the explicit experimental shared YARD profile without downloads or builds.
+    requires:
+      vars: [PLATFORM]
+    env:
+      REALM_RUBY_PLATFORM: '{{.PLATFORM}}'
+    cmds:
+      - '"{{.PYTHON}}" tools/realm_shared_ruby_cli.py plan --profile ruby-tools --platform "$REALM_RUBY_PLATFORM"'
+
+  oci:plan:
+    desc: Plan an explicit local Docker or Podman canary without executing an engine.
+    requires:
+      vars: [ENGINE, OCI_IMAGE, PLATFORM, SOURCE_REVISION]
+    env:
+      REALM_OCI_ENGINE: '{{.ENGINE}}'
+      REALM_OCI_IMAGE: '{{.OCI_IMAGE}}'
+      REALM_OCI_PLATFORM: '{{.PLATFORM}}'
+      REALM_OCI_REVISION: '{{.SOURCE_REVISION}}'
+    cmds:
+      - '"{{.PYTHON}}" tools/realm_oci_canary.py --engine "$REALM_OCI_ENGINE" --image "$REALM_OCI_IMAGE" --platform "$REALM_OCI_PLATFORM" --source-revision "$REALM_OCI_REVISION"'
+
+  oci:canary:
+    desc: Explicitly execute the bounded canary against an already present local image.
+    requires:
+      vars: [ENGINE, OCI_IMAGE, PLATFORM, SOURCE_REVISION]
+    env:
+      REALM_OCI_ENGINE: '{{.ENGINE}}'
+      REALM_OCI_IMAGE: '{{.OCI_IMAGE}}'
+      REALM_OCI_PLATFORM: '{{.PLATFORM}}'
+      REALM_OCI_REVISION: '{{.SOURCE_REVISION}}'
+    cmds:
+      - '"{{.PYTHON}}" tools/realm_oci_canary.py --engine "$REALM_OCI_ENGINE" --image "$REALM_OCI_IMAGE" --platform "$REALM_OCI_PLATFORM" --source-revision "$REALM_OCI_REVISION" --execute'

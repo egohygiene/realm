@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "name": "ruby-tools",
+  "description": "Experimental pinned shared YARD documentation CLI; no application Ruby manifest required",
+  "extends": [
+    "base"
+  ],
+  "include": [
+    "ruby-yard"
+  ],
+  "exclude": [],
+  "platforms": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "projections": [
+    "docker",
+    "devcontainer"
+  ],
+  "constraints": {
+    "allow_privileged": false,
+    "allow_services": false,
+    "secrets": "forbidden"
+  }
+}

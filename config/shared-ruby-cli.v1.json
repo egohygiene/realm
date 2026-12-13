@@ -1,0 +1,48 @@
+{
+  "schema": "realm.shared-ruby-cli/v1",
+  "status": "experimental",
+  "profile": "ruby-tools",
+  "capability": "ruby-yard",
+  "gem": {
+    "name": "yard",
+    "version": "0.9.37",
+    "license": "MIT",
+    "url": "https://rubygems.org/downloads/yard-0.9.37.gem",
+    "sha256": "a6e910399e78e613f80ba9add9ba7c394b1a935f083cccbef82903a3d2a26992",
+    "bytes": 750592,
+    "runtime_dependencies": []
+  },
+  "runtime": {
+    "version": "3.3.8",
+    "packages": {
+      "ruby3.3": "3.3.8-2",
+      "libruby3.3": "3.3.8-2"
+    },
+    "snapshot": "https://snapshot.debian.org/archive/debian/20260829T120000Z/",
+    "inrelease_sha256": "98b25b5cd185c59d34aa6e4c3e9b5b8f01bbe9d104fe2dcfbcd30dc0a14a59ed",
+    "artifacts": {
+      "amd64": {
+        "url": "https://snapshot.debian.org/archive/debian/20260829T120000Z/pool/main/r/ruby3.3/ruby3.3_3.3.8-2_amd64.deb",
+        "bytes": 834088,
+        "sha256": "10798ffe8edc86d7f9491655a115049a7a77dfbef5dc909dc13803cbb6c47f9b",
+        "version": "3.3.8-2"
+      },
+      "arm64": {
+        "url": "https://snapshot.debian.org/archive/debian/20260829T120000Z/pool/main/r/ruby3.3/ruby3.3_3.3.8-2_arm64.deb",
+        "bytes": 834304,
+        "sha256": "a9f2660cd68c3bd72dff9136148e42f0653bbc93fbef775fec52ea778aa3b009",
+        "version": "3.3.8-2"
+      }
+    }
+  },
+  "commands": [
+    "yard",
+    "yardoc"
+  ],
+  "limits": [
+    "generated-source-not-image-or-native-qualification",
+    "no-consumer-Gemfile",
+    "no-shell-global-GEM_HOME-change",
+    "transitive-dependencies-require-an-owned-lock-before-upgrade"
+  ]
+}

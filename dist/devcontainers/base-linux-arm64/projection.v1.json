@@ -3,7 +3,7 @@
     {
       "mode": "0644",
       "path": ".devcontainer/devcontainer.json",
-      "sha256": "aebd23d260e665b83ee6db04dbff30d5876a40f78193110dcac714b55c224abf"
+      "sha256": "e64261541583f2c89afc94d02369b24bb82a0f8d089b959073b0aa040a0383c2"
     },
     {
       "mode": "0644",
@@ -23,7 +23,7 @@
     {
       "mode": "0644",
       "path": "catalog/capabilities.json",
-      "sha256": "48ad216d72e88a745432fe0a2991f2a149468baf3eeacb8ce60123837f0f44f3"
+      "sha256": "a68f855523ed036fbc45acf9917a786f9b66d1f5ca6613a370cd7d5369cb35ac"
     },
     {
       "mode": "0644",
@@ -38,7 +38,7 @@
     {
       "mode": "0644",
       "path": "images/base/packages/locks/debian-trixie-arm64.lock.json",
-      "sha256": "3f5d277d88beb03be5c180fb6b263e3ec5f91b13efa7a9c5bf3c8ba816b3e17b"
+      "sha256": "766900be24a71da7b3e8afb022a5ab094f82f20739f6bfdf4bf7be06fb59886a"
     },
     {
       "mode": "0755",
@@ -68,7 +68,7 @@
     {
       "mode": "0644",
       "path": "resolved-profile.v1.json",
-      "sha256": "a475ca8ac7689e08cff884c12d56a50d05fe90597dcf7dc4269d75252a517f70"
+      "sha256": "918d4f70dfd785a882eab6c43ff41a1d78291dc413abf41613ccefefe5bd89b3"
     }
   ],
   "generator": {
@@ -87,7 +87,7 @@
     },
     "catalog/capabilities.json": {
       "mode": "0644",
-      "sha256": "48ad216d72e88a745432fe0a2991f2a149468baf3eeacb8ce60123837f0f44f3"
+      "sha256": "a68f855523ed036fbc45acf9917a786f9b66d1f5ca6613a370cd7d5369cb35ac"
     },
     "config/debian-trixie.json": {
       "mode": "0644",
@@ -99,7 +99,7 @@
     },
     "images/base/packages/locks/debian-trixie-arm64.lock.json": {
       "mode": "0644",
-      "sha256": "3f5d277d88beb03be5c180fb6b263e3ec5f91b13efa7a9c5bf3c8ba816b3e17b"
+      "sha256": "766900be24a71da7b3e8afb022a5ab094f82f20739f6bfdf4bf7be06fb59886a"
     },
     "images/base/scripts/install-apt-packages": {
       "mode": "0755",
@@ -157,6 +157,10 @@
       "mode": "0644",
       "sha256": "4493f4feb7103b46441855db9f8cad3f4cf339d3e757bab218ccb97bf9b40c91"
     },
+    "profiles/ruby-tools.profile.json": {
+      "mode": "0644",
+      "sha256": "28e5da26d4dbd73a3cf0e37488932487fe0c76481a5a7257f268c636f82f925b"
+    },
     "profiles/rust.profile.json": {
       "mode": "0644",
       "sha256": "f08b34879c04ed6459ee0837f40ed47f67565684ab06cfe7ef7983142696dd78"
@@ -178,8 +182,8 @@
   "profile": "base",
   "projection": "devcontainer",
   "published": false,
-  "resolved_sha256": "a475ca8ac7689e08cff884c12d56a50d05fe90597dcf7dc4269d75252a517f70",
+  "resolved_sha256": "918d4f70dfd785a882eab6c43ff41a1d78291dc413abf41613ccefefe5bd89b3",
   "schema_version": "1.0.0",
-  "source_identity": "sha256:aeb520c5672d2365d643cf5995f3c9ca2de5d0fc52f97fb2bb7d2b79738ac0d4",
+  "source_identity": "sha256:b0d610d955de328d622a25eda5f30dad4917a294fbd4f8f591089aceb0eda446",
   "status": "generated-source"
 }

@@ -3,10 +3,10 @@
   "publication_version": "1.0.0",
   "profile": "local-ci",
   "description": "Explicit act client selection; Docker engine access remains an external prerequisite",
-  "catalog_checksum": "sha256:2cd6c12815e3d900c22e3c3b7f6fd1668052704cb915b85d34e6142c18324277",
-  "registry_checksum": "sha256:fd4ad125ba37dfc13ce03366cae188349ceb88f0b1f664aab2a0ef914ce955b4",
+  "catalog_checksum": "sha256:b1604dc9a5294612c0b5fad9266536f38edcec58587a88b71044c3debaa21e14",
+  "registry_checksum": "sha256:2ca1a9c8b2b0d78918b640e1ad69e19b1d33c21906dc5177876a08ddf95f6054",
   "profile_checksum": "sha256:68269b94c1282e8ad2b67fe5a63d8c0fa3db2008be779566cc9e1fa98ad7467b",
-  "cache_key": "sha256:28411a09dd54795125b71417a12afb67ac2f88d6b601f8ff9868406cdae42bfc",
+  "cache_key": "sha256:f3d6f26344d26b8fb142e70fd6e852f88408f74c7d3459195d27a11aea6c540c",
   "contents": {
     "capabilities": [
       "realm-base",
@@ -123,6 +123,6 @@
   "sbom": {
     "format": "SPDX-2.3 declared-intent",
     "path": "sbom.spdx.json",
-    "sha256": "sha256:560fabc336502ef5c2b1886929469f789e155867f1355c2d7f01f94a02c578ef"
+    "sha256": "sha256:cb4b2f3629035304031784fdf3e7f6a661c7ab143f3fe36e7dda8cad6715219f"
   }
 }
