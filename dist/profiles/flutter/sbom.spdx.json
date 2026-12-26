@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "realm-profile-flutter",
-  "documentNamespace": "https://schemas.egohygiene.io/realm/profile-sbom/flutter/5ebd09f72db4c97773249ddb868acbdc475b807b01f6cada371611d376e73dc1",
+  "documentNamespace": "https://schemas.egohygiene.io/realm/profile-sbom/flutter/bb64bfe2915a4dbb1c886f0b1bff4992b47fa2bb1fe733e25baa6ee04453430a",
   "creationInfo": {
     "created": "2026-08-31T00:00:00Z",
     "creators": [

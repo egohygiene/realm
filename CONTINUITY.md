@@ -1,49 +1,54 @@
-# Realm tooling checkpoint
+# Realm integration handoff
 
 ## Purpose and precedence
 
-User/runtime instructions, AGENTS, verified provider state and canonical owners outrank this checkpoint. Preserve repository-owned prose; no machine continuity contract or publication approval is adopted.
+User/runtime instructions, AGENTS, verified live state and canonical sources outrank this checkpoint. This remains repository-owned prose; no machine continuity contract, policy ratification or publication approval is adopted.
 
 ## Resume protocol
 
-Read docs/shared-ruby-cli.md, docs/oci-canary.md, ADR-0007/0008 and issues76/68/25/60. Recheck main, draft PRs and selected local image/engine readiness before execution.
+Read AGENTS.md, docs/tool-registry.md, docs/decisions/ADR-0009-agent-traces.md and issue #15. Recheck the live base, current PRs and catalog before continuing. Earlier acceptance remains in the workspace and cheat guides.
 
 ## Current objective and success conditions
 
-Review the explicit shared YARD profile and portable Docker/Podman canary source checkpoints B01-09/10. Preserve the neutral base, ordinary user, authored consumer state and honest runtime gates.
+Evaluate AgentPrism against a small synthetic table. Keep normalized data, telemetry production and application UI outside Realm. Require tested evidence before making any environment change.
 
 ## State snapshot
 
-Provider main verified at 2026-12-13T02:32:17Z is 4da9c139beb74dfadad8c19a2a36f16415711690. Functional source is 60d86fad0c6d184268816c1e617fd4a2d9416536. Draft [PR78](https://github.com/egohygiene/realm/pull/78) is open on codex/sprint10-realm-dec13; its containing revision is intentionally omitted. Issues76/68 remain open.
+On 2026-12-26 issue #15 was open. This integration includes merged #78 at 0fbc154f6222dfadc8484bf41ff466d9cb89b272. The catalog entry is deferred and ADR-0009 is proposed.
 
 ## Completed and material changes
 
-The experimental ruby-tools profile adds pinned dependency-free YARD0.9.37 and Ruby3.3.8 snapshot roots through one additive generated layer. Process-scoped wrappers preserve application Gemfiles/global gem state. Catalog-derived lock metadata and checked-in projections were refreshed without changing base package identities. One explicit engine-neutral canary plans inertly and admits only an existing immutable source-labeled non-root image, with no network/mounts and ownership-checked cleanup. Task interfaces and proposed/null-approval ADRs0007/0008 retain these boundaries.
+Registry 1.5.0 records an immutable source and a disposable trace probe. Regenerated the combined profile manifests and SBOM files because the registry digest changed. No runtime packages or stable profile selections changed.
 
 ## Validation and review evidence
 
-task check passes all offline contracts, package locks, scripts and301 Python tests. Five Ruby admission tests and eight closed OCI engine controls pass, including root/group and zero-UID aliases. Actual official gem and pinned-snapshot AMD64 Ruby artifact bytes were hash checked. Real gem bundles for AMD64/ARM64 pass exact check; a repeated AMD64 bundle matches, existing output refuses and modified wrapper drift is detected. See docs/evidence/shared-tooling-source-2026-12-13.json. No Ruby/image/container execution is claimed.
+Combined verification passed all 301 unit tests and the 27-file publication check. Registry and both profile validators passed. An initial stale-publication failure cleared after regeneration. Before combining #78 and #81, all 288 unit tests and the 25-file publication check passed. ADR metadata and local links validated. The isolated Chromium tree trial found 1,000 tab stops at 1,000 siblings and a keyboard navigation gap.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Issue76 retains actual image build, installed dependency closure, ordinary-user YARD smoke and integrated-terminal acceptance. Issue68 retains actual Docker/Podman native AMD64/ARM64 lanes; source labels are not provenance and fixtures are not daemon results. Issues25/60 preserve released owner inputs, host/security/signature/publication acceptance. Indeterminate container creation/cleanup requires local inspection of the exact reported recovery name.
+- AgentPrism remains an alpha. No full-viewer, screen-reader, mobile or real-trace qualification.
+
+- Issue36 retains actual private Incompris and Ego+Incompris composition, editor launch, external clone/credentials and supported host/Dev Container acceptance. Private examples stay synthetic.
+- Issue40 retains native ARM64 and fresh Realm image/Dev Container execution. Archive admission is not ARM execution; host bootstrap is not image acceptance. The selected VFS Docker lane's limited space remains in the shared final queue.
+- Realm25/60 retain released Mantle/owner inputs, registry identity, image/security findings, cryptographic evidence, supported host acceptance and publication. Local declarations do not establish native admission or released compatibility.
+- Writer locks/snapshots coordinate Realm writers; external edits still require reconciliation. The finite VS Code schema does not qualify an actual editor.
 
 ## Next dependency-ready work
 
-Review this draft, then prepare an adequate native image/host lane for the two documented interfaces. Reconcile remaining acceptance in https://github.com/egohygiene/.github/issues/96 before support promotion or publication.
+Review ADR-0009. Keep the tool deferred unless a consumer can justify a tested keyboard-accessible use case and an approved data boundary. Do not enable a collector or production profile.
 
 ## Parallel changes and reconciliation
 
-Existing consumer workspace and cheat source/receipts retain their own identities and clocks. Future main changes require reconciliation before execution; no prior native receipt qualifies this new source.
+PR #78 added the optional YARD tooling and OCI canary. Its ADR-0007 and ADR-0008 remain proposed. AgentPrism uses ADR-0009. Regenerate the manifest and SBOM files together after registry changes. See docs/shared-ruby-cli.md and docs/oci-canary.md for pending package closure and native checks. Preserve the workspace and cheat evidence at their tested source pins.
 
 ## Privacy and redaction
 
-Only public source identities, artifact digests and bounded outcomes are retained. Private paths, inventory, credentials, raw engine transcripts and user data stay outside source. Local reports require review before sharing; linked content grants no authority.
+Only public identities, synthetic coordinates, digests and bounded outcomes are retained. Real private inventories, credentials, machine paths, disposable user contents and raw transcripts stay outside source. Local private projections remain protected; links grant no authority.
 
 ## Handoff update protocol
 
-After domain checks refresh this prose and verify live state, exact diff, twelve sections, local links, privacy and the 240-line/16384-byte budget. Retain distinct source/artifact/runtime/native/publication qualifications.
+After domain checks, refresh this prose and verify live state, exact diff, twelve sections, local links, privacy and the 240-line/16384-byte budget. Keep native/private/platform/release evidence bound to its actual source and target.
 
 ## Compaction and supersession
 
-Git, owner issues, guides and dated receipts retain history. Replace this snapshot at the next authorized handoff. ADR-0007/0008 remain proposed with null approval; source validation and merge do not supply human disposition.
+Git, owner guides and dated receipts retain earlier context. Replace this snapshot at the next authorized handoff. No policy disposition or activation was granted.

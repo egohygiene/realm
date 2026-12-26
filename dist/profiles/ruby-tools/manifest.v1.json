@@ -4,9 +4,9 @@
   "profile": "ruby-tools",
   "description": "Experimental pinned shared YARD documentation CLI; no application Ruby manifest required",
   "catalog_checksum": "sha256:b1604dc9a5294612c0b5fad9266536f38edcec58587a88b71044c3debaa21e14",
-  "registry_checksum": "sha256:2ca1a9c8b2b0d78918b640e1ad69e19b1d33c21906dc5177876a08ddf95f6054",
+  "registry_checksum": "sha256:e44d4ebc20797fc42f9f83a463a9bc7a95b143ac3fad92ac5761e6e4b0e4ce90",
   "profile_checksum": "sha256:209bf410e0525aaeedeac30d0c56bdd3a9907abcd938bf9430b818d8d0dc35df",
-  "cache_key": "sha256:c9c8a2a883f4428e8467f159640b01fcede8ed9dbaf2241a703dab983cb69612",
+  "cache_key": "sha256:a6d376f2552f148ac4e396376c87f09c3382f7d3dc67f9c98af49d64cfa904f0",
   "contents": {
     "capabilities": [
       "realm-base",
@@ -85,6 +85,6 @@
   "sbom": {
     "format": "SPDX-2.3 declared-intent",
     "path": "sbom.spdx.json",
-    "sha256": "sha256:8eaf6195b0e759e2121242197c6e5499396663bef39ef2bdf7f13101c66ce3c0"
+    "sha256": "sha256:508d7fe90cf894e902ce8aa43b28d7a83ba73b5985748b8f87dcfe9e83ed8379"
   }
 }

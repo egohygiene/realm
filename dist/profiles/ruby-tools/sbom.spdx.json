@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "realm-profile-ruby-tools",
-  "documentNamespace": "https://schemas.egohygiene.io/realm/profile-sbom/ruby-tools/c9c8a2a883f4428e8467f159640b01fcede8ed9dbaf2241a703dab983cb69612",
+  "documentNamespace": "https://schemas.egohygiene.io/realm/profile-sbom/ruby-tools/a6d376f2552f148ac4e396376c87f09c3382f7d3dc67f9c98af49d64cfa904f0",
   "creationInfo": {
     "created": "2026-08-31T00:00:00Z",
     "creators": [

@@ -4,9 +4,9 @@
   "profile": "media",
   "description": "Base environment plus bounded media inspection and conversion tools",
   "catalog_checksum": "sha256:b1604dc9a5294612c0b5fad9266536f38edcec58587a88b71044c3debaa21e14",
-  "registry_checksum": "sha256:2ca1a9c8b2b0d78918b640e1ad69e19b1d33c21906dc5177876a08ddf95f6054",
+  "registry_checksum": "sha256:e44d4ebc20797fc42f9f83a463a9bc7a95b143ac3fad92ac5761e6e4b0e4ce90",
   "profile_checksum": "sha256:4e175176bdb0af711311a51c2bee875ca454b5536a8a127d634bdaa6d876f2da",
-  "cache_key": "sha256:419018b5e44b08b6122923094b66056c12119ca54ee999cb2d6b63716ce66bcc",
+  "cache_key": "sha256:6e91e33549e831bff996e87e74a3545b92304d73531aab8816d3eec1606f3e1e",
   "contents": {
     "capabilities": [
       "realm-base",
@@ -131,6 +131,6 @@
   "sbom": {
     "format": "SPDX-2.3 declared-intent",
     "path": "sbom.spdx.json",
-    "sha256": "sha256:5c12581c840d8d97338cb9dcc9cea1de59bb6caf7716f628941036cc32c10528"
+    "sha256": "sha256:da47462558117ef99c699f8d422054f00d77febbab12d578d492c216fe015e59"
   }
 }

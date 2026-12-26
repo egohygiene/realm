@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "realm-profile-python",
-  "documentNamespace": "https://schemas.egohygiene.io/realm/profile-sbom/python/c8fbbb0e5ed077d21ae611db98e71de6d1122c9408bedfa7be692e78c8900b7f",
+  "documentNamespace": "https://schemas.egohygiene.io/realm/profile-sbom/python/ee0e2d220e33f498c922102b0caa7fecde63d45fe545a60c081fbb211daffcb5",
   "creationInfo": {
     "created": "2026-08-31T00:00:00Z",
     "creators": [

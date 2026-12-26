@@ -4,9 +4,9 @@
   "profile": "local-ci",
   "description": "Explicit act client selection; Docker engine access remains an external prerequisite",
   "catalog_checksum": "sha256:b1604dc9a5294612c0b5fad9266536f38edcec58587a88b71044c3debaa21e14",
-  "registry_checksum": "sha256:2ca1a9c8b2b0d78918b640e1ad69e19b1d33c21906dc5177876a08ddf95f6054",
+  "registry_checksum": "sha256:e44d4ebc20797fc42f9f83a463a9bc7a95b143ac3fad92ac5761e6e4b0e4ce90",
   "profile_checksum": "sha256:68269b94c1282e8ad2b67fe5a63d8c0fa3db2008be779566cc9e1fa98ad7467b",
-  "cache_key": "sha256:f3d6f26344d26b8fb142e70fd6e852f88408f74c7d3459195d27a11aea6c540c",
+  "cache_key": "sha256:a7a8f80af6ed9e013d028242c18743a063f437feba56662ebeb657f0a71284a8",
   "contents": {
     "capabilities": [
       "realm-base",
@@ -123,6 +123,6 @@
   "sbom": {
     "format": "SPDX-2.3 declared-intent",
     "path": "sbom.spdx.json",
-    "sha256": "sha256:cb4b2f3629035304031784fdf3e7f6a661c7ab143f3fe36e7dda8cad6715219f"
+    "sha256": "sha256:7ed69a1418b16f5e32564b9c71921048c5201a50c3577c879affac841d0fe185"
   }
 }

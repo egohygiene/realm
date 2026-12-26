@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "realm-profile-rust",
-  "documentNamespace": "https://schemas.egohygiene.io/realm/profile-sbom/rust/ba31b404fa1658161eb4302088de49ccbde8efebcfd3c691849b6a9a4422c14a",
+  "documentNamespace": "https://schemas.egohygiene.io/realm/profile-sbom/rust/b4f89cd15464c610da1ab66b533860be857f4e2c8907c641352fc061c92eaf40",
   "creationInfo": {
     "created": "2026-08-31T00:00:00Z",
     "creators": [

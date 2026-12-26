@@ -162,3 +162,5 @@ build + smoke tests + SBOM
 ```
 
 This prevents the `full` image from becoming an uncontrolled accumulation of tools and keeps experimental software out of stable profiles by default.
+
+See [ADR-0009](decisions/ADR-0009-agent-traces.md) for the deferred AgentPrism evaluation and offline reproduction.

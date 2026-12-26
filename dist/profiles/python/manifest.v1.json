@@ -4,9 +4,9 @@
   "profile": "python",
   "description": "Base environment plus a pinned Python toolchain",
   "catalog_checksum": "sha256:b1604dc9a5294612c0b5fad9266536f38edcec58587a88b71044c3debaa21e14",
-  "registry_checksum": "sha256:2ca1a9c8b2b0d78918b640e1ad69e19b1d33c21906dc5177876a08ddf95f6054",
+  "registry_checksum": "sha256:e44d4ebc20797fc42f9f83a463a9bc7a95b143ac3fad92ac5761e6e4b0e4ce90",
   "profile_checksum": "sha256:5ab7a5e705caaa1c5a00077d9a0413c28f20c1d9aadcb4a85e41e861d213287e",
-  "cache_key": "sha256:c8fbbb0e5ed077d21ae611db98e71de6d1122c9408bedfa7be692e78c8900b7f",
+  "cache_key": "sha256:ee0e2d220e33f498c922102b0caa7fecde63d45fe545a60c081fbb211daffcb5",
   "contents": {
     "capabilities": [
       "realm-base",
@@ -164,6 +164,6 @@
   "sbom": {
     "format": "SPDX-2.3 declared-intent",
     "path": "sbom.spdx.json",
-    "sha256": "sha256:03600ae220d4df6d4a0736ba0ec997f0249aa861fafa8db4c015ef9628fc9525"
+    "sha256": "sha256:b281258dcc835c2be12cf37723e0322d605f2f35c74f6d2db1570372eed6a767"
   }
 }
