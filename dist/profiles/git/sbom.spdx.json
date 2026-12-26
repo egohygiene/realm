@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "realm-profile-git",
-  "documentNamespace": "https://schemas.egohygiene.io/realm/profile-sbom/git/23ffe0b80d155e21558b3ea4f3c585b2ddbd39eb4d8f7cf4b2e57a24b1b9bbd5",
+  "documentNamespace": "https://schemas.egohygiene.io/realm/profile-sbom/git/7554f6a2367988e1b05b9a141b87ab5086554ad0e8e292579aa8fc547c6e3c23",
   "creationInfo": {
     "created": "2026-08-31T00:00:00Z",
     "creators": [

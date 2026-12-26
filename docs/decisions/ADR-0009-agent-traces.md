@@ -1,6 +1,6 @@
 ---
 schema: egohygiene.architecture-decision/v1
-id: ADR-0007
+id: ADR-0009
 title: Defer AgentPrism in Realm after an offline trace comparison
 status: proposed
 date: '2026-12-26'
@@ -20,7 +20,7 @@ exceptions: []
 approval: null
 ---
 
-# ADR-0007: Defer AgentPrism in Realm after an offline trace comparison
+# ADR-0009: Defer AgentPrism in Realm after an offline trace comparison
 
 ## Context
 

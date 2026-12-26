@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "catalog_version": "1.4.0",
+  "catalog_version": "1.5.0",
   "platforms": [
     "linux/amd64",
     "linux/arm64"
@@ -20,7 +20,8 @@
     "devcontainers-base": "mcr.microsoft.com/devcontainers/base:2.1.15-trixie@sha256:b8c3669fb4cc652621b3386517c40ab3e151e827de958d6fe75528798ffb5727",
     "dockerfile-frontend": "docker/dockerfile:1.10@sha256:865e5dd094beca432e8c0a1d5e1c465db5f998dca4e439981029b3b81fb39ed5",
     "homebrew-core": "github:Homebrew/homebrew-core@acaaa48453c4ddd45f1086e8166dfe7940b8f098",
-    "nixpkgs": "github:NixOS/nixpkgs@ac62194c3917d5f474c1a844b6fd6da2db95077d"
+    "nixpkgs": "github:NixOS/nixpkgs@ac62194c3917d5f474c1a844b6fd6da2db95077d",
+    "yard-gem": "https://rubygems.org/downloads/yard-0.9.37.gem@sha256:a6e910399e78e613f80ba9add9ba7c394b1a935f083cccbef82903a3d2a26992"
   },
   "capabilities": {
     "act-local-ci": {
@@ -601,6 +602,42 @@
           "name": "bash-completion",
           "version": "2.17.0",
           "source": "https://github.com/scop/bash-completion@47cc2eb87af2f95bc3a6b13ccebe6bd39b1b107a"
+        }
+      ],
+      "constraints": {
+        "privileged": false,
+        "services": false
+      }
+    },
+    "ruby-yard": {
+      "version": "0.9.37",
+      "kind": "toolset",
+      "owner": "egohygiene/realm",
+      "requires": [
+        "realm-base"
+      ],
+      "conflicts": [],
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "projections": [
+        "docker",
+        "devcontainer"
+      ],
+      "packages": {
+        "apt": [
+          "libruby3.3",
+          "ruby3.3"
+        ],
+        "nix": [],
+        "brew": []
+      },
+      "artifacts": [
+        {
+          "name": "yard-gem",
+          "version": "0.9.37",
+          "source": "https://rubygems.org/downloads/yard-0.9.37.gem@sha256:a6e910399e78e613f80ba9add9ba7c394b1a935f083cccbef82903a3d2a26992"
         }
       ],
       "constraints": {

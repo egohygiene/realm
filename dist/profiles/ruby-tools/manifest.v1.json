@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "publication_version": "1.0.0",
+  "profile": "ruby-tools",
+  "description": "Experimental pinned shared YARD documentation CLI; no application Ruby manifest required",
+  "catalog_checksum": "sha256:b1604dc9a5294612c0b5fad9266536f38edcec58587a88b71044c3debaa21e14",
+  "registry_checksum": "sha256:e44d4ebc20797fc42f9f83a463a9bc7a95b143ac3fad92ac5761e6e4b0e4ce90",
+  "profile_checksum": "sha256:209bf410e0525aaeedeac30d0c56bdd3a9907abcd938bf9430b818d8d0dc35df",
+  "cache_key": "sha256:a6d376f2552f148ac4e396376c87f09c3382f7d3dc67f9c98af49d64cfa904f0",
+  "contents": {
+    "capabilities": [
+      "realm-base",
+      "common-cli",
+      "ruby-yard"
+    ],
+    "packages": {
+      "docker": [
+        "apt:ca-certificates",
+        "apt:curl",
+        "apt:file",
+        "apt:git-lfs",
+        "apt:gnupg",
+        "apt:jq",
+        "apt:libruby3.3",
+        "apt:openssh-client",
+        "apt:rsync",
+        "apt:ruby3.3",
+        "apt:tree",
+        "apt:unzip",
+        "apt:wget",
+        "apt:xz-utils",
+        "apt:zip"
+      ],
+      "devcontainer": [
+        "apt:ca-certificates",
+        "apt:curl",
+        "apt:file",
+        "apt:git-lfs",
+        "apt:gnupg",
+        "apt:jq",
+        "apt:libruby3.3",
+        "apt:openssh-client",
+        "apt:rsync",
+        "apt:ruby3.3",
+        "apt:tree",
+        "apt:unzip",
+        "apt:wget",
+        "apt:xz-utils",
+        "apt:zip"
+      ]
+    },
+    "artifacts": [
+      {
+        "name": "yard-gem",
+        "version": "0.9.37",
+        "source": "https://rubygems.org/downloads/yard-0.9.37.gem@sha256:a6e910399e78e613f80ba9add9ba7c394b1a935f083cccbef82903a3d2a26992",
+        "capability": "ruby-yard"
+      }
+    ],
+    "tools": []
+  },
+  "support": [
+    {
+      "platform": "linux/amd64",
+      "projections": [
+        "docker",
+        "devcontainer"
+      ]
+    },
+    {
+      "platform": "linux/arm64",
+      "projections": [
+        "docker",
+        "devcontainer"
+      ]
+    }
+  ],
+  "size": {
+    "status": "unmeasured",
+    "metric": "expanded OCI image bytes",
+    "owner": "Realm issue #6",
+    "command": "task image:size ARCH=\"<amd64|arm64>\" IMAGE=\"<published-image>\"",
+    "reason": "No profile OCI image has been built or published. Do not infer an image size from declared package names."
+  },
+  "sbom": {
+    "format": "SPDX-2.3 declared-intent",
+    "path": "sbom.spdx.json",
+    "sha256": "sha256:508d7fe90cf894e902ce8aa43b28d7a83ba73b5985748b8f87dcfe9e83ed8379"
+  }
+}

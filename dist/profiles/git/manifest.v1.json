@@ -3,10 +3,10 @@
   "publication_version": "1.0.0",
   "profile": "git",
   "description": "Base environment plus Git and a bounded terminal diff tool",
-  "catalog_checksum": "sha256:2cd6c12815e3d900c22e3c3b7f6fd1668052704cb915b85d34e6142c18324277",
-  "registry_checksum": "sha256:c2dc0dd37ec5c7411167d26f05d66dcbc7a2f8f9ed62760220e7d789a725ce2c",
+  "catalog_checksum": "sha256:b1604dc9a5294612c0b5fad9266536f38edcec58587a88b71044c3debaa21e14",
+  "registry_checksum": "sha256:e44d4ebc20797fc42f9f83a463a9bc7a95b143ac3fad92ac5761e6e4b0e4ce90",
   "profile_checksum": "sha256:d96943f99a75853a308e9188283c06138d51a993c7b721449fa8ed2261b05746",
-  "cache_key": "sha256:23ffe0b80d155e21558b3ea4f3c585b2ddbd39eb4d8f7cf4b2e57a24b1b9bbd5",
+  "cache_key": "sha256:7554f6a2367988e1b05b9a141b87ab5086554ad0e8e292579aa8fc547c6e3c23",
   "contents": {
     "capabilities": [
       "realm-base",
@@ -138,6 +138,6 @@
   "sbom": {
     "format": "SPDX-2.3 declared-intent",
     "path": "sbom.spdx.json",
-    "sha256": "sha256:a45d532c841cee7ac44cc9b2fd7e5552e51527a778294d8d8da2b7045e1bb69c"
+    "sha256": "sha256:9bb2a121931c14a374df838263080a561e92676ddfccc2ac512ef5adff2863b2"
   }
 }

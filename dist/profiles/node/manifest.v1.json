@@ -3,10 +3,10 @@
   "publication_version": "1.0.0",
   "profile": "node",
   "description": "Base environment plus a pinned Node.js toolchain",
-  "catalog_checksum": "sha256:2cd6c12815e3d900c22e3c3b7f6fd1668052704cb915b85d34e6142c18324277",
-  "registry_checksum": "sha256:c2dc0dd37ec5c7411167d26f05d66dcbc7a2f8f9ed62760220e7d789a725ce2c",
+  "catalog_checksum": "sha256:b1604dc9a5294612c0b5fad9266536f38edcec58587a88b71044c3debaa21e14",
+  "registry_checksum": "sha256:e44d4ebc20797fc42f9f83a463a9bc7a95b143ac3fad92ac5761e6e4b0e4ce90",
   "profile_checksum": "sha256:fd7e45455b05a7c46babdcbc2b4a53d3c05304023dd14e9dad01d7cb77d85241",
-  "cache_key": "sha256:b854794879b3020154d6590e2682a7e5ccbd5af81cb27c76cd955c7368d577a9",
+  "cache_key": "sha256:8c6f3ca23494e3c5a4058287c5614a01eef51e6b2b5a0d1484a89fb78693b54f",
   "contents": {
     "capabilities": [
       "realm-base",
@@ -158,6 +158,6 @@
   "sbom": {
     "format": "SPDX-2.3 declared-intent",
     "path": "sbom.spdx.json",
-    "sha256": "sha256:9213c07eb4ed07acbf0cf853440aecdd3b586b7ebb6f644d45ecbe3fbdaf40c3"
+    "sha256": "sha256:86f1b3415c16bf4bf9aeab9136a1dc029f82899cde9ffe7b59511ec3f35860e6"
   }
 }
