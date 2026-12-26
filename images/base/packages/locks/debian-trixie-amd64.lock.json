@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
   "resolver_version": "1.0.0",
-  "catalog_version": "1.4.0",
-  "catalog_checksum": "sha256:67922beedb7a8b14f7c481ac564ed1f9dcd706fe853d4f3f07ef57820afb2fab",
+  "catalog_version": "1.5.0",
+  "catalog_checksum": "sha256:0afc5f97591678f2e251e9c9171096662851d4e1c964757e9a7dd3e89f9ae9f1",
   "configuration_checksum": "sha256:ee1f45dd337a3de6d8443095b4dca596fcc1941a6274ae21ca492b2c96a472ee",
   "profile_checksum": "sha256:965400ef4132e6619c017c2183bcfff62662e43ef1d48f23a6b091d11fd04f61",
-  "resolved_profile_checksum": "sha256:58c8771504b61dbf83f0cea4501e31a3be87942e4616f481900924e3e7a4e57b",
+  "resolved_profile_checksum": "sha256:552926463bd5444ee0946ae47fab9f8cafa10d9bd44b45916e1d6d465ae0ae52",
   "profile": "base",
   "projection": "docker",
   "distribution": "debian",
@@ -153,5 +153,5 @@
   "aliases": [],
   "transitional_packages": [],
   "unavailable_packages": [],
-  "lock_checksum": "sha256:a2d4345c5ab47d3ccb388e3ba7d3e17eb858688964caa621a7461af075841572"
+  "lock_checksum": "sha256:1ee2e2bc1f7f341eda483c1af14da41f39ec255f10b376462ee105e9923f7cbb"
 }

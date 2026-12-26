@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "registry_version": "1.3.0",
+  "registry_version": "1.4.0",
   "statuses": [
     "accepted",
     "experimental",
@@ -682,6 +682,38 @@
       "owner": "egohygiene/realm",
       "rationale": "Do not add a second Terraform-compatible client to the stable profile without a concrete compatibility requirement. OpenTofu currently satisfies the generic capability with a pinned source.",
       "tests": []
+    },
+    "yard": {
+      "display_name": "YARD",
+      "purpose": "Provide a Realm-owned shared Ruby documentation CLI without a consumer Gemfile.",
+      "category": "documentation",
+      "source": "https://rubygems.org/gems/yard",
+      "version_source": "https://rubygems.org/downloads/yard-0.9.37.gem@sha256:a6e910399e78e613f80ba9add9ba7c394b1a935f083cccbef82903a3d2a26992",
+      "license": "MIT",
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "security": {
+        "risk": "medium",
+        "privileged": false,
+        "network_access": false,
+        "notes": "Explicit generated image tooling; documentation parsing runs only when requested. Gem archive is independently supplied and hash checked; no application manifests or global gem environment changes."
+      },
+      "maintenance": {
+        "upstream": "lsegal/yard",
+        "review_cadence": "before-version-update",
+        "last_reviewed": "2026-12-13"
+      },
+      "overlap": [],
+      "profile_candidate": "ruby-tools",
+      "stable_capability": null,
+      "status": "experimental",
+      "owner": "egohygiene/realm",
+      "rationale": "Curated dependency-free YARD0.9.37 gem with pinned Ruby3.3.8 snapshot roots. Source generation is qualified separately from native image and terminal execution; base/full profiles do not select it. Future transitive dependencies require an owned lock.",
+      "tests": [
+        "tests/test_realm_shared_ruby_cli.py"
+      ]
     }
   }
 }

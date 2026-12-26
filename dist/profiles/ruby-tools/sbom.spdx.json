@@ -1,0 +1,260 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "realm-profile-ruby-tools",
+  "documentNamespace": "https://schemas.egohygiene.io/realm/profile-sbom/ruby-tools/c9c8a2a883f4428e8467f159640b01fcede8ed9dbaf2241a703dab983cb69612",
+  "creationInfo": {
+    "created": "2026-08-31T00:00:00Z",
+    "creators": [
+      "Tool: realm-profile-publications/1.0.0"
+    ],
+    "comment": "Declared profile intent only. A published OCI image requires its own build-time SBOM and provenance attestation."
+  },
+  "documentDescribes": [
+    "SPDXRef-Package-apt-ca-certificates",
+    "SPDXRef-Package-apt-curl",
+    "SPDXRef-Package-apt-file",
+    "SPDXRef-Package-apt-git-lfs",
+    "SPDXRef-Package-apt-gnupg",
+    "SPDXRef-Package-apt-jq",
+    "SPDXRef-Package-apt-libruby3-3",
+    "SPDXRef-Package-apt-openssh-client",
+    "SPDXRef-Package-apt-rsync",
+    "SPDXRef-Package-apt-ruby3-3",
+    "SPDXRef-Package-apt-tree",
+    "SPDXRef-Package-apt-unzip",
+    "SPDXRef-Package-apt-wget",
+    "SPDXRef-Package-apt-xz-utils",
+    "SPDXRef-Package-apt-zip"
+  ],
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Package-apt-ca-certificates",
+      "name": "apt:ca-certificates",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "supplier": "Organization: egohygiene/realm",
+      "comment": "Declared Realm package intent. The projected build must attest the resolved package version and installed license metadata."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-apt-curl",
+      "name": "apt:curl",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "supplier": "Organization: egohygiene/realm",
+      "comment": "Declared Realm package intent. The projected build must attest the resolved package version and installed license metadata."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-apt-file",
+      "name": "apt:file",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "supplier": "Organization: egohygiene/realm",
+      "comment": "Declared Realm package intent. The projected build must attest the resolved package version and installed license metadata."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-apt-git-lfs",
+      "name": "apt:git-lfs",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "supplier": "Organization: egohygiene/realm",
+      "comment": "Declared Realm package intent. The projected build must attest the resolved package version and installed license metadata."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-apt-gnupg",
+      "name": "apt:gnupg",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "supplier": "Organization: egohygiene/realm",
+      "comment": "Declared Realm package intent. The projected build must attest the resolved package version and installed license metadata."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-apt-jq",
+      "name": "apt:jq",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "supplier": "Organization: egohygiene/realm",
+      "comment": "Declared Realm package intent. The projected build must attest the resolved package version and installed license metadata."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-apt-libruby3-3",
+      "name": "apt:libruby3.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "supplier": "Organization: egohygiene/realm",
+      "comment": "Declared Realm package intent. The projected build must attest the resolved package version and installed license metadata."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-apt-openssh-client",
+      "name": "apt:openssh-client",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "supplier": "Organization: egohygiene/realm",
+      "comment": "Declared Realm package intent. The projected build must attest the resolved package version and installed license metadata."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-apt-rsync",
+      "name": "apt:rsync",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "supplier": "Organization: egohygiene/realm",
+      "comment": "Declared Realm package intent. The projected build must attest the resolved package version and installed license metadata."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-apt-ruby3-3",
+      "name": "apt:ruby3.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "supplier": "Organization: egohygiene/realm",
+      "comment": "Declared Realm package intent. The projected build must attest the resolved package version and installed license metadata."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-apt-tree",
+      "name": "apt:tree",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "supplier": "Organization: egohygiene/realm",
+      "comment": "Declared Realm package intent. The projected build must attest the resolved package version and installed license metadata."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-apt-unzip",
+      "name": "apt:unzip",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "supplier": "Organization: egohygiene/realm",
+      "comment": "Declared Realm package intent. The projected build must attest the resolved package version and installed license metadata."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-apt-wget",
+      "name": "apt:wget",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "supplier": "Organization: egohygiene/realm",
+      "comment": "Declared Realm package intent. The projected build must attest the resolved package version and installed license metadata."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-apt-xz-utils",
+      "name": "apt:xz-utils",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "supplier": "Organization: egohygiene/realm",
+      "comment": "Declared Realm package intent. The projected build must attest the resolved package version and installed license metadata."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-apt-zip",
+      "name": "apt:zip",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "supplier": "Organization: egohygiene/realm",
+      "comment": "Declared Realm package intent. The projected build must attest the resolved package version and installed license metadata."
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-apt-ca-certificates"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-apt-curl"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-apt-file"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-apt-git-lfs"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-apt-gnupg"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-apt-jq"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-apt-libruby3-3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-apt-openssh-client"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-apt-rsync"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-apt-ruby3-3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-apt-tree"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-apt-unzip"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-apt-wget"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-apt-xz-utils"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-apt-zip"
+    }
+  ]
+}

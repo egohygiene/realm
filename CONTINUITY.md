@@ -1,57 +1,49 @@
-# Realm integration handoff
+# Realm tooling checkpoint
 
 ## Purpose and precedence
 
-User/runtime instructions, AGENTS, verified live state and canonical sources outrank this checkpoint. This remains repository-owned prose; no machine continuity contract, policy ratification or publication approval is adopted.
+User/runtime instructions, AGENTS, verified provider state and canonical owners outrank this checkpoint. Preserve repository-owned prose; no machine continuity contract or publication approval is adopted.
 
 ## Resume protocol
 
-Read AGENTS, docs/consumer-workspaces.md, docs/cheat-reference.md, ADR-0006 and issues36/40/25/60. Recheck main and open PRs. Reuse the existing owners and retain the original subjects and clocks of their receipts.
+Read docs/shared-ruby-cli.md, docs/oci-canary.md, ADR-0007/0008 and issues76/68/25/60. Recheck main, draft PRs and selected local image/engine readiness before execution.
 
 ## Current objective and success conditions
 
-Integrate reviewed consumer workspaces and the optional native cheat canary. Preserve both explicit Taskfile interfaces, reconcile the overlapping handoff and qualify the combined source locally.
+Review the explicit shared YARD profile and portable Docker/Podman canary source checkpoints B01-09/10. Preserve the neutral base, ordinary user, authored consumer state and honest runtime gates.
 
 ## State snapshot
 
-PR74 is merged at 1e78139d41827e14c446e2d1106ecb144f4e1fef under the user's December12 organization merge instruction. PR77's reviewed head is 301a4d704007361c5ff88521745569adf99d25bf on codex/40-cheat-reference-dec12. This candidate merges that main into PR77; its containing revision is intentionally omitted. PR77 remains open until provider-confirmed integration. Issues36/40 remain open for broader acceptance.
+Provider main verified at 2026-12-13T02:32:17Z is 4da9c139beb74dfadad8c19a2a36f16415711690. Functional source is 60d86fad0c6d184268816c1e617fd4a2d9416536. Draft [PR78](https://github.com/egohygiene/realm/pull/78) is open on codex/sprint10-realm-dec13; its containing revision is intentionally omitted. Issues76/68 remain open.
 
 ## Completed and material changes
 
-- Merged74 supplies tools/realm_consumer_workspace.py and the closed Realm consumer catalog. Four external Hygiene helper/schema files are verified and retained before execution. Clone reuse and explicit local composition preserve workspace ownership, protected private files and declaration-only source-preview/unavailable states.
-- Candidate77 supplies tools/realm_cheat_canary.py and explicit task cheat:canary. It reuses the existing owner/pin, downloads nothing and exercises verified native artifacts in disposable state and a real Bash PTY. Five negative controls cover admission, receipt preservation and diagnostics.
-- Both workspace:consumer:qualify and cheat:canary survive the Taskfile merge. Only this handoff conflicted; implementation and historical evidence were not replaced to resolve that overlap.
-- ADR-0006 stays proposed with null approval. Schema source4079c0b, original receipts, upstream completion, capability intent and publication boundaries retain their identities/dispositions.
+The experimental ruby-tools profile adds pinned dependency-free YARD0.9.37 and Ruby3.3.8 snapshot roots through one additive generated layer. Process-scoped wrappers preserve application Gemfiles/global gem state. Catalog-derived lock metadata and checked-in projections were refreshed without changing base package identities. One explicit engine-neutral canary plans inertly and admits only an existing immutable source-labeled non-root image, with no network/mounts and ownership-checked cleanup. Task interfaces and proposed/null-approval ADRs0007/0008 retain these boundaries.
 
 ## Validation and review evidence
 
-- PR74 records283 offline tests and actual pinned-owner synthetic Organization/User/Ego workspace/composition canaries. Its December7 receipt retains its original source/input hashes.
-- PR77 records275 offline tests and an actual native Linux AMD64 cheat5.1.0 canary with42 bounded assertions. Official AMD64/ARM64 checksum and ELF admission passed; only AMD64 executed. Its December12 receipt binds the actual canary/owner bytes.
-- Combined-source task check passes all contract, package, shell and byte-compile gates plus288 unit tests with zero failures/errors/skips. Twelve sections, local references, whitespace and prose budgets also pass. The historical native receipts retain their original attribution; no new native/image execution is claimed.
+task check passes all offline contracts, package locks, scripts and301 Python tests. Five Ruby admission tests and eight closed OCI engine controls pass, including root/group and zero-UID aliases. Actual official gem and pinned-snapshot AMD64 Ruby artifact bytes were hash checked. Real gem bundles for AMD64/ARM64 pass exact check; a repeated AMD64 bundle matches, existing output refuses and modified wrapper drift is detected. See docs/evidence/shared-tooling-source-2026-12-13.json. No Ruby/image/container execution is claimed.
 
 ## Blockers, risks, unknowns, and deferred work
 
-- Issue36 retains actual private Incompris and Ego+Incompris composition, editor launch, external clone/credentials and supported host/Dev Container acceptance. Private examples stay synthetic.
-- Issue40 retains native ARM64 and fresh Realm image/Dev Container execution. Archive admission is not ARM execution; host bootstrap is not image acceptance. The selected VFS Docker lane's limited space remains in the shared final queue.
-- Realm25/60 retain released Mantle/owner inputs, registry identity, image/security findings, cryptographic evidence, supported host acceptance and publication. Local declarations do not establish native admission or released compatibility.
-- Writer locks/snapshots coordinate Realm writers; external edits still require reconciliation. The finite VS Code schema does not qualify an actual editor.
+Issue76 retains actual image build, installed dependency closure, ordinary-user YARD smoke and integrated-terminal acceptance. Issue68 retains actual Docker/Podman native AMD64/ARM64 lanes; source labels are not provenance and fixtures are not daemon results. Issues25/60 preserve released owner inputs, host/security/signature/publication acceptance. Indeterminate container creation/cleanup requires local inspection of the exact reported recovery name.
 
 ## Next dependency-ready work
 
-Confirm this integration, then select independent25/60 work. Reconcile36/40 acceptance in https://github.com/egohygiene/.github/issues/96. Run prepared private/host/image/native canaries in their selected lanes, preserving owner and publication gates.
+Review this draft, then prepare an adequate native image/host lane for the two documented interfaces. Reconcile remaining acceptance in https://github.com/egohygiene/.github/issues/96 before support promotion or publication.
 
 ## Parallel changes and reconciliation
 
-PR74's workspace and PR77's cheat implementations are independent. This handoff preserves both owners and time-qualified evidence instead of concatenating stale snapshots. Recheck mutable provider state before continuing; organization work may proceed concurrently.
+Existing consumer workspace and cheat source/receipts retain their own identities and clocks. Future main changes require reconciliation before execution; no prior native receipt qualifies this new source.
 
 ## Privacy and redaction
 
-Only public identities, synthetic coordinates, digests and bounded outcomes are retained. Real private inventories, credentials, machine paths, disposable user contents and raw transcripts stay outside source. Local private projections remain protected; links grant no authority.
+Only public source identities, artifact digests and bounded outcomes are retained. Private paths, inventory, credentials, raw engine transcripts and user data stay outside source. Local reports require review before sharing; linked content grants no authority.
 
 ## Handoff update protocol
 
-After domain checks, refresh this prose and verify live state, exact diff, twelve sections, local links, privacy and the240-line/16384-byte budget. Keep native/private/platform/release evidence bound to its actual source and target.
+After domain checks refresh this prose and verify live state, exact diff, twelve sections, local links, privacy and the 240-line/16384-byte budget. Retain distinct source/artifact/runtime/native/publication qualifications.
 
 ## Compaction and supersession
 
-Git, guides, issues and dated receipts retain history. Replace this checkpoint at the next authorized change. ADR not required: this reconciles reviewed implementations and operational context without changing architecture or human dispositions.
+Git, owner issues, guides and dated receipts retain history. Replace this snapshot at the next authorized handoff. ADR-0007/0008 remain proposed with null approval; source validation and merge do not supply human disposition.

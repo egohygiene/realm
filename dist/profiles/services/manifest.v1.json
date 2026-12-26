@@ -3,10 +3,10 @@
   "publication_version": "1.0.0",
   "profile": "services",
   "description": "Explicit opt-in host/service capabilities; never inherited by full",
-  "catalog_checksum": "sha256:2cd6c12815e3d900c22e3c3b7f6fd1668052704cb915b85d34e6142c18324277",
-  "registry_checksum": "sha256:fd4ad125ba37dfc13ce03366cae188349ceb88f0b1f664aab2a0ef914ce955b4",
+  "catalog_checksum": "sha256:b1604dc9a5294612c0b5fad9266536f38edcec58587a88b71044c3debaa21e14",
+  "registry_checksum": "sha256:2ca1a9c8b2b0d78918b640e1ad69e19b1d33c21906dc5177876a08ddf95f6054",
   "profile_checksum": "sha256:9901a75cf0d4fb43538c1b55504ccdc8bebd14eae0f95ea453870233c5fdfab9",
-  "cache_key": "sha256:5e368c3dbce98bbb6b04edd1f68e8b9a08bd16d051d849fc92b32b2263d6e360",
+  "cache_key": "sha256:74e6a54cf8af058be8971574e83167613df5d4bb7f8ffc4b781955901d306e02",
   "contents": {
     "capabilities": [
       "realm-base",
@@ -94,6 +94,6 @@
   "sbom": {
     "format": "SPDX-2.3 declared-intent",
     "path": "sbom.spdx.json",
-    "sha256": "sha256:8cd86073e534446014f4a5d92341d3510c02bffc80731c470c3a33439cbc9add"
+    "sha256": "sha256:79d177b3eb0a259596bb40aea5b92af2ea8908cb04e9c492330eb8d451618342"
   }
 }

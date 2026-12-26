@@ -3,10 +3,10 @@
   "publication_version": "1.0.0",
   "profile": "reference",
   "description": "Explicit user-owned cheat CLI and native Bash completion bootstrap",
-  "catalog_checksum": "sha256:2cd6c12815e3d900c22e3c3b7f6fd1668052704cb915b85d34e6142c18324277",
-  "registry_checksum": "sha256:fd4ad125ba37dfc13ce03366cae188349ceb88f0b1f664aab2a0ef914ce955b4",
+  "catalog_checksum": "sha256:b1604dc9a5294612c0b5fad9266536f38edcec58587a88b71044c3debaa21e14",
+  "registry_checksum": "sha256:2ca1a9c8b2b0d78918b640e1ad69e19b1d33c21906dc5177876a08ddf95f6054",
   "profile_checksum": "sha256:2b45f24eac067516f66b1fae334498e36991ddb15cb328d105fb46a7d4a4e9d1",
-  "cache_key": "sha256:2b67bb764fb4acb704e2e1648c2e29d794552395cac2f5e357044819940ff038",
+  "cache_key": "sha256:26000a6741e87a3c7e094c4dfc2fe233554773b13101fc7f105e0b7b62af968e",
   "contents": {
     "capabilities": [
       "realm-base",
@@ -136,6 +136,6 @@
   "sbom": {
     "format": "SPDX-2.3 declared-intent",
     "path": "sbom.spdx.json",
-    "sha256": "sha256:99dc975b46a1d93cb6d00864771b3bbc2e214142b0b1af02295638b65632b9df"
+    "sha256": "sha256:fa763b1d7dabd3fa4c58031879825852f21ecd0718e826c7a0362dcd407d274d"
   }
 }

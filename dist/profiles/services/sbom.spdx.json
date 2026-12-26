@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "realm-profile-services",
-  "documentNamespace": "https://schemas.egohygiene.io/realm/profile-sbom/services/5e368c3dbce98bbb6b04edd1f68e8b9a08bd16d051d849fc92b32b2263d6e360",
+  "documentNamespace": "https://schemas.egohygiene.io/realm/profile-sbom/services/74e6a54cf8af058be8971574e83167613df5d4bb7f8ffc4b781955901d306e02",
   "creationInfo": {
     "created": "2026-08-31T00:00:00Z",
     "creators": [

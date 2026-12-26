@@ -3,10 +3,10 @@
   "publication_version": "1.0.0",
   "profile": "base",
   "description": "Small language-neutral development foundation",
-  "catalog_checksum": "sha256:2cd6c12815e3d900c22e3c3b7f6fd1668052704cb915b85d34e6142c18324277",
-  "registry_checksum": "sha256:fd4ad125ba37dfc13ce03366cae188349ceb88f0b1f664aab2a0ef914ce955b4",
+  "catalog_checksum": "sha256:b1604dc9a5294612c0b5fad9266536f38edcec58587a88b71044c3debaa21e14",
+  "registry_checksum": "sha256:2ca1a9c8b2b0d78918b640e1ad69e19b1d33c21906dc5177876a08ddf95f6054",
   "profile_checksum": "sha256:bd591f3701e67972c601165e7d3215ddeca52cda2c6c5fea80649a1cadbcc0c0",
-  "cache_key": "sha256:03ff83dd96a614b0984ad756adf73e6d3d27d3abec854cbfef85df1e69805650",
+  "cache_key": "sha256:33eabc022fa3b3ea97a913dceefb54807671fa656292a5f0e79af5cf9fd9dbd8",
   "contents": {
     "capabilities": [
       "realm-base",
@@ -107,6 +107,6 @@
   "sbom": {
     "format": "SPDX-2.3 declared-intent",
     "path": "sbom.spdx.json",
-    "sha256": "sha256:b64efd4c600724def8f6a3bba15c936d8ed8234e53449e7f2915d73cec9207cc"
+    "sha256": "sha256:58393519762f6a1d3a696a57d375562c815179b61f46081a365cd7f3209a4117"
   }
 }
