@@ -4,9 +4,9 @@
   "profile": "flutter",
   "description": "Base environment plus the pinned Flutter SDK",
   "catalog_checksum": "sha256:2cd6c12815e3d900c22e3c3b7f6fd1668052704cb915b85d34e6142c18324277",
-  "registry_checksum": "sha256:fd4ad125ba37dfc13ce03366cae188349ceb88f0b1f664aab2a0ef914ce955b4",
+  "registry_checksum": "sha256:c2dc0dd37ec5c7411167d26f05d66dcbc7a2f8f9ed62760220e7d789a725ce2c",
   "profile_checksum": "sha256:1a3fc00b9ebe3ee6ccd474738838c70f208bfa630e939052edcd5710b4ef28fe",
-  "cache_key": "sha256:3caa0ba5754cc72423e2fd1b07ef8bb59bb1ab39d53f02e69730a7f6f6af0836",
+  "cache_key": "sha256:1b756cb61ac583b2fd182193c49afa67229d75b77d29c6c32f83300f10d690fa",
   "contents": {
     "capabilities": [
       "realm-base",
@@ -156,6 +156,6 @@
   "sbom": {
     "format": "SPDX-2.3 declared-intent",
     "path": "sbom.spdx.json",
-    "sha256": "sha256:135e7a44fc92c565583c0e5b7d32a1cd3322e953e87626c70da2b28c03563745"
+    "sha256": "sha256:a206d8c841f591335f836108747b57dc4804e258bd5cb50de1fe6c19257b1837"
   }
 }

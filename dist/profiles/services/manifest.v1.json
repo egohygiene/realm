@@ -4,9 +4,9 @@
   "profile": "services",
   "description": "Explicit opt-in host/service capabilities; never inherited by full",
   "catalog_checksum": "sha256:2cd6c12815e3d900c22e3c3b7f6fd1668052704cb915b85d34e6142c18324277",
-  "registry_checksum": "sha256:fd4ad125ba37dfc13ce03366cae188349ceb88f0b1f664aab2a0ef914ce955b4",
+  "registry_checksum": "sha256:c2dc0dd37ec5c7411167d26f05d66dcbc7a2f8f9ed62760220e7d789a725ce2c",
   "profile_checksum": "sha256:9901a75cf0d4fb43538c1b55504ccdc8bebd14eae0f95ea453870233c5fdfab9",
-  "cache_key": "sha256:5e368c3dbce98bbb6b04edd1f68e8b9a08bd16d051d849fc92b32b2263d6e360",
+  "cache_key": "sha256:6cd18f5973dd089efe722f8135a9dd1f86e991cc19c509e793f82b3668843fa2",
   "contents": {
     "capabilities": [
       "realm-base",
@@ -94,6 +94,6 @@
   "sbom": {
     "format": "SPDX-2.3 declared-intent",
     "path": "sbom.spdx.json",
-    "sha256": "sha256:8cd86073e534446014f4a5d92341d3510c02bffc80731c470c3a33439cbc9add"
+    "sha256": "sha256:95aa9bc94ec1dd47be72e1ae0310820ad822002c2ee94964c2726afc949d76ed"
   }
 }

@@ -4,9 +4,9 @@
   "profile": "full",
   "description": "Union of supported non-service development toolsets",
   "catalog_checksum": "sha256:2cd6c12815e3d900c22e3c3b7f6fd1668052704cb915b85d34e6142c18324277",
-  "registry_checksum": "sha256:fd4ad125ba37dfc13ce03366cae188349ceb88f0b1f664aab2a0ef914ce955b4",
+  "registry_checksum": "sha256:c2dc0dd37ec5c7411167d26f05d66dcbc7a2f8f9ed62760220e7d789a725ce2c",
   "profile_checksum": "sha256:c3b2266c4702cff9a290a23d2bdaa47db3836b9bff16d4a001c9013391773624",
-  "cache_key": "sha256:b0340a26cc691b2d427dff5c947dde529038be6dfbf079d6356efcc44088a07f",
+  "cache_key": "sha256:e03fc12547aa9bb7c9ab05f942831c6f167f35a4d4ba88e6a50fac29ed3ab241",
   "contents": {
     "capabilities": [
       "realm-base",
@@ -311,6 +311,6 @@
   "sbom": {
     "format": "SPDX-2.3 declared-intent",
     "path": "sbom.spdx.json",
-    "sha256": "sha256:be0d55aff39d749a827a7a4d17c79d27ef101eb3a98a07d7836f4a0b1e2f4aa2"
+    "sha256": "sha256:402c7e4fbdfccf12a538fd0957d0483f96ae26b24ab1ad66905a92d90fbbca74"
   }
 }

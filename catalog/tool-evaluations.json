@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "registry_version": "1.3.0",
+  "registry_version": "1.4.0",
   "statuses": [
     "accepted",
     "experimental",
@@ -40,6 +40,38 @@
       "tests": [
         "tests/test_realm_act_capability.py",
         "tests/test_realm_profile_publications.py::RealmProfilePublicationTests.test_every_stable_tool_maps_to_its_profile"
+      ]
+    },
+    "agent-prism": {
+      "display_name": "AgentPrism",
+      "purpose": "Evaluate an optional React tree for already sanitized synthetic agent traces.",
+      "category": "observability",
+      "source": "https://github.com/evilmartians/agent-prism",
+      "version_source": "https://github.com/evilmartians/agent-prism@4fd371b5e4f25acd04278e94a0d4b21e543eb42c",
+      "license": "MIT",
+      "platforms": [
+        "linux/amd64"
+      ],
+      "security": {
+        "risk": "high",
+        "privileged": false,
+        "network_access": false,
+        "notes": "Offline synthetic fixture only. Raw spans may contain sensitive inputs, tool arguments and output. No collector, endpoint or runtime profile enabled."
+      },
+      "maintenance": {
+        "upstream": "evilmartians/agent-prism",
+        "review_cadence": "before-adoption",
+        "last_reviewed": "2026-12-26"
+      },
+      "overlap": [],
+      "profile_candidate": "none",
+      "stable_capability": null,
+      "status": "deferred",
+      "owner": "egohygiene/realm",
+      "rationale": "ADR-0007 records an alpha copy-install dependency, large tree keyboard and rendering costs, and no unmet environment requirement.",
+      "tests": [
+        "docs/evaluations/trace-probe.jsx",
+        "docs/evaluations/trace-fixture.mjs"
       ]
     },
     "aws-cli": {

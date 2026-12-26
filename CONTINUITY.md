@@ -6,30 +6,27 @@ User/runtime instructions, AGENTS, verified live state and canonical sources out
 
 ## Resume protocol
 
-Read AGENTS, docs/consumer-workspaces.md, docs/cheat-reference.md, ADR-0006 and issues36/40/25/60. Recheck main and open PRs. Reuse the existing owners and retain the original subjects and clocks of their receipts.
+Read AGENTS.md, docs/tool-registry.md, docs/decisions/ADR-0007-agent-traces.md and issue #15. Recheck the live base, current PRs and catalog before continuing. Earlier acceptance remains in the workspace and cheat guides.
 
 ## Current objective and success conditions
 
-Integrate reviewed consumer workspaces and the optional native cheat canary. Preserve both explicit Taskfile interfaces, reconcile the overlapping handoff and qualify the combined source locally.
+Evaluate AgentPrism against a small synthetic table. Keep normalized data, telemetry production and application UI outside Realm. Require tested evidence before making any environment change.
 
 ## State snapshot
 
-PR74 is merged at 1e78139d41827e14c446e2d1106ecb144f4e1fef under the user's December12 organization merge instruction. PR77's reviewed head is 301a4d704007361c5ff88521745569adf99d25bf on codex/40-cheat-reference-dec12. This candidate merges that main into PR77; its containing revision is intentionally omitted. PR77 remains open until provider-confirmed integration. Issues36/40 remain open for broader acceptance.
+On 2026-12-26 issue #15 was open. This pre-PR checkpoint is based on 4da9c139beb74dfadad8c19a2a36f16415711690 including merged #74 and #77. The catalog entry is deferred and ADR-0007 is proposed.
 
 ## Completed and material changes
 
-- Merged74 supplies tools/realm_consumer_workspace.py and the closed Realm consumer catalog. Four external Hygiene helper/schema files are verified and retained before execution. Clone reuse and explicit local composition preserve workspace ownership, protected private files and declaration-only source-preview/unavailable states.
-- Candidate77 supplies tools/realm_cheat_canary.py and explicit task cheat:canary. It reuses the existing owner/pin, downloads nothing and exercises verified native artifacts in disposable state and a real Bash PTY. Five negative controls cover admission, receipt preservation and diagnostics.
-- Both workspace:consumer:qualify and cheat:canary survive the Taskfile merge. Only this handoff conflicted; implementation and historical evidence were not replaced to resolve that overlap.
-- ADR-0006 stays proposed with null approval. Schema source4079c0b, original receipts, upstream completion, capability intent and publication boundaries retain their identities/dispositions.
+Registry 1.4.0 records an immutable source and a disposable trace probe. Regenerated 24 manifest and SBOM files because the registry digest changed. No runtime packages or stable profile selections changed.
 
 ## Validation and review evidence
 
-- PR74 records283 offline tests and actual pinned-owner synthetic Organization/User/Ego workspace/composition canaries. Its December7 receipt retains its original source/input hashes.
-- PR77 records275 offline tests and an actual native Linux AMD64 cheat5.1.0 canary with42 bounded assertions. Official AMD64/ARM64 checksum and ELF admission passed; only AMD64 executed. Its December12 receipt binds the actual canary/owner bytes.
-- Combined-source task check passes all contract, package, shell and byte-compile gates plus288 unit tests with zero failures/errors/skips. Twelve sections, local references, whitespace and prose budgets also pass. The historical native receipts retain their original attribution; no new native/image execution is claimed.
+Registry and both profile validators passed. An initial stale-publication failure cleared after regeneration. All 288 unit tests and the 25-file publication check passed. ADR metadata and local links validated. The isolated Chromium tree trial found 1,000 tab stops at 1,000 siblings and a keyboard navigation gap.
 
 ## Blockers, risks, unknowns, and deferred work
+
+- AgentPrism remains an alpha. No full-viewer, screen-reader, mobile or real-trace qualification.
 
 - Issue36 retains actual private Incompris and Ego+Incompris composition, editor launch, external clone/credentials and supported host/Dev Container acceptance. Private examples stay synthetic.
 - Issue40 retains native ARM64 and fresh Realm image/Dev Container execution. Archive admission is not ARM execution; host bootstrap is not image acceptance. The selected VFS Docker lane's limited space remains in the shared final queue.
@@ -38,11 +35,11 @@ PR74 is merged at 1e78139d41827e14c446e2d1106ecb144f4e1fef under the user's Dece
 
 ## Next dependency-ready work
 
-Confirm this integration, then select independent25/60 work. Reconcile36/40 acceptance in https://github.com/egohygiene/.github/issues/96. Run prepared private/host/image/native canaries in their selected lanes, preserving owner and publication gates.
+Review ADR-0007. Keep the tool deferred unless a consumer can justify a tested keyboard-accessible use case and an approved data boundary. Do not enable a collector or production profile.
 
 ## Parallel changes and reconciliation
 
-PR74's workspace and PR77's cheat implementations are independent. This handoff preserves both owners and time-qualified evidence instead of concatenating stale snapshots. Recheck mutable provider state before continuing; organization work may proceed concurrently.
+PR #78 owns YARD tooling. Recompute publication digests with the final combined registry after any merge. Preserve the workspace and cheat evidence at their tested source pins.
 
 ## Privacy and redaction
 
@@ -54,4 +51,4 @@ After domain checks, refresh this prose and verify live state, exact diff, twelv
 
 ## Compaction and supersession
 
-Git, guides, issues and dated receipts retain history. Replace this checkpoint at the next authorized change. ADR not required: this reconciles reviewed implementations and operational context without changing architecture or human dispositions.
+Git, owner guides and dated receipts retain earlier context. Replace this snapshot at the next authorized handoff. No policy disposition or activation was granted.

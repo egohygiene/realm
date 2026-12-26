@@ -4,9 +4,9 @@
   "profile": "rust",
   "description": "Base environment plus a pinned Rust toolchain",
   "catalog_checksum": "sha256:2cd6c12815e3d900c22e3c3b7f6fd1668052704cb915b85d34e6142c18324277",
-  "registry_checksum": "sha256:fd4ad125ba37dfc13ce03366cae188349ceb88f0b1f664aab2a0ef914ce955b4",
+  "registry_checksum": "sha256:c2dc0dd37ec5c7411167d26f05d66dcbc7a2f8f9ed62760220e7d789a725ce2c",
   "profile_checksum": "sha256:79516b9284ed18da56da9f48f7877ef04d4deb043f8e25fe78ca59f205c8fe6e",
-  "cache_key": "sha256:fd8d14fb246d93241e1a5639371cb8763f6931ccb762e4e845b18b405b4a3550",
+  "cache_key": "sha256:f1e644c5e6a1c03c035505e2b0c41a81a9d7789d983b8e3b13a811aafe966a02",
   "contents": {
     "capabilities": [
       "realm-base",
@@ -156,6 +156,6 @@
   "sbom": {
     "format": "SPDX-2.3 declared-intent",
     "path": "sbom.spdx.json",
-    "sha256": "sha256:3f5542101566c9f68e0ce031852ba0ca4ab0bf93eaeaf3a1ed5d09398c2000eb"
+    "sha256": "sha256:4b8b2bccffdd569e0a2b2973f7347623b8d18eb50944d7b1b3e47e3a66112952"
   }
 }

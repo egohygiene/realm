@@ -4,9 +4,9 @@
   "profile": "reference",
   "description": "Explicit user-owned cheat CLI and native Bash completion bootstrap",
   "catalog_checksum": "sha256:2cd6c12815e3d900c22e3c3b7f6fd1668052704cb915b85d34e6142c18324277",
-  "registry_checksum": "sha256:fd4ad125ba37dfc13ce03366cae188349ceb88f0b1f664aab2a0ef914ce955b4",
+  "registry_checksum": "sha256:c2dc0dd37ec5c7411167d26f05d66dcbc7a2f8f9ed62760220e7d789a725ce2c",
   "profile_checksum": "sha256:2b45f24eac067516f66b1fae334498e36991ddb15cb328d105fb46a7d4a4e9d1",
-  "cache_key": "sha256:2b67bb764fb4acb704e2e1648c2e29d794552395cac2f5e357044819940ff038",
+  "cache_key": "sha256:07ddb2e31d7aada4d47bce940bfc7e78f64ca2838705271cba2b12ab3920c2d7",
   "contents": {
     "capabilities": [
       "realm-base",
@@ -136,6 +136,6 @@
   "sbom": {
     "format": "SPDX-2.3 declared-intent",
     "path": "sbom.spdx.json",
-    "sha256": "sha256:99dc975b46a1d93cb6d00864771b3bbc2e214142b0b1af02295638b65632b9df"
+    "sha256": "sha256:d029f91e8b6e09e1414d960f5e0530aef7321755a8f5f75941f6730d97543ea6"
   }
 }

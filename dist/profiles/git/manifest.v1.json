@@ -4,9 +4,9 @@
   "profile": "git",
   "description": "Base environment plus Git and a bounded terminal diff tool",
   "catalog_checksum": "sha256:2cd6c12815e3d900c22e3c3b7f6fd1668052704cb915b85d34e6142c18324277",
-  "registry_checksum": "sha256:fd4ad125ba37dfc13ce03366cae188349ceb88f0b1f664aab2a0ef914ce955b4",
+  "registry_checksum": "sha256:c2dc0dd37ec5c7411167d26f05d66dcbc7a2f8f9ed62760220e7d789a725ce2c",
   "profile_checksum": "sha256:d96943f99a75853a308e9188283c06138d51a993c7b721449fa8ed2261b05746",
-  "cache_key": "sha256:9ced19c3eb0090dfe3a92c8f6e35712213be3223f21944ce7c04cac100e4b9b9",
+  "cache_key": "sha256:23ffe0b80d155e21558b3ea4f3c585b2ddbd39eb4d8f7cf4b2e57a24b1b9bbd5",
   "contents": {
     "capabilities": [
       "realm-base",
@@ -138,6 +138,6 @@
   "sbom": {
     "format": "SPDX-2.3 declared-intent",
     "path": "sbom.spdx.json",
-    "sha256": "sha256:86dc687fa6af284ee295811ee9ca865cb94ce85ffba7492ab8cff9dc85e0e0fe"
+    "sha256": "sha256:a45d532c841cee7ac44cc9b2fd7e5552e51527a778294d8d8da2b7045e1bb69c"
   }
 }
